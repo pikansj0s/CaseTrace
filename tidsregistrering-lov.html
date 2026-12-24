@@ -32,7 +32,7 @@
 
 <!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
 <link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -150,7 +150,7 @@
 </section>
 
 <section class="wrap shot-sec">
-  <figure class="shot"><a href="/img/tidslinje-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/tidslinje-da.webp" width="1600" height="950" alt="Tidslinje: dagen fra første til sidste registrering" decoding="async"></a><figcaption>Tidslinje: dagen fra første til sidste registrering. Sagerne er opdigtede.</figcaption></figure>
+  <figure class="shot"><a href="/img/tidslinje-da.webp" title="Åbn billedet i fuld størrelse"><picture><source media="(max-width:760px)" srcset="/img/tidslinje-tlf-da.webp" width="1100" height="828"><img src="/img/tidslinje-da.webp" width="1600" height="950" alt="Tidslinje: dagen fra første til sidste registrering" decoding="async"></picture></a><figcaption>Tidslinje: dagen fra første til sidste registrering. Sagerne er opdigtede.</figcaption></figure>
 </section>
 
 <!-- ── LOVEN KORT ── -->
@@ -335,7 +335,7 @@
   </div>
   <div class="wrap"><p class="legal">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</p></div>
 </footer>
-<script src="/site.js"></script>
+<script src="/site.js?v=2"></script>
 <script>
 // ── Lovkravs-selvtjek: 5 spørgsmål, beregnes lokalt i browseren ──
 (function(){

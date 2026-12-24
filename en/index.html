@@ -38,7 +38,7 @@
 
 <!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
 <link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=2">
 
 <!-- ── Structured data (JSON-LD): Organization + WebSite + SoftwareApplication ── -->
 <script type="application/ld+json">
@@ -150,14 +150,14 @@
 <section class="wrap sec hero">
   <h1>Automatic time tracking <span>that documents every minute</span></h1>
   <div class="cols">
-    <p class="lead">CaseTrace runs in the background on your Windows PC and records what you work on. If you work in case folders, the time goes on the right case and file, so the billable hours make it onto the invoice. No timers, and nothing to write down.</p>
+    <p class="lead">CaseTrace runs in the background on your PC. If you work in case folders, the time goes on the right case and file.</p>
     <div class="get">
         <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Get it from Microsoft Store</a></div>
-        <p>Free and Microsoft-verified, so Windows shows no warning. You can also <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">download the .exe installer</a> (about <span class="dl-size">70 MB</span>).</p>
+        <p>Free and Microsoft-verified. Or <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">download the .exe installer</a> (<span class="dl-size">70 MB</span>).</p>
       </div>
   </div>
   <div class="day">
-      <div class="day-top"><p>On top: the day as it went. Below: the same day, placed on the cases.</p><div class="seg" role="group" aria-label="Choose profession"><button type="button" aria-pressed="true" aria-controls="dag-advokat">Lawyer</button><button type="button" aria-pressed="false" aria-controls="dag-revisor">Accountant</button><button type="button" aria-pressed="false" aria-controls="dag-arkitekt">Architect</button></div></div>
+      <div class="day-top"><p>Your day on top, placed on the cases below.</p><div class="seg" role="group" aria-label="Choose profession"><button type="button" aria-pressed="true" aria-controls="dag-advokat">Lawyer</button><button type="button" aria-pressed="false" aria-controls="dag-revisor">Accountant</button><button type="button" aria-pressed="false" aria-controls="dag-arkitekt">Architect</button></div></div>
       <div class="clock" aria-hidden="true"><span class="" style="left:0.00%">08</span><span class="odd" style="left:11.76%">09</span><span class="" style="left:23.53%">10</span><span class="odd" style="left:35.29%">11</span><span class="" style="left:47.06%">12</span><span class="odd" style="left:58.82%">13</span><span class="" style="left:70.59%">14</span><span class="odd" style="left:82.35%">15</span><span class="" style="left:94.12%">16</span></div>
       <div class="board" id="dag-advokat" role="img" aria-label="Example of a workday split across Nørgaard mod Holm ApS, Dødsbo Ellen Kjær, Succession, Møller">
         <div class="track all"></div>
@@ -183,9 +183,9 @@
         <div class="lane none" style="--n:3"><div class="cap"><b>Not on a project</b><span><i>0.7 h</i></span></div><div class="track"></div></div>
         <span class="ghost" style="--x:2.94%;--w:22.55%;--n:0;--d:0ms;--c:var(--c1)" data-k="0"></span><span class="blk" style="--x:2.94%;--w:22.55%;--n:0;--d:0ms;--c:var(--c1)" data-k="0" data-t="8:15–10:10" data-what="Tilbygning plan.rvt in Revit"></span><span class="ghost" style="--x:25.49%;--w:3.92%;--n:3;--d:55ms;--c:var(--c0)" data-k="1"></span><span class="blk" style="--x:25.49%;--w:3.92%;--n:3;--d:55ms;--c:var(--c0)" data-k="1" data-t="10:10–10:30" data-what="Inbox in Outlook"></span><span class="ghost" style="--x:29.41%;--w:13.73%;--n:1;--d:110ms;--c:var(--c2)" data-k="2"></span><span class="blk" style="--x:29.41%;--w:13.73%;--n:1;--d:110ms;--c:var(--c2)" data-k="2" data-t="10:30–11:40" data-what="Brandplan.dwg in AutoCAD"></span><span class="ghost" style="--x:49.02%;--w:7.84%;--n:2;--d:165ms;--c:var(--c3)" data-k="3"></span><span class="blk" style="--x:49.02%;--w:7.84%;--n:2;--d:165ms;--c:var(--c3)" data-k="3" data-t="12:10–12:50" data-what="Skitse 3.pdf"></span><span class="ghost" style="--x:56.86%;--w:10.78%;--n:1;--d:220ms;--c:var(--c2)" data-k="4"></span><span class="blk" style="--x:56.86%;--w:10.78%;--n:1;--d:220ms;--c:var(--c2)" data-k="4" data-t="12:50–13:45" data-what="Project meeting in Teams"></span><span class="ghost" style="--x:67.65%;--w:14.71%;--n:0;--d:275ms;--c:var(--c1)" data-k="5"></span><span class="blk" style="--x:67.65%;--w:14.71%;--n:0;--d:275ms;--c:var(--c1)" data-k="5" data-t="13:45–15:00" data-what="Facader.rvt in Revit"></span><span class="ghost" style="--x:82.35%;--w:3.92%;--n:3;--d:330ms;--c:var(--c0)" data-k="6"></span><span class="blk" style="--x:82.35%;--w:3.92%;--n:3;--d:330ms;--c:var(--c0)" data-k="6" data-t="15:00–15:20" data-what="Supplier sites in the browser"></span><span class="ghost" style="--x:86.27%;--w:12.75%;--n:2;--d:385ms;--c:var(--c3)" data-k="7"></span><span class="blk" style="--x:86.27%;--w:12.75%;--n:2;--d:385ms;--c:var(--c3)" data-k="7" data-t="15:20–16:25" data-what="Materialeliste.xlsx in Excel"></span>
       </div>
-      <p class="read">Point at or tap a part of the day to see what was being worked on.</p>
+      <p class="read">Tap the day to see what was being worked on.</p>
     </div>
-    <p class="day-note">Made-up example. The amounts are hours times rate, not a promise of earnings.</p>
+    <p class="day-note">Made-up example. Hours times rate, not a promise of earnings.</p>
   <p class="quote"><span>In active use at, among others, the consultancy <strong>Byg og Brand</strong></span></p>
 </section>
 
@@ -193,19 +193,19 @@
   <div class="wrap">
     <div class="sec-head"><h2>Install it once. Then it takes care of itself.</h2></div>
     <div class="step">
-      <div><h3><i>1.</i>Work as you normally do</h3><p>CaseTrace records from the first minute. No buttons to remember and no setup. When you take a break, the time stops by itself.</p></div>
-      <figure class="shot"><a href="/img/aktiviteter-en.webp" title="Open the picture in full size"><img src="/img/aktiviteter-en.webp" width="1600" height="950" alt="The Activities tab in CaseTrace with the day’s documents, emails and meetings and the time spent on each" loading="lazy" decoding="async"></a></figure>
+      <div><h3><i>1.</i>Work as you normally do</h3><p>Time is recorded from the first minute. When you take a break, it stops by itself.</p></div>
+      <figure class="shot"><a href="/img/aktiviteter-en.webp" title="Open the picture in full size"><picture><source media="(max-width:760px)" srcset="/img/aktiviteter-tlf-en.webp" width="1120" height="856"><img src="/img/aktiviteter-en.webp" width="1600" height="950" alt="The Activities tab in CaseTrace with the day’s documents, emails and meetings and the time spent on each" loading="lazy" decoding="async"></picture></a></figure>
     </div>
     <div class="step">
-      <div><h3><i>2.</i>Point at the folder with your cases</h3><p>The time is then broken down per case and per file. Add hours and an hourly rate, and get a warning before the budget is used.</p><p>This is optional. You can also create cases without a folder.</p></div>
-      <figure class="shot"><a href="/img/mappetid-en.webp" title="Open the picture in full size"><img src="/img/mappetid-en.webp" width="1600" height="950" alt="The Folder time tab with four cases, time per file and budget in hours and DKK" loading="lazy" decoding="async"></a></figure>
+      <div><h3><i>2.</i>Point at the folder with your cases</h3><p>You get the time per case and file, with a budget in hours and money. You can also create cases without a folder.</p></div>
+      <figure class="shot"><a href="/img/mappetid-en.webp" title="Open the picture in full size"><picture><source media="(max-width:760px)" srcset="/img/mappetid-tlf-en.webp" width="904" height="816"><img src="/img/mappetid-en.webp" width="1600" height="950" alt="The Folder time tab with four cases, time per file and budget in hours and DKK" loading="lazy" decoding="async"></picture></a></figure>
     </div>
     <div class="step">
-      <div><h3><i>3.</i>Pass the hours on</h3><p>«Ready to invoice» collects what you have yet to send. Make a time summary as PDF, or send a draft invoice to e-conomic or Billy.</p></div>
-      <div><figure class="shot"><a href="/img/klar-en.webp" title="Open the picture in full size"><img src="/img/klar-en.webp" width="1600" height="899" alt="The Ready to invoice window with hours, amount and oldest day per case" loading="lazy" decoding="async"></a></figure>
-      <figure class="shot paper"><a href="/img/timeoversigt-en.webp" title="Open the picture in full size"><img src="/img/timeoversigt-en.webp" width="1580" height="500" alt="Time summary as PDF with hours per file, hourly rate and amount" loading="lazy" decoding="async"></a><figcaption>The client asks what took four hours? Here it is, file by file.</figcaption></figure></div>
+      <div><h3><i>3.</i>Pass the hours on</h3><p>As a PDF, or as a draft invoice in <span class="nb">e-conomic</span> or Billy.</p></div>
+      <div><figure class="shot pc"><a href="/img/klar-en.webp" title="Open the picture in full size"><img src="/img/klar-en.webp" width="1600" height="899" alt="The Ready to invoice window with hours, amount and oldest day per case" loading="lazy" decoding="async"></a></figure>
+      <figure class="shot sheet"><a href="/img/timeoversigt-en.webp" title="Open the picture in full size"><p><b>Time summary</b><span>Nørgaard mod Holm ApS</span></p><table><thead><tr><th>Case / file</th><th></th><th>Hours</th></tr></thead><tbody><tr><td>Bilag 4 - Lejekontrakt.pdf</td><td><i style="--v:100%"></i></td><td>5.55</td></tr><tr><td>Tidslinje sagsforløb.xlsx</td><td><i style="--v:86%"></i></td><td>4.76</td></tr><tr><td>Stævning.docx</td><td><i style="--v:81%"></i></td><td>4.47</td></tr><tr><td>Korrespondance modpart.msg</td><td><i style="--v:78%"></i></td><td>4.33</td></tr><tr><td>Svarskrift udkast.docx</td><td><i style="--v:71%"></i></td><td>3.96</td></tr></tbody><tfoot><tr><td colspan="2">Total</td><td>23.70</td></tr><tr><td>Amount</td><td colspan="2">43,845.00 DKK</td></tr></tfoot></table><small>Rounded per day to 6-minute units. Measured time: 23.07 h</small></a><figcaption>What took four hours? Here it is, file by file.</figcaption></figure></div>
     </div>
-    <p class="small">The pictures show the real program with made-up cases.</p>
+    <p class="small">Real pictures of the program with made-up cases.</p>
     <div class="film" id="screenshots">
       <h3>See CaseTrace on video</h3>
       <video controls preload="none" playsinline width="1280" height="720" poster="/videos/casetrace-guide-forside.jpg" aria-label="Video: walkthrough of CaseTrace">
@@ -214,62 +214,63 @@
         <track kind="subtitles" srclang="da" label="Dansk" src="/videos/casetrace-guide.da.vtt">
         Your browser can’t play the video. <a href="/videos/casetrace-guide.mp4">Download it here</a>.
       </video>
-      <p class="small">Just under 8 minutes, with English subtitles. The video was recorded with the program’s earlier look.</p>
+      <p class="small">Just under 8 minutes. Recorded with the program’s earlier look.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap sec" id="hvem">
   <div class="sec-head"><h2>For everyone who bills their time</h2><p>The pages for each profession are in Danish.</p></div>
-  <div class="aud-grid">
-    <a class="aud-link" href="/advokater.html" hreflang="da">Lawyers</a>
-    <a class="aud-link" href="/revisorer.html" hreflang="da">Accountants</a>
-    <a class="aud-link" href="/konsulenter.html" hreflang="da">Consultants</a>
-    <a class="aud-link" href="/arkitekter-ingenioerer.html" hreflang="da">Architects and engineers</a>
-    <a class="aud-link" href="/bureauer.html" hreflang="da">Agencies</a>
-    <a class="aud-link" href="/freelancere.html" hreflang="da">Freelancers</a>
-    <a class="aud-link" href="/oversaettere.html" hreflang="da">Translators</a>
-    <a class="aud-link" href="/patentbureauer.html" hreflang="da">Patent firms</a>
-    <a class="aud-link" href="/taksatorer.html" hreflang="da">Loss adjusters</a>
-    <a class="aud-link" href="/byggesagkyndige.html" hreflang="da">Building surveyors</a>
-    <a class="aud-link" href="/computertid.html" hreflang="da">Overview of your computer time</a>
+  <div class="chips">
+    <a href="/advokater.html" hreflang="da">Lawyers</a>
+    <a href="/revisorer.html" hreflang="da">Accountants</a>
+    <a href="/konsulenter.html" hreflang="da">Consultants</a>
+    <a href="/arkitekter-ingenioerer.html" hreflang="da">Architects and engineers</a>
+    <a href="/bureauer.html" hreflang="da">Agencies</a>
+    <a href="/freelancere.html" hreflang="da">Freelancers</a>
+    <a href="/oversaettere.html" hreflang="da">Translators</a>
+    <a href="/patentbureauer.html" hreflang="da">Patent firms</a>
+    <a href="/taksatorer.html" hreflang="da">Loss adjusters</a>
+    <a href="/byggesagkyndige.html" hreflang="da">Building surveyors</a>
+    <a href="/computertid.html" hreflang="da">Overview of your computer time</a>
   </div>
 </section>
 
 <section class="sec tinted" id="funktioner">
   <div class="wrap">
     <div class="sec-head"><h2>Everything you need. Nothing you don’t.</h2></div>
-    <div class="group"><h3>Captures the time</h3><dl>
-      <div><dt>Everything is recorded by itself</dt><dd>Apps, windows and documents are recorded while you work, and local files right down to the single file and folder.</dd></div>
-      <div><dt>Emails and documents by subject</dt><dd>Gmail and Outlook on the web are listed email by email, and the Outlook app too, if you turn it on. SharePoint, OneDrive and Teams are listed per document and conversation. Only subject and sender are read, never the message itself.</dd></div>
-      <div><dt>Meetings, calls and time away</dt><dd>Fetch meetings from Outlook, log a call, or put the time on a case when you are back at the computer.</dd></div>
-      <div><dt>You decide what gets logged</dt><dd>Block a domain or an app with a right-click. Breaks count only if you want them to.</dd></div>
-      <div><dt>Quiet during meetings</dt><dd>When CaseTrace can tell that you are in a meeting or sharing your screen, its messages wait until afterwards. Not every share can be detected, so case and client names can also be hidden entirely.</dd></div>
-    </dl></div>
-    <div class="group"><h3>Puts it on the case</h3><dl>
-      <div><dt>Automatic customer</dt><dd>Open a file from a customer’s folder, and browser, emails and meetings go on the same customer until you move on to another, or 15 minutes pass without signs from the customer. It is all marked «automatic» and can be deselected.</dd></div>
-      <div><dt>Suggests the case</dt><dd>CaseTrace recognises the case from your own folder names. If you pick it yourself, a few letters find it.</dd></div>
-      <div><dt>New case with conflict check</dt><dd>Folder, subfolders, case number and hourly rate are created in one step. First the customer and counterparties are checked against your own customers and cases, only on your own computer, and every check is logged.</dd></div>
-      <div><dt>Company file for colleagues</dt><dd>Save the company’s cases, rates and rules in one file, e.g. in your shared OneDrive. Colleagues see what is new before anything is imported. Never recorded time or passwords.</dd></div>
-    </dl></div>
-    <div class="group"><h3>Gets it ready for the invoice</h3><dl>
-      <div><dt>Ready to invoice</dt><dd>One overview of the time you have not invoiced yet, per client and case. You can write down before it goes out.</dd></div>
-      <div><dt>Draft to e-conomic and Billy</dt><dd>Send the hours as a draft invoice. Only hours per case and day, never file names or window titles, and only when you press send. For other software there is PDF and CSV.</dd></div>
-      <div><dt>Budgets, prepaid hours and fixed price</dt><dd>Get a warning at 25, 50, 75 and 100%. If the case has a fixed price or a monthly fee, you can see the real hourly rate.</dd></div>
-      <div><dt>Month close</dt><dd>Collect the whole month’s documentation, case by case, in one folder.</dd></div>
-      <div><dt>Billing in whole units</dt><dd>6, 15 or 30 minutes per case. Documentation, report and invoice show the same number.</dd></div>
-    </dl></div>
+    <div class="pair"><figure class="shot"><h3>When did you do what?</h3><a href="/img/tidslinje-en.webp" title="Open the picture in full size"><picture><source media="(max-width:760px)" srcset="/img/tidslinje-tlf-en.webp" width="1100" height="828"><img src="/img/tidslinje-en.webp" width="1600" height="950" alt="The Timeline in CaseTrace with the day’s programs and documents, clock times and duration" loading="lazy" decoding="async"></picture></a></figure><figure class="shot"><h3>The week, day by day</h3><a href="/img/dashboard-en.webp" title="Open the picture in full size"><picture><source media="(max-width:760px)" srcset="/img/dashboard-tlf-en.webp" width="924" height="764"><img src="/img/dashboard-en.webp" width="1600" height="950" alt="The Dashboard with today’s time, the week’s bars and the share of time on cases" loading="lazy" decoding="async"></picture></a></figure></div>
+    <div class="fold">
+    <details class="grp" open><summary>Captures the time</summary><div>
+      <details><summary>Everything is recorded by itself</summary><p>Apps, windows and documents are recorded while you work, and local files right down to the single file and folder.</p></details>
+      <details><summary>Emails and documents by subject</summary><p>Gmail and Outlook on the web are listed email by email, and the Outlook app too, if you turn it on. SharePoint, OneDrive and Teams are listed per document and conversation. Only subject and sender are read, never the message itself.</p></details>
+      <details><summary>Meetings, calls and time away</summary><p>Fetch meetings from Outlook, log a call, or put the time on a case when you are back at the computer.</p></details>
+      <details><summary>You decide what gets logged</summary><p>Block a domain or an app with a right-click. Breaks count only if you want them to.</p></details>
+      <details><summary>Quiet during meetings</summary><p>When CaseTrace can tell that you are in a meeting or sharing your screen, its messages wait until afterwards. Not every share can be detected, so case and client names can also be hidden entirely.</p></details>
+    </div></details>
+    <details class="grp" open><summary>Puts it on the case</summary><div>
+      <details><summary>Automatic customer</summary><p>Open a file from a customer’s folder, and browser, emails and meetings go on the same customer until you move on to another, or 15 minutes pass without signs from the customer. It is all marked «automatic» and can be deselected.</p></details>
+      <details><summary>Suggests the case</summary><p>CaseTrace recognises the case from your own folder names. If you pick it yourself, a few letters find it.</p></details>
+      <details><summary>New case with conflict check</summary><p>Folder, subfolders, case number and hourly rate are created in one step. First the customer and counterparties are checked against your own customers and cases, only on your own computer, and every check is logged.</p></details>
+      <details><summary>Company file for colleagues</summary><p>Save the company’s cases, rates and rules in one file, e.g. in your shared OneDrive. Colleagues see what is new before anything is imported. Never recorded time or passwords.</p></details>
+    </div></details>
+    <details class="grp" open><summary>Gets it ready for the invoice</summary><div>
+      <details><summary>Ready to invoice</summary><p>One overview of the time you have not invoiced yet, per client and case. You can write down before it goes out.</p></details>
+      <details><summary>Draft to e-conomic and Billy</summary><p>Send the hours as a draft invoice. Only hours per case and day, never file names or window titles, and only when you press send. For other software there is PDF and CSV.</p></details>
+      <details><summary>Budgets, prepaid hours and fixed price</summary><p>Get a warning at 25, 50, 75 and 100%. If the case has a fixed price or a monthly fee, you can see the real hourly rate.</p></details>
+      <details><summary>Month close</summary><p>Collect the whole month’s documentation, case by case, in one folder.</p></details>
+      <details><summary>Billing in whole units</summary><p>6, 15 or 30 minutes per case. Documentation, report and invoice show the same number.</p></details>
+    </div></details>
+    </div>
   </div>
+
 </section>
 
 <section class="wrap sec" id="delt-tid">
-  <div class="sec-head"><h2>See the whole team’s time, if you want to</h2><p>If several of you work in the same OneDrive folder, CaseTrace can add your hours together. It is optional per folder and needs neither a server nor an account.</p></div>
-  <div class="three">
-    <div><h3>Time per file, per person</h3><p>One row per file and one column per colleague, and what the case cost in total.</p></div>
-    <div><h3>Everyone names only themselves</h3><p>Each person picks their own name. Nobody can rename you.</p></div>
-    <div><h3>Only the folder you chose</h3><p>Only time per day and file for that one folder. Never contents or the rest of your computer.</p></div>
-  </div>
-  <p class="small">Requires CaseTrace on each machine. The figures lag by a few minutes, because OneDrive has to sync.</p>
+  <div class="sec-head"><h2>See the whole team’s time, if you want to</h2><p>If you work in the same OneDrive folder, your hours can be added together. No server, no account.</p></div>
+  <div class="team"><table><thead><tr><th scope="col">Strandvejen 14, extension</th><th scope="col">Anna</th><th scope="col">Bo</th><th scope="col">Mette</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Plan and section.rvt</th><td style="--v:1.00">6.5</td><td style="--v:0.46">3.0</td><td class="nul">–</td><td class="sum-c">9.5</td></tr><tr><th scope="row">Application.docx</th><td style="--v:0.23">1.5</td><td class="nul">–</td><td style="--v:0.62">4.0</td><td class="sum-c">5.5</td></tr><tr><th scope="row">Quantities.xlsx</th><td class="nul">–</td><td style="--v:0.38">2.5</td><td style="--v:0.15">1.0</td><td class="sum-c">3.5</td></tr></tbody></table><p><b>18.5 h</b> <b>17,575 DKK</b></p></div>
+  <p class="day-note">Made-up example.</p>
+  <div class="fold one"><div><details><summary>What can my colleagues see?</summary><p>Only time per day and file for the one folder you chose. Never contents or the rest of your computer. It is optional per folder, and each person picks their own name. Requires CaseTrace on each machine. The figures lag by a few minutes, because OneDrive has to sync.</p></details></div></div>
 </section>
 
 <section class="sec tinted" id="beregner">
@@ -280,7 +281,7 @@
         <div class="calc-field"><label for="calcRate">Your hourly rate</label><div class="val"><span id="calcRateVal">750</span><span class="u">DKK per hour</span></div><input class="calc-range" type="range" id="calcRate" min="100" max="2500" step="50" value="750"></div>
         <div class="calc-field"><label for="calcHours">Forgotten hours per week</label><div class="val"><span id="calcHoursVal">2</span><span class="u">hours</span></div><input class="calc-range" type="range" id="calcHours" min="0" max="15" step="0.5" value="2"></div>
       </div>
-      <div class="calc-result" aria-live="polite"><div class="rl">Potential loss in a year</div><div class="rn" id="calcOut">69,000 DKK</div><p class="calc-note">Example: rate times forgotten hours times 46 working weeks. It is calculated in your browser and sent nowhere.</p></div>
+      <div class="calc-result" aria-live="polite"><div class="rl">Potential loss in a year</div><div class="rn" id="calcOut">69,000 DKK</div><p class="calc-note">Rate × forgotten hours × 46 weeks. Calculated in your browser and sent nowhere.</p></div>
     </div>
   </div>
 </section>
@@ -289,13 +290,13 @@
   <div class="wrap cols">
     <div>
       <h2>Your data is on your own computer</h2>
-      <p>Passive recording is more objective than writing hours down afterwards. So you must also be able to trust where it is kept. CaseTrace is made with attorney-client confidentiality in mind.</p>
+      <p>CaseTrace is made with attorney-client confidentiality in mind.</p>
       <div class="links"><a class="btn btn-gold" href="/it-dokumentation.html">Documentation for your IT department</a><a href="/tidsregistrering-uden-cloud.html">Time tracking without the cloud (in Danish)</a></div>
     </div>
     <ul class="ticks">
       <li>Records are stored locally, not in someone else’s cloud</li>
       <li>No telemetry in the program</li>
-      <li>Open data format (SQLite), so you can always check</li>
+      <li>Open data format (SQLite)</li>
       <li>Export or delete everything whenever you like</li>
       <li>Installs without administrator rights</li>
     </ul>
@@ -311,8 +312,7 @@
 <section class="sec tinted" id="hvorfor">
   <div class="wrap duo">
     <h2>Hi, I’m Julian</h2>
-    <div><p>I’m a developer, not a lawyer or an accountant. But I have sat with an invoice myself, trying to work out where the week went, and every time there were hours missing that I had forgotten to write down.</p>
-    <p>Everything I could find required a subscription, an account or my data on someone else’s server. So I built what I was missing, and I use it every day. It’s free because I made it for myself first.</p></div>
+    <div><p>I’m a developer, not a lawyer or an accountant. But every time I wrote an invoice, there were hours missing that I had forgotten. So I built what I was missing. It’s free because I made it for myself first.</p></div>
   </div>
 </section>
 
@@ -327,10 +327,10 @@
 <section class="sec tinted cta" id="download">
   <div class="wrap">
   <h2>Free to use, and up and running in two minutes</h2>
-  <p class="lead" style="margin-top:1.2rem">All features from day one. The first 30 days need nothing. After that you enter your e-mail and get a free licence, renewed with one click every 6 months. No password, no credit card, no lock-in.</p>
+  <p class="lead" style="margin-top:1.2rem">The first 30 days need nothing. After that you enter your e-mail and get a free licence, renewed with one click every 6 months.</p>
   <div class="get">
         <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Get it from Microsoft Store</a></div>
-        <p>Free and Microsoft-verified, so Windows shows no warning. You can also <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">download the .exe installer</a> (about <span class="dl-size">70 MB</span>).</p>
+        <p>Free and Microsoft-verified. Or <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">download the .exe installer</a> (<span class="dl-size">70 MB</span>).</p>
       </div>
   </div>
 </section>
@@ -350,7 +350,7 @@
   </div>
   <div class="wrap"><p class="legal">CaseTrace is a time-tracking aid. Always verify the accuracy of records before invoicing or statutory use.</p></div>
 </footer>
-<script src="/site.js"></script>
+<script src="/site.js?v=2"></script>
 <script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

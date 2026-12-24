@@ -47,6 +47,9 @@
     });
   }
 
+  /* ── Funktionerne: på telefoner starter de tre grupper foldet sammen ── */
+  if(matchMedia('(max-width:760px)').matches) document.querySelectorAll('.fold .grp').forEach(function(d){ d.open = false; });
+
   /* ── Menuen på små skærme lukker, når man vælger noget ── */
   document.querySelectorAll('.menu').forEach(function(m){
     m.addEventListener('click', function(e){ if(e.target.closest('a')) m.open = false; });

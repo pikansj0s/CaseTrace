@@ -38,7 +38,7 @@
 
 <!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
 <link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=2">
 
 <!-- ── Structured data (JSON-LD): Organization + WebSite + SoftwareApplication ── -->
 <script type="application/ld+json">
@@ -152,14 +152,14 @@
 <section class="wrap sec hero">
   <h1>Automatisk tidsregistrering, <span>der dokumenterer hvert minut</span></h1>
   <div class="cols">
-    <p class="lead">CaseTrace kører i baggrunden på din Windows-pc og registrerer, hvad du arbejder på. Arbejder du i sagsmapper, lægges tiden på den rigtige sag og fil, så de fakturerbare timer kommer med på fakturaen. Uden timere og uden at skrive noget ned.</p>
+    <p class="lead">CaseTrace kører i baggrunden på din pc. Arbejder du i sagsmapper, lægges tiden på den rigtige sag og fil.</p>
     <div class="get">
         <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a></div>
-        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
+        <p>Gratis og Microsoft-verificeret. Eller <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hent .exe-installeren</a> (<span class="dl-size">70 MB</span>).</p>
       </div>
   </div>
   <div class="day">
-      <div class="day-top"><p>Øverst: dagen, som den gik. Nedenunder: den samme dag, lagt på sagerne.</p><div class="seg" role="group" aria-label="Vælg faggruppe"><button type="button" aria-pressed="true" aria-controls="dag-advokat">Advokat</button><button type="button" aria-pressed="false" aria-controls="dag-revisor">Revisor</button><button type="button" aria-pressed="false" aria-controls="dag-arkitekt">Arkitekt</button></div></div>
+      <div class="day-top"><p>Din dag øverst, lagt på sagerne nedenunder.</p><div class="seg" role="group" aria-label="Vælg faggruppe"><button type="button" aria-pressed="true" aria-controls="dag-advokat">Advokat</button><button type="button" aria-pressed="false" aria-controls="dag-revisor">Revisor</button><button type="button" aria-pressed="false" aria-controls="dag-arkitekt">Arkitekt</button></div></div>
       <div class="clock" aria-hidden="true"><span class="" style="left:0.00%">08</span><span class="odd" style="left:11.76%">09</span><span class="" style="left:23.53%">10</span><span class="odd" style="left:35.29%">11</span><span class="" style="left:47.06%">12</span><span class="odd" style="left:58.82%">13</span><span class="" style="left:70.59%">14</span><span class="odd" style="left:82.35%">15</span><span class="" style="left:94.12%">16</span></div>
       <div class="board" id="dag-advokat" role="img" aria-label="Eksempel på en arbejdsdag, der er fordelt på Nørgaard mod Holm ApS, Dødsbo Ellen Kjær, Generationsskifte, Møller">
         <div class="track all"></div>
@@ -185,9 +185,9 @@
         <div class="lane none" style="--n:3"><div class="cap"><b>Ikke på et projekt</b><span><i>0,7 t</i></span></div><div class="track"></div></div>
         <span class="ghost" style="--x:2.94%;--w:22.55%;--n:0;--d:0ms;--c:var(--c1)" data-k="0"></span><span class="blk" style="--x:2.94%;--w:22.55%;--n:0;--d:0ms;--c:var(--c1)" data-k="0" data-t="8.15–10.10" data-what="Tilbygning plan.rvt i Revit"></span><span class="ghost" style="--x:25.49%;--w:3.92%;--n:3;--d:55ms;--c:var(--c0)" data-k="1"></span><span class="blk" style="--x:25.49%;--w:3.92%;--n:3;--d:55ms;--c:var(--c0)" data-k="1" data-t="10.10–10.30" data-what="Indbakke i Outlook"></span><span class="ghost" style="--x:29.41%;--w:13.73%;--n:1;--d:110ms;--c:var(--c2)" data-k="2"></span><span class="blk" style="--x:29.41%;--w:13.73%;--n:1;--d:110ms;--c:var(--c2)" data-k="2" data-t="10.30–11.40" data-what="Brandplan.dwg i AutoCAD"></span><span class="ghost" style="--x:49.02%;--w:7.84%;--n:2;--d:165ms;--c:var(--c3)" data-k="3"></span><span class="blk" style="--x:49.02%;--w:7.84%;--n:2;--d:165ms;--c:var(--c3)" data-k="3" data-t="12.10–12.50" data-what="Skitse 3.pdf"></span><span class="ghost" style="--x:56.86%;--w:10.78%;--n:1;--d:220ms;--c:var(--c2)" data-k="4"></span><span class="blk" style="--x:56.86%;--w:10.78%;--n:1;--d:220ms;--c:var(--c2)" data-k="4" data-t="12.50–13.45" data-what="Projektmøde i Teams"></span><span class="ghost" style="--x:67.65%;--w:14.71%;--n:0;--d:275ms;--c:var(--c1)" data-k="5"></span><span class="blk" style="--x:67.65%;--w:14.71%;--n:0;--d:275ms;--c:var(--c1)" data-k="5" data-t="13.45–15.00" data-what="Facader.rvt i Revit"></span><span class="ghost" style="--x:82.35%;--w:3.92%;--n:3;--d:330ms;--c:var(--c0)" data-k="6"></span><span class="blk" style="--x:82.35%;--w:3.92%;--n:3;--d:330ms;--c:var(--c0)" data-k="6" data-t="15.00–15.20" data-what="Leverandørsider i browseren"></span><span class="ghost" style="--x:86.27%;--w:12.75%;--n:2;--d:385ms;--c:var(--c3)" data-k="7"></span><span class="blk" style="--x:86.27%;--w:12.75%;--n:2;--d:385ms;--c:var(--c3)" data-k="7" data-t="15.20–16.25" data-what="Materialeliste.xlsx i Excel"></span>
       </div>
-      <p class="read">Peg eller tryk på et stykke af dagen for at se, hvad der blev arbejdet på.</p>
+      <p class="read">Tryk på dagen for at se, hvad der blev arbejdet på.</p>
     </div>
-    <p class="day-note">Opdigtet eksempel. Beløbene er timer gange timepris og ikke et løfte om indtjening.</p>
+    <p class="day-note">Opdigtet eksempel. Timer gange timepris, ikke et løfte om indtjening.</p>
   <p class="quote"><span>I aktiv brug hos bl.a. rådgivningshuset <strong>Byg og Brand</strong></span></p>
 </section>
 
@@ -195,19 +195,19 @@
   <div class="wrap">
     <div class="sec-head"><h2>Installér én gang. Så passer den sig selv.</h2></div>
     <div class="step">
-      <div><h3><i>1.</i>Arbejd, som du plejer</h3><p>CaseTrace registrerer fra første minut. Ingen knapper at huske og ingen opsætning. Holder du pause, stopper tiden af sig selv.</p></div>
-      <figure class="shot"><a href="/img/aktiviteter-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/aktiviteter-da.webp" width="1600" height="950" alt="Fanen Aktiviteter i CaseTrace med dagens dokumenter, mails og møder og tiden på hver" loading="lazy" decoding="async"></a></figure>
+      <div><h3><i>1.</i>Arbejd, som du plejer</h3><p>Tiden registreres fra første minut. Holder du pause, stopper den af sig selv.</p></div>
+      <figure class="shot"><a href="/img/aktiviteter-da.webp" title="Åbn billedet i fuld størrelse"><picture><source media="(max-width:760px)" srcset="/img/aktiviteter-tlf-da.webp" width="1120" height="856"><img src="/img/aktiviteter-da.webp" width="1600" height="950" alt="Fanen Aktiviteter i CaseTrace med dagens dokumenter, mails og møder og tiden på hver" loading="lazy" decoding="async"></picture></a></figure>
     </div>
     <div class="step">
-      <div><h3><i>2.</i>Peg på mappen med dine sager</h3><p>Så deles tiden ned pr. sag og pr. fil. Skriv timer og timepris på, og få besked, før budgettet er brugt.</p><p>Det er valgfrit. Du kan også oprette sager uden en mappe.</p></div>
-      <figure class="shot"><a href="/img/mappetid-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/mappetid-da.webp" width="1600" height="950" alt="Fanen Mappetid med fire sager, tid pr. fil og budget i timer og kroner" loading="lazy" decoding="async"></a></figure>
+      <div><h3><i>2.</i>Peg på mappen med dine sager</h3><p>Så står tiden pr. sag og fil, med budget i timer og kroner. Du kan også oprette sager uden mappe.</p></div>
+      <figure class="shot"><a href="/img/mappetid-da.webp" title="Åbn billedet i fuld størrelse"><picture><source media="(max-width:760px)" srcset="/img/mappetid-tlf-da.webp" width="904" height="816"><img src="/img/mappetid-da.webp" width="1600" height="950" alt="Fanen Mappetid med fire sager, tid pr. fil og budget i timer og kroner" loading="lazy" decoding="async"></picture></a></figure>
     </div>
     <div class="step">
-      <div><h3><i>3.</i>Send timerne videre</h3><p>«Klar til fakturering» samler det, du mangler at sende. Lav en timeoversigt som PDF, eller send en fakturakladde til e-conomic eller Billy.</p></div>
-      <div><figure class="shot"><a href="/img/klar-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/klar-da.webp" width="1600" height="899" alt="Vinduet Klar til fakturering med timer, beløb og ældste dag pr. sag" loading="lazy" decoding="async"></a></figure>
-      <figure class="shot paper"><a href="/img/timeoversigt-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/timeoversigt-da.webp" width="1580" height="500" alt="Timeoversigt som PDF med timer pr. fil, timepris og beløb" loading="lazy" decoding="async"></a><figcaption>Klienten spørger, hvad der gik fire timer på? Her står det fil for fil.</figcaption></figure></div>
+      <div><h3><i>3.</i>Send timerne videre</h3><p>Som PDF eller som fakturakladde til <span class="nb">e-conomic</span> og Billy.</p></div>
+      <div><figure class="shot pc"><a href="/img/klar-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/klar-da.webp" width="1600" height="899" alt="Vinduet Klar til fakturering med timer, beløb og ældste dag pr. sag" loading="lazy" decoding="async"></a></figure>
+      <figure class="shot sheet"><a href="/img/timeoversigt-da.webp" title="Åbn billedet i fuld størrelse"><p><b>Timeoversigt</b><span>Nørgaard mod Holm ApS</span></p><table><thead><tr><th>Sag / fil</th><th></th><th>Timer</th></tr></thead><tbody><tr><td>Bilag 4 - Lejekontrakt.pdf</td><td><i style="--v:100%"></i></td><td>5,55</td></tr><tr><td>Tidslinje sagsforløb.xlsx</td><td><i style="--v:86%"></i></td><td>4,76</td></tr><tr><td>Stævning.docx</td><td><i style="--v:81%"></i></td><td>4,47</td></tr><tr><td>Korrespondance modpart.msg</td><td><i style="--v:78%"></i></td><td>4,33</td></tr><tr><td>Svarskrift udkast.docx</td><td><i style="--v:71%"></i></td><td>3,96</td></tr></tbody><tfoot><tr><td colspan="2">I alt</td><td>23,70</td></tr><tr><td>Beløb</td><td colspan="2">43.845,00 DKK</td></tr></tfoot></table><small>Afrundet pr. dag til 6 min-enheder. Målt tid: 23,07 t</small></a><figcaption>Hvad gik der fire timer på? Her står det fil for fil.</figcaption></figure></div>
     </div>
-    <p class="small">Billederne viser det rigtige program med opdigtede sager.</p>
+    <p class="small">Rigtige billeder af programmet med opdigtede sager.</p>
     <div class="film" id="screenshots">
       <h3>Se CaseTrace på video</h3>
       <video controls preload="none" playsinline width="1280" height="720" poster="/videos/casetrace-guide-forside.jpg" aria-label="Video: gennemgang af CaseTrace">
@@ -216,62 +216,63 @@
         <track kind="subtitles" srclang="en" label="English" src="/videos/casetrace-guide.en.vtt">
         Din browser kan ikke afspille videoen. <a href="/videos/casetrace-guide.mp4">Hent den her</a>.
       </video>
-      <p class="small">Knap 8 minutter med danske undertekster. Videoen er optaget med programmets tidligere udseende.</p>
+      <p class="small">Knap 8 minutter. Optaget med programmets tidligere udseende.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap sec" id="hvem">
   <div class="sec-head"><h2>Til alle, der fakturerer deres tid</h2></div>
-  <div class="aud-grid">
-    <a class="aud-link" href="/advokater.html">Advokater</a>
-    <a class="aud-link" href="/revisorer.html">Revisorer og bogholdere</a>
-    <a class="aud-link" href="/konsulenter.html">Rådgivere og konsulenter</a>
-    <a class="aud-link" href="/arkitekter-ingenioerer.html">Arkitekter og ingeniører</a>
-    <a class="aud-link" href="/bureauer.html">Bureauer</a>
-    <a class="aud-link" href="/freelancere.html">Freelancere</a>
-    <a class="aud-link" href="/oversaettere.html">Oversættere</a>
-    <a class="aud-link" href="/patentbureauer.html">Patentbureauer</a>
-    <a class="aud-link" href="/taksatorer.html">Taksatorer</a>
-    <a class="aud-link" href="/byggesagkyndige.html">Byggesagkyndige</a>
-    <a class="aud-link" href="/computertid.html">Overblik over computertid</a>
+  <div class="chips">
+    <a href="/advokater.html">Advokater</a>
+    <a href="/revisorer.html">Revisorer og bogholdere</a>
+    <a href="/konsulenter.html">Rådgivere og konsulenter</a>
+    <a href="/arkitekter-ingenioerer.html">Arkitekter og ingeniører</a>
+    <a href="/bureauer.html">Bureauer</a>
+    <a href="/freelancere.html">Freelancere</a>
+    <a href="/oversaettere.html">Oversættere</a>
+    <a href="/patentbureauer.html">Patentbureauer</a>
+    <a href="/taksatorer.html">Taksatorer</a>
+    <a href="/byggesagkyndige.html">Byggesagkyndige</a>
+    <a href="/computertid.html">Overblik over computertid</a>
   </div>
 </section>
 
 <section class="sec tinted" id="funktioner">
   <div class="wrap">
     <div class="sec-head"><h2>Alt, du har brug for. Intet, du ikke har.</h2></div>
-    <div class="group"><h3>Fanger tiden</h3><dl>
-      <div><dt>Alt registreres af sig selv</dt><dd>Programmer, vinduer og dokumenter registreres, mens du arbejder, og lokale filer helt ned til den enkelte fil og mappe.</dd></div>
-      <div><dt>Mails og dokumenter pr. emne</dt><dd>Gmail og Outlook på nettet står mail for mail, og Outlook-programmet også, hvis du slår det til. SharePoint, OneDrive og Teams står pr. dokument og samtale. Kun emne og afsender læses, aldrig selve teksten.</dd></div>
-      <div><dt>Møder, opkald og tid ude af huset</dt><dd>Hent møder fra Outlook, registrér et opkald, eller læg tiden på en sag, når du kommer tilbage til computeren.</dd></div>
-      <div><dt>Du bestemmer, hvad der logges</dt><dd>Blokér et domæne eller et program med et højreklik. Pauser tæller kun med, hvis du vil.</dd></div>
-      <div><dt>Stille under møder</dt><dd>Når CaseTrace kan se, at du er i et møde eller deler skærm, venter dens beskeder til bagefter. Ikke alle delinger kan ses, så sags- og klientnavne kan også skjules helt.</dd></div>
-    </dl></div>
-    <div class="group"><h3>Lægger den på sagen</h3><dl>
-      <div><dt>Automatisk kunde</dt><dd>Åbner du en fil fra en kundes mappe, lægges browser, mails og møder på samme kunde, indtil du går videre til en anden, eller der er gået 15 minutter uden tegn fra kunden. Alt er mærket «automatisk» og kan fravælges.</dd></div>
-      <div><dt>Foreslår selv sagen</dt><dd>CaseTrace genkender sagen ud fra dine egne mappenavne. Vælger du selv, finder et par bogstaver den.</dd></div>
-      <div><dt>Ny sag med konflikttjek</dt><dd>Mappe, undermapper, sagsnummer og timepris oprettes i ét trin. Først tjekkes kunde og modparter mod dine egne kunder og sager, kun på din egen computer, og hvert tjek logges.</dd></div>
-      <div><dt>Firmafil til kolleger</dt><dd>Gem firmaets sager, timepriser og regler i én fil, fx i jeres fælles OneDrive. Kollegerne ser, hvad der er nyt, før noget hentes. Aldrig registreret tid eller adgangskoder.</dd></div>
-    </dl></div>
-    <div class="group"><h3>Gør den klar til fakturaen</h3><dl>
-      <div><dt>Klar til fakturering</dt><dd>Ét overblik over tid, du ikke har faktureret endnu, pr. klient og sag. Du kan skrive ned, før det går af sted.</dd></div>
-      <div><dt>Kladde til e-conomic og Billy</dt><dd>Send timerne som fakturakladde. Kun timer pr. sag og dag, aldrig filnavne eller vinduestitler, og først når du trykker send. Til andre programmer er der PDF og CSV.</dd></div>
-      <div><dt>Budget, klippekort og fast pris</dt><dd>Få besked ved 25, 50, 75 og 100 %. Har sagen fast pris eller månedshonorar, kan du se den reelle timepris.</dd></div>
-      <div><dt>Månedslukning</dt><dd>Saml hele månedens dokumentation, sag for sag, i én mappe.</dd></div>
-      <div><dt>Afregning i hele enheder</dt><dd>6, 15 eller 30 minutter pr. sag. Dokumentation, rapport og faktura viser samme tal.</dd></div>
-    </dl></div>
+    <div class="pair"><figure class="shot"><h3>Hvornår lavede du hvad?</h3><a href="/img/tidslinje-da.webp" title="Åbn billedet i fuld størrelse"><picture><source media="(max-width:760px)" srcset="/img/tidslinje-tlf-da.webp" width="1100" height="828"><img src="/img/tidslinje-da.webp" width="1600" height="950" alt="Tidslinjen i CaseTrace med dagens programmer og dokumenter, klokkeslæt og tid" loading="lazy" decoding="async"></picture></a></figure><figure class="shot"><h3>Ugen, dag for dag</h3><a href="/img/dashboard-da.webp" title="Åbn billedet i fuld størrelse"><picture><source media="(max-width:760px)" srcset="/img/dashboard-tlf-da.webp" width="924" height="764"><img src="/img/dashboard-da.webp" width="1600" height="950" alt="Dashboard med tiden i dag, ugens søjler og andelen af tid på sager" loading="lazy" decoding="async"></picture></a></figure></div>
+    <div class="fold">
+    <details class="grp" open><summary>Fanger tiden</summary><div>
+      <details><summary>Alt registreres af sig selv</summary><p>Programmer, vinduer og dokumenter registreres, mens du arbejder, og lokale filer helt ned til den enkelte fil og mappe.</p></details>
+      <details><summary>Mails og dokumenter pr. emne</summary><p>Gmail og Outlook på nettet står mail for mail, og Outlook-programmet også, hvis du slår det til. SharePoint, OneDrive og Teams står pr. dokument og samtale. Kun emne og afsender læses, aldrig selve teksten.</p></details>
+      <details><summary>Møder, opkald og tid ude af huset</summary><p>Hent møder fra Outlook, registrér et opkald, eller læg tiden på en sag, når du kommer tilbage til computeren.</p></details>
+      <details><summary>Du bestemmer, hvad der logges</summary><p>Blokér et domæne eller et program med et højreklik. Pauser tæller kun med, hvis du vil.</p></details>
+      <details><summary>Stille under møder</summary><p>Når CaseTrace kan se, at du er i et møde eller deler skærm, venter dens beskeder til bagefter. Ikke alle delinger kan ses, så sags- og klientnavne kan også skjules helt.</p></details>
+    </div></details>
+    <details class="grp" open><summary>Lægger den på sagen</summary><div>
+      <details><summary>Automatisk kunde</summary><p>Åbner du en fil fra en kundes mappe, lægges browser, mails og møder på samme kunde, indtil du går videre til en anden, eller der er gået 15 minutter uden tegn fra kunden. Alt er mærket «automatisk» og kan fravælges.</p></details>
+      <details><summary>Foreslår selv sagen</summary><p>CaseTrace genkender sagen ud fra dine egne mappenavne. Vælger du selv, finder et par bogstaver den.</p></details>
+      <details><summary>Ny sag med konflikttjek</summary><p>Mappe, undermapper, sagsnummer og timepris oprettes i ét trin. Først tjekkes kunde og modparter mod dine egne kunder og sager, kun på din egen computer, og hvert tjek logges.</p></details>
+      <details><summary>Firmafil til kolleger</summary><p>Gem firmaets sager, timepriser og regler i én fil, fx i jeres fælles OneDrive. Kollegerne ser, hvad der er nyt, før noget hentes. Aldrig registreret tid eller adgangskoder.</p></details>
+    </div></details>
+    <details class="grp" open><summary>Gør den klar til fakturaen</summary><div>
+      <details><summary>Klar til fakturering</summary><p>Ét overblik over tid, du ikke har faktureret endnu, pr. klient og sag. Du kan skrive ned, før det går af sted.</p></details>
+      <details><summary>Kladde til e-conomic og Billy</summary><p>Send timerne som fakturakladde. Kun timer pr. sag og dag, aldrig filnavne eller vinduestitler, og først når du trykker send. Til andre programmer er der PDF og CSV.</p></details>
+      <details><summary>Budget, klippekort og fast pris</summary><p>Få besked ved 25, 50, 75 og 100 %. Har sagen fast pris eller månedshonorar, kan du se den reelle timepris.</p></details>
+      <details><summary>Månedslukning</summary><p>Saml hele månedens dokumentation, sag for sag, i én mappe.</p></details>
+      <details><summary>Afregning i hele enheder</summary><p>6, 15 eller 30 minutter pr. sag. Dokumentation, rapport og faktura viser samme tal.</p></details>
+    </div></details>
+    </div>
   </div>
+
 </section>
 
 <section class="wrap sec" id="delt-tid">
-  <div class="sec-head"><h2>Se hele teamets tid, hvis I vil</h2><p>Arbejder I flere i samme OneDrive-mappe, kan CaseTrace lægge jeres timer sammen. Det er frivilligt pr. mappe og kræver hverken server eller konto.</p></div>
-  <div class="three">
-    <div><h3>Tid pr. fil, pr. person</h3><p>Én række pr. fil og én kolonne pr. kollega, og hvad sagen kostede i alt.</p></div>
-    <div><h3>Alle navngiver kun sig selv</h3><p>Hver enkelt vælger sit eget navn. Ingen kan omdøbe dig.</p></div>
-    <div><h3>Kun den mappe, I har valgt</h3><p>Kun tid pr. dag og fil for den ene mappe. Aldrig indhold eller resten af din computer.</p></div>
-  </div>
-  <p class="small">Kræver CaseTrace på hver maskine. Tallene er nogle få minutter forsinkede, fordi OneDrive skal synkronisere.</p>
+  <div class="sec-head"><h2>Se hele teamets tid, hvis I vil</h2><p>Arbejder I i samme OneDrive-mappe, kan timerne lægges sammen. Uden server og konto.</p></div>
+  <div class="team"><table><thead><tr><th scope="col">Strandvejen 14, tilbygning</th><th scope="col">Anna</th><th scope="col">Bo</th><th scope="col">Mette</th><th scope="col">I alt</th></tr></thead><tbody><tr><th scope="row">Plan og snit.rvt</th><td style="--v:1.00">6,5</td><td style="--v:0.46">3,0</td><td class="nul">–</td><td class="sum-c">9,5</td></tr><tr><th scope="row">Ansøgning.docx</th><td style="--v:0.23">1,5</td><td class="nul">–</td><td style="--v:0.62">4,0</td><td class="sum-c">5,5</td></tr><tr><th scope="row">Mængder.xlsx</th><td class="nul">–</td><td style="--v:0.38">2,5</td><td style="--v:0.15">1,0</td><td class="sum-c">3,5</td></tr></tbody></table><p><b>18,5 t</b> <b>17.575 kr.</b></p></div>
+  <p class="day-note">Opdigtet eksempel.</p>
+  <div class="fold one"><div><details><summary>Hvad kan kollegerne se?</summary><p>Kun tid pr. dag og fil for den ene mappe, I har valgt. Aldrig indhold eller resten af din computer. Det er frivilligt pr. mappe, og hver enkelt vælger sit eget navn. Kræver CaseTrace på hver maskine. Tallene er nogle få minutter forsinkede, fordi OneDrive skal synkronisere.</p></details></div></div>
 </section>
 
 <section class="sec tinted" id="beregner">
@@ -282,7 +283,7 @@
         <div class="calc-field"><label for="calcRate">Din timepris</label><div class="val"><span id="calcRateVal">750</span><span class="u">kr. i timen</span></div><input class="calc-range" type="range" id="calcRate" min="100" max="2500" step="50" value="750"></div>
         <div class="calc-field"><label for="calcHours">Glemte timer om ugen</label><div class="val"><span id="calcHoursVal">2</span><span class="u">timer</span></div><input class="calc-range" type="range" id="calcHours" min="0" max="15" step="0.5" value="2"></div>
       </div>
-      <div class="calc-result" aria-live="polite"><div class="rl">Muligt tab på et år</div><div class="rn" id="calcOut">69.000 kr.</div><p class="calc-note">Regneeksempel: timepris gange glemte timer gange 46 arbejdsuger. Beregningen sker i din browser og sendes ingen steder.</p></div>
+      <div class="calc-result" aria-live="polite"><div class="rl">Muligt tab på et år</div><div class="rn" id="calcOut">69.000 kr.</div><p class="calc-note">Timepris × glemte timer × 46 uger. Regnes i din browser og sendes ingen steder.</p></div>
     </div>
   </div>
 </section>
@@ -291,13 +292,13 @@
   <div class="wrap cols">
     <div>
       <h2>Dine data ligger på din egen computer</h2>
-      <p>Passiv registrering er mere objektiv end at skrive timer ned bagefter. Derfor skal du også kunne stole på, hvor den ligger. CaseTrace er lavet med advokaters tavshedspligt for øje.</p>
+      <p>CaseTrace er lavet med advokaters tavshedspligt for øje.</p>
       <div class="links"><a class="btn btn-gold" href="/it-dokumentation.html">Dokumentation til IT-afdelingen</a><a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a></div>
     </div>
     <ul class="ticks">
       <li>Registreringerne gemmes lokalt, ikke i andres sky</li>
       <li>Ingen telemetri i programmet</li>
-      <li>Åbent dataformat (SQLite), så du altid kan se efter</li>
+      <li>Åbent dataformat (SQLite)</li>
       <li>Eksportér eller slet det hele, når du vil</li>
       <li>Installeres uden administrator-rettigheder</li>
     </ul>
@@ -313,8 +314,7 @@
 <section class="sec tinted" id="hvorfor">
   <div class="wrap duo">
     <h2>Hej, jeg hedder Julian</h2>
-    <div><p>Jeg er udvikler, ikke advokat eller revisor. Men jeg har selv siddet med en faktura og prøvet at regne ud, hvad ugen gik med, og hver gang manglede der timer, jeg havde glemt at skrive ned.</p>
-    <p>Alt, jeg kunne finde, krævede abonnement, konto eller at mine data lå på en andens server. Så byggede jeg selv det, jeg manglede, og jeg bruger det hver dag. Det er gratis, fordi jeg lavede det til mig selv først.</p></div>
+    <div><p>Jeg er udvikler, ikke advokat eller revisor. Men hver gang jeg skrev en faktura, manglede der timer, jeg havde glemt. Så byggede jeg selv det, jeg manglede. Det er gratis, fordi jeg lavede det til mig selv først.</p></div>
   </div>
 </section>
 
@@ -329,10 +329,10 @@
 <section class="sec tinted cta" id="download">
   <div class="wrap">
   <h2>Gratis at bruge, og i gang på to minutter</h2>
-  <p class="lead" style="margin-top:1.2rem">Alle funktioner fra første dag. De første 30 dage kræver intet. Derefter skriver du din e-mail og får en gratis licens, som fornys med ét klik hver 6. måned. Ingen adgangskode, intet kreditkort, ingen binding.</p>
+  <p class="lead" style="margin-top:1.2rem">De første 30 dage kræver intet. Derefter skriver du din e-mail og får en gratis licens, som fornys med ét klik hver 6. måned.</p>
   <div class="get">
         <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a></div>
-        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
+        <p>Gratis og Microsoft-verificeret. Eller <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hent .exe-installeren</a> (<span class="dl-size">70 MB</span>).</p>
       </div>
   </div>
 </section>
@@ -356,7 +356,7 @@
   </div>
   <div class="wrap"><p class="legal">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</p></div>
 </footer>
-<script src="/site.js"></script>
+<script src="/site.js?v=2"></script>
 <script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

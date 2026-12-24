@@ -123,7 +123,7 @@ section.sec.tinted:has(+section.sec.tinted){border-bottom:0}
 .day-note{margin-top:.8rem;font-size:.92rem;color:var(--ink-3)}
 
 /* ── Trin med rigtige billeder ── */
-.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:2rem 3.4rem;align-items:start;padding:2.6rem 0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:2rem 3.4rem;align-items:start;padding:2.6rem 0;border-top:1px solid var(--line)}
 .step h3{font-size:1.55rem;letter-spacing:-.025em;line-height:1.18;margin-bottom:.8rem}
 .step h3 i{font-style:normal;color:var(--green);margin-right:.5rem}
 .step p{color:var(--ink-2);max-width:26rem}
@@ -133,6 +133,46 @@ section.sec.tinted:has(+section.sec.tinted){border-bottom:0}
 .shot a{display:block;border-radius:10px;cursor:zoom-in}
 .shot.paper img{background:#fff;border:1px solid var(--line)}
 .shot+.shot{margin-top:1.4rem}
+.shot picture{display:block}
+.shot>h3{margin-bottom:.9rem}
+.pair .shot{margin-top:0}
+.nb,.get a.exe{white-space:nowrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;margin-bottom:3.4rem}
+.sheet{margin-top:1.4rem}
+.sheet a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.4rem 1.6rem;color:var(--ink);text-decoration:none}
+.sheet p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;max-width:none;color:var(--ink);margin-bottom:.8rem}.sheet p b{font-size:1.2rem}.sheet p span{color:var(--ink-3)}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet th{font-weight:500;font-size:.88rem;color:var(--ink-3);text-align:left;padding:.4rem 0;border-bottom:1px solid var(--line)}
+.sheet td{padding:.5rem 0}.sheet tbody td:nth-child(2){width:38%;padding-left:1rem;padding-right:1rem}
+.sheet th:last-child,.sheet td:last-child{text-align:right;font-family:var(--mono);white-space:nowrap}
+.sheet td i{display:block;width:var(--v);height:10px;border-radius:3px;background:var(--green)}
+.sheet tfoot td{font-weight:650;padding:.2rem 0}.sheet tfoot tr:first-child td{border-top:2px solid var(--ink);padding-top:.7rem}
+.sheet small{display:block;margin-top:.6rem;color:var(--ink-3)}
+
+/* ── Korte titler, der foldes ud ── */
+.fold{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 2.6rem}
+.fold.one{grid-template-columns:minmax(0,44rem);margin-top:1.6rem}
+.fold .grp>summary{font-size:1.24rem;font-weight:650;letter-spacing:-.02em;padding-top:0;cursor:default;pointer-events:none}
+.fold .grp>summary::before,.fold .grp>summary::after{display:none}
+.fold details:not(.grp){border-top:1px solid var(--line)}.fold details:not(.grp):last-child{border-bottom:1px solid var(--line)}
+.fold summary{list-style:none;cursor:pointer;position:relative;padding:.85rem 2rem .85rem 0;font-weight:550;line-height:1.35}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before,.fold summary::after{content:"";position:absolute;right:.2rem;top:1.45rem;width:12px;height:2px;background:var(--green)}
+.fold summary::after{transform:rotate(90deg)}.fold details[open]>summary::after{display:none}
+.fold summary:hover{color:var(--green)}
+.fold details p{padding:0 0 1rem;color:var(--ink-2);font-size:1rem;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:.7rem}
+.chips a{background:var(--white);border:1px solid #b4c1b9;border-radius:99px;padding:.6rem 1.15rem;text-decoration:none;font-weight:550}
+.chips a:hover{border-color:var(--green);color:var(--green)}
+
+/* ── Delt tid: hvem brugte tid på hvad ── */
+.team{background:var(--app);color:#e9efeb;border-radius:14px;padding:1.3rem 1.6rem 1.5rem}
+.team table{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed}
+.team th{font-weight:550;text-align:center;padding:.5rem .2rem}.team th:first-child{text-align:left;width:36%;overflow:hidden;text-overflow:ellipsis}
+.team thead th{color:#aebbb3}.team tbody th{white-space:nowrap}
+.team td{font-family:var(--mono);text-align:center;padding:.85rem .2rem;border-radius:6px;background:rgba(75,191,115,calc(.16 + var(--v)*.62));color:#fff}
+.team td.nul{background:var(--app-2);color:#8b9891}.team td.sum-c{background:none;color:var(--gold-hi)}
+.team p{display:flex;justify-content:flex-end;gap:1.6rem;font-family:var(--mono);font-size:1.25rem;color:var(--gold-hi);border-top:1px solid var(--app-line);margin-top:.7rem;padding-top:.9rem}
 .film{max-width:920px;margin:3.4rem auto 0}
 .film video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:1rem;border-radius:10px;background:#000}
 .film .small{margin-top:.8rem}
@@ -290,15 +330,26 @@ footer{border-top:1px solid var(--line);padding:3.4rem 0 2.6rem;background:var(-
   .hero .cols,.deep .cols,.calc-card{grid-template-columns:1fr;gap:2rem}
   .step,.group,.duo{grid-template-columns:1fr;gap:1.4rem}
   .step p{max-width:42rem}
+  .fold{grid-template-columns:1fr 1fr}
   .foot{grid-template-columns:repeat(3,1fr)}.foot>div:first-child{grid-column:1/-1}
 }
 @media(max-width:760px){
   .wrap{padding-left:1.25rem;padding-right:1.25rem}
-  .sec{padding-top:3.8rem;padding-bottom:3.8rem}
+  .sec{padding-top:3.2rem;padding-bottom:3.2rem}
   .hero{padding-top:2.4rem}.sec-hero{padding-top:2rem;padding-bottom:2.6rem}
   .nav{gap:.9rem;height:62px}
   .aud-grid,.fgrid,.three,.checks,.group dl{grid-template-columns:1fr}
   .aud-grid{column-gap:0}
+  .shot.pc{display:none}.shot.pc+.sheet{margin-top:0}
+  .pair,.fold,.fold.one{grid-template-columns:1fr;gap:2.2rem}.pair{margin-bottom:2.6rem}
+  .step{padding:2rem 0;gap:1.1rem}
+  .sheet a{padding:1.1rem 1rem;font-size:.95rem}.sheet tbody td:nth-child(2){width:20%;padding-left:.6rem;padding-right:.6rem}
+  .fold{gap:0!important}.fold .grp{border-top:1px solid var(--line)}.fold .grp:last-child{border-bottom:1px solid var(--line)}
+  .fold .grp>summary{padding:1.05rem 2rem 1.05rem 0;font-size:1.15rem;cursor:pointer;pointer-events:auto}
+  .fold .grp>summary::before,.fold .grp>summary::after{display:block;top:1.75rem}.fold .grp[open]>summary::after{display:none}
+  .fold .grp>div{padding:0 0 1rem 1rem}.fold .grp>div details:first-child{border-top:0}.fold .grp>div details:last-child{border-bottom:0}
+  .chips{gap:.5rem}.chips a{padding:.55rem .95rem;font-size:.97rem}
+  .team{padding:.9rem .7rem 1.1rem;margin-left:-.4rem;margin-right:-.4rem;font-size:.9rem}.team table{border-spacing:3px}.team th:first-child{width:38%}
   .ps-item,.art-card{grid-template-columns:1fr}.art-card .more{grid-column:1}
   .get,.get .row{width:100%}.get .btn{width:100%}
   .day{padding:1.1rem 1rem 1.2rem;border-radius:12px;margin-left:-.4rem;margin-right:-.4rem}
