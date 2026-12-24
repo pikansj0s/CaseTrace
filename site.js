@@ -40,20 +40,10 @@
     a.addEventListener('click', function(e){ e.preventDefault(); download(a); });
   });
 
-  /* ── Telefon, tablet og Mac: programmet kan ikke installeres dér, så hjælp videre ── */
+  /* ── Telefon, tablet og Mac: samme knap, men .exe-linket giver ingen mening dér ── */
   if(!/Windows/i.test(navigator.userAgent)){
-    document.querySelectorAll('.get').forEach(function(box){
-      var url = 'https://casetrace.dk/' + (EN ? 'en/' : '');
-      box.innerHTML = '<p>' + T('CaseTrace er til Windows-pc’er.', 'CaseTrace runs on Windows PCs.') + '</p><div class="row"></div>' +
-        '<p><a class="exe" href="https://apps.microsoft.com/detail/9P96JCMB522V" rel="noopener">' + T('Se den i Microsoft Store', 'See it in Microsoft Store') + '</a></p>';
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn btn-dark btn-lg';
-      b.textContent = T('Send linket til din computer', 'Send the link to your computer');
-      b.addEventListener('click', function(){
-        if(navigator.share) navigator.share({title:'CaseTrace', url:url}).catch(function(){});
-        else location.href = 'mailto:?subject=CaseTrace&body=' + encodeURIComponent(url);
-      });
-      box.querySelector('.row').appendChild(b);
+    document.querySelectorAll('.get > p').forEach(function(p){
+      p.textContent = T('Gratis at bruge. Programmet kører på Windows, så hent det på din pc.', 'Free to use. The program runs on Windows, so get it on your PC.');
     });
   }
 

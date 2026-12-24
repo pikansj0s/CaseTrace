@@ -133,6 +133,9 @@ section.sec.tinted:has(+section.sec.tinted){border-bottom:0}
 .shot a{display:block;border-radius:10px;cursor:zoom-in}
 .shot.paper img{background:#fff;border:1px solid var(--line)}
 .shot+.shot{margin-top:1.4rem}
+.film{max-width:920px;margin:3.4rem auto 0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:1rem;border-radius:10px;background:#000}
+.film .small{margin-top:.8rem}
 .shot figcaption{font-size:.94rem;color:var(--ink-3);margin-top:.7rem;line-height:1.45}
 .shot-sec{padding-bottom:4rem}
 .shot-sec+section.sec:not(.tinted){padding-top:1.4rem}
