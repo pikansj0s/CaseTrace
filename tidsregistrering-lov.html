@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15181f">
+<meta name="theme-color" content="#f2f5f3">
 
-<title>Lovpligtig tidsregistrering: kravene i 2026 · CaseTrace</title>
+<title>Lovpligtig tidsregistrering: det kræver loven · CaseTrace</title>
 <meta name="description" content="Lovpligtig tidsregistrering siden 1. juli 2024: ansattes daglige arbejdstid skal registreres og gemmes i 5 år. Se kravene — og dokumentér automatisk og gratis.">
 <link rel="canonical" href="https://casetrace.dk/tidsregistrering-lov.html">
 <link rel="alternate" hreflang="da" href="https://casetrace.dk/tidsregistrering-lov.html">
@@ -19,22 +19,20 @@
 <meta property="og:site_name" content="CaseTrace">
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://casetrace.dk/tidsregistrering-lov.html">
-<meta property="og:title" content="Lovpligtig tidsregistrering: kravene i 2026">
+<meta property="og:title" content="Lovpligtig tidsregistrering: det kræver loven">
 <meta property="og:description" content="Lovpligtig tidsregistrering siden 1. juli 2024: ansattes daglige arbejdstid skal registreres og gemmes i 5 år. Se kravene — og dokumentér automatisk og gratis.">
 <meta property="og:image" content="https://casetrace.dk/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lovpligtig tidsregistrering: kravene i 2026">
+<meta name="twitter:title" content="Lovpligtig tidsregistrering: det kræver loven">
 <meta name="twitter:description" content="Lovpligtig tidsregistrering siden 1. juli 2024: ansattes daglige arbejdstid skal registreres og gemmes i 5 år. Se kravene — og dokumentér automatisk og gratis.">
 <meta name="twitter:image" content="https://casetrace.dk/og-image.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="/landing.css">
+<!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
+<link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css">
 
 <script type="application/ld+json">
 {
@@ -44,7 +42,7 @@
       "@type": "WebPage",
       "@id": "https://casetrace.dk/tidsregistrering-lov.html#webpage",
       "url": "https://casetrace.dk/tidsregistrering-lov.html",
-      "name": "Lovpligtig tidsregistrering: Kravene i 2026 (arbejdstidsloven)",
+      "name": "Lovpligtig tidsregistrering: kravene i arbejdstidsloven",
       "inLanguage": "da-DK",
       "isPartOf": { "@id": "https://casetrace.dk/#website" },
       "description": "Reglerne for lovpligtig tidsregistrering i Danmark: hvem er omfattet, hvad systemet skal kunne, 5 års opbevaring og undtagelsen for selvtilrettelæggere."
@@ -62,11 +60,11 @@
         {
           "@type": "Question",
           "name": "Hvornår trådte kravet om tidsregistrering i kraft?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Den 1. juli 2024, som en ændring af arbejdstidsloven. Kravet gælder fortsat i 2026 og omfatter alle danske arbejdsgivere uanset størrelse og branche — også virksomheder med kun én ansat." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Den 1. juli 2024, som en ændring af arbejdstidsloven. Kravet gælder fortsat (senest kontrolleret december 2026) og omfatter alle danske arbejdsgivere uanset størrelse og branche — også virksomheder med kun én ansat." }
         },
         {
           "@type": "Question",
-          "name": "Hvad betyder 'objektivt, pålideligt og tilgængeligt'?",
+          "name": "Hvad betyder «objektivt, pålideligt og tilgængeligt»?",
           "acceptedAnswer": { "@type": "Answer", "text": "Systemet skal måle den faktiske daglige arbejdstid (ikke et skøn), give et retvisende billede der ikke kan ændres vilkårligt, og medarbejderen skal selv kunne tilgå sine egne registreringer." }
         },
         {
@@ -102,36 +100,45 @@
 </head>
 <body>
 
+<a class="skip" href="#indhold">Gå til indholdet</a>
 <header>
   <div class="wrap nav">
-    <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-    <nav class="nav-links">
+    <a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a>
+    <nav class="nav-links" aria-label="Hovedmenu">
       <a href="/#hvordan">Sådan virker det</a>
       <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
       <a href="/#sikkerhed">Sikkerhed</a>
-      <a href="/#pris">Pris</a>
-      <a href="/artikler/">Artikler</a>
+      <a href="/tidsregistrering-lov.html">Lovkrav</a>
       <a href="/#kontakt">Support</a>
     </nav>
-    <a class="btn btn-ghost" href="/en/" style="padding:.55rem .9rem;font-size:.8rem" title="English">EN</a>
-    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Download
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Hent gratis</a>
+    <details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu">
+      <a href="/#hvordan">Sådan virker det</a>
+      <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
+      <a href="/#sikkerhed">Sikkerhed</a>
+      <a href="/tidsregistrering-lov.html">Lovkrav</a>
+      <a href="/#kontakt">Support</a>
+      <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<main>
+<main id="indhold">
 <!-- ── HERO ── -->
 <section class="sec sec-hero">
   <div class="wrap">
     <div class="hero-inner">
       <div class="crumb"><a href="/">Forside</a> › <span>Lovpligtig tidsregistrering</span></div>
-      <div class="badge"><span class="dot"></span>Arbejdstidsloven · Gældende siden 1. juli 2024</div>
-      <h1>Lovpligtig tidsregistrering — kravene forklaret</h1>
-      <p class="lead">Siden 1. juli 2024 har alle danske arbejdsgivere skullet registrere medarbejdernes <strong>daglige arbejdstid</strong> i et <strong>objektivt, pålideligt og tilgængeligt</strong> system — og gemme oplysningerne i <strong>5 år</strong>. Her er reglerne på almindeligt dansk, og den gratis måde at leve op til dem på.</p>
-      <div class="hero-actions">
-        <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-        <a class="btn btn-ghost btn-lg" href="#krav">Se kravene →</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
+      <h1>Lovpligtig tidsregistrering: kravene forklaret</h1>
+      <p class="lead">Siden 1. juli 2024 har alle danske arbejdsgivere skullet registrere medarbejdernes <strong>daglige arbejdstid</strong> i et <strong>objektivt, pålideligt og tilgængeligt</strong> system — og gemme oplysningerne i <strong>5 år</strong>. Her er reglerne på almindeligt dansk, og hvordan CaseTrace kan hjælpe med registreringen.</p>
+      <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a><a class="btn btn-ghost btn-lg" href="/#hvordan">Sådan virker det</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
       </div>
       <div class="trust-row">
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Automatisk daglig registrering</span>
@@ -142,19 +149,22 @@
   </div>
 </section>
 
+<section class="wrap shot-sec">
+  <figure class="shot"><a href="/img/tidslinje-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/tidslinje-da.webp" width="1600" height="950" alt="Tidslinje: dagen fra første til sidste registrering" decoding="async"></a><figcaption>Tidslinje: dagen fra første til sidste registrering. Sagerne er opdigtede.</figcaption></figure>
+</section>
+
 <!-- ── LOVEN KORT ── -->
 <section class="sec" id="krav">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Loven kort</span>
-      <h2>Det kræver loven <em class="gi">af dig.</em></h2>
+    <div class="sec-head">
+      <h2>Det kræver loven af dig</h2>
     </div>
-    <div class="prose reveal">
+    <div class="prose">
       <p>Kravet stammer fra en EU-dom fra 2019, der pålagde medlemslandene at sikre, at arbejdstid faktisk bliver målt — ellers kan hverken 48-timers reglen eller hviletidsreglerne håndhæves. Danmark indførte kravet med en ændring af <strong>arbejdstidsloven</strong>, vedtaget i januar 2024 og gældende fra <strong>1. juli 2024</strong>.</p>
       <p>Reglerne er ens for alle: har din virksomhed bare én medarbejder, er du omfattet — uanset branche og størrelse.</p>
       <p>Loven kræver kun den <strong>samlede daglige arbejdstid</strong> pr. medarbejder — ikke hvornår dagen startede og sluttede, og ikke hvad tiden gik med (LBK nr. 982 af 12/08/2024 § 4 b). Oplysningerne skal gemmes i 5 år efter udløbet af den 4-måneders referenceperiode, de vedrører.</p>
     </div>
-    <div class="checks reveal">
+    <div class="checks">
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Den samlede daglige arbejdstid</strong> skal registreres for hver enkelt medarbejder — ikke start- og sluttidspunkter</span></div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Systemet skal være <strong>objektivt, pålideligt og tilgængeligt</strong></span></div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span>Oplysningerne skal <strong>gemmes i 5 år</strong> efter udløbet af 4-måneders referenceperioden — og medarbejderen skal kunne se sine egne</span></div>
@@ -166,23 +176,19 @@
 <!-- ── DE TRE KRAV ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">De tre krav</span>
+    <div class="sec-head">
       <h2>Objektivt. Pålideligt. Tilgængeligt.</h2>
     </div>
     <div class="fgrid">
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="fcard">
         <h3>Objektivt</h3>
         <p>Systemet skal måle den <strong>faktiske</strong> samlede daglige arbejdstid — ikke et skøn skrevet ned fredag eftermiddag. Jo tættere registreringen er på arbejdet, jo stærkere står du.</p>
       </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="fcard">
         <h3>Pålideligt</h3>
         <p>Registreringerne skal give et retvisende billede over tid og må ikke kunne ændres vilkårligt. Konsistens dag efter dag er pointen — huller underminerer dokumentationen.</p>
       </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <div class="fcard">
         <h3>Tilgængeligt</h3>
         <p>Medarbejderen skal selv kunne tilgå sine registreringer — i hele opbevaringsperioden. En dagsoversigt på egen skærm dækker det helt naturligt.</p>
       </div>
@@ -193,11 +199,10 @@
 <!-- ── HVEM ER OMFATTET ── -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Omfattet eller undtaget?</span>
-      <h2>Hvem skal registrere — <em class="gi">og hvem slipper.</em></h2>
+    <div class="sec-head">
+      <h2>Hvem skal registrere, og hvem slipper?</h2>
     </div>
-    <div class="prose reveal">
+    <div class="prose">
       <p><strong>Omfattet:</strong> alle arbejdsgivere med mindst én lønmodtager. Det gælder også det lille advokatkontor med én sekretær og enkeltmandsvirksomheden, der lige har ansat sin første medarbejder — kravet gælder fra dag ét.</p>
       <p><strong>Undtagelse — selvtilrettelæggere:</strong> medarbejdere, der selv tilrettelægger hele deres arbejdstid, eller hvis arbejdstid ikke kan måles eller fastsættes på forhånd (typisk visse ledere og særligt betroede medarbejdere), kan undtages. Undtagelsen (§ 1, stk. 6) er snæver og skal fremgå af <strong>ansættelseskontrakten</strong> — i praksis typisk som et tillæg. Den gælder ikke automatisk.</p>
       <p><strong>Ikke omfattet:</strong> selvstændige uden ansatte skal ikke registrere deres egen tid efter loven. Men der er stadig gode grunde til at gøre det — især hvis du fakturerer pr. time. Læs <a href="/artikler/tidsregistrering-selvstaendig.html">Skal selvstændige tidsregistrere?</a></p>
@@ -209,12 +214,11 @@
 <!-- ── SELVTJEK (quiz) ── -->
 <section class="sec" id="selvtjek">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Selvtjek</span>
-      <h2>Lever jeres tidsregistrering op til <em class="gi">loven?</em></h2>
+    <div class="sec-head">
+      <h2>Lever jeres tidsregistrering op til loven?</h2>
       <p>Fem hurtige spørgsmål. Svarene beregnes i din browser og sendes ingen steder.</p>
     </div>
-    <div class="quiz-card reveal">
+    <div class="quiz-card">
       <div class="qz" data-q="1">
         <div class="qz-q"><span class="qz-num">1</span>Har din virksomhed mindst én ansat (lønmodtager)?</div>
         <div class="qz-opts"><button type="button" data-v="ja">Ja</button><button type="button" data-v="nej">Nej — selvstændig uden ansatte</button></div>
@@ -248,20 +252,19 @@
 <!-- ── SÅDAN MED CASETRACE ── -->
 <section class="sec tinted" id="hjaelp">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Hjælp til kravene — gratis</span>
-      <h2>CaseTrace registrerer computertiden <em class="gi">automatisk.</em></h2>
+    <div class="sec-head">
+      <h2>CaseTrace registrerer computertiden automatisk</h2>
     </div>
-    <div class="prose reveal">
+    <div class="prose">
       <p>CaseTrace er bygget til professionelle, der arbejder ved en computer — og netop dér opstår den daglige arbejdstid af sig selv: programmet logger automatisk, hvornår dagen starter og slutter, og registrerer pauser efter 5 minutters inaktivitet. Møder og telefonsamtaler væk fra skærmen tilføjes manuelt via <strong>«Tilføj tid»</strong>. Resultatet samles i en <strong>«Arbejdstidsrapport»</strong> (PDF/CSV) med den samlede arbejdstid pr. dag og uge, et rullende 4-måneders gennemsnit mod 48 timer og vejledende hviletid — klar til 5-års arkivering.</p>
     </div>
-    <div class="checks reveal">
+    <div class="checks">
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Objektivt:</strong> tiden måles automatisk, mens der arbejdes — intet skøn</span></div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Pålideligt:</strong> registrering hver dag, helt uden at nogen skal huske det</span></div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Tilgængeligt:</strong> medarbejderen ser sin egen dagsoversigt direkte i programmet</span></div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg><span><strong>5 års opbevaring:</strong> «Arbejdstidsrapport» som PDF/CSV, som I gemmer i jeres eget arkiv (programmets backup roterer og er ikke et 5-års-arkiv)</span></div>
     </div>
-    <div class="prose reveal" style="margin-top:1.6rem">
+    <div class="prose" style="margin-top:1.6rem">
       <div class="note"><strong>CaseTrace dækker computerbaseret arbejde.</strong> Arbejde væk fra maskinen — møder, retsmøder, telefonsamtaler — skal registreres særskilt; i CaseTrace tilføjes de manuelt med ét klik via «Tilføj tid».</div>
       <p>CaseTrace kører <strong>lokalt på den enkelte medarbejders pc</strong> — der er ingen cloud-konto og ingen databehandleraftale at holde styr på. Til et lille kontor betyder det: installér programmet på hver maskine, lad det køre, og gem en månedlig eksport i jeres arkivmappe. Det er eksporten, der er jeres 5-års-arkiv: sletter en medarbejder registreret tid i programmet, forsvinder grundlaget for rapporten også.</p>
       <div class="note">Denne side er generel information, ikke juridisk rådgivning. Er du i tvivl om din konkrete situation — fx om en medarbejder kan undtages som selvtilrettelægger — så spørg en advokat eller din arbejdsgiverforening.</div>
@@ -272,17 +275,16 @@
 <!-- ── LÆS OGSÅ ── -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Læs også</span>
-      <h2>Mere om tidsregistrering.</h2>
+    <div class="sec-head">
+      <h2>Mere om tidsregistrering</h2>
     </div>
-    <div class="aud-grid reveal">
-      <a class="aud-link" href="/artikler/tidsregistrering-selvstaendig.html">Skal selvstændige tidsregistrere? <span class="arr">→</span></a>
-      <a class="aud-link" href="/artikler/tidsregistrering-gdpr.html">Tidsregistrering og GDPR <span class="arr">→</span></a>
-      <a class="aud-link" href="/artikler/manuel-vs-automatisk-tidsregistrering.html">Manuel vs. automatisk registrering <span class="arr">→</span></a>
-      <a class="aud-link" href="/artikler/vaelg-tidsregistreringssystem.html">Sådan vælger du system (tjekliste) <span class="arr">→</span></a>
-      <a class="aud-link" href="/artikler/glemte-fakturerbare-timer.html">Hvad koster glemte timer? <span class="arr">→</span></a>
-      <a class="aud-link" href="/artikler/">Alle artikler &amp; guides <span class="arr">→</span></a>
+    <div class="aud-grid">
+      <a class="aud-link" href="/artikler/tidsregistrering-selvstaendig.html">Skal selvstændige tidsregistrere?</a>
+      <a class="aud-link" href="/artikler/tidsregistrering-gdpr.html">Tidsregistrering og GDPR</a>
+      <a class="aud-link" href="/artikler/manuel-vs-automatisk-tidsregistrering.html">Manuel vs. automatisk registrering</a>
+      <a class="aud-link" href="/artikler/vaelg-tidsregistreringssystem.html">Sådan vælger du system (tjekliste)</a>
+      <a class="aud-link" href="/artikler/glemte-fakturerbare-timer.html">Hvad koster glemte timer?</a>
+      <a class="aud-link" href="/artikler/">Alle artikler &amp; guides</a>
     </div>
   </div>
 </section>
@@ -290,12 +292,11 @@
 <!-- ── FAQ ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Ofte stillede spørgsmål.</h2>
+    <div class="sec-head">
+      <h2>Det spørger folk om</h2>
     </div>
-    <div class="faq reveal">
-      <details><summary>Hvornår trådte kravet om tidsregistrering i kraft?</summary><div class="ans">Den 1. juli 2024, som en ændring af arbejdstidsloven. Kravet gælder fortsat i 2026 og omfatter alle danske arbejdsgivere uanset størrelse og branche — også virksomheder med kun én ansat.</div></details>
+    <div class="faq">
+      <details><summary>Hvornår trådte kravet om tidsregistrering i kraft?</summary><div class="ans">Den 1. juli 2024, som en ændring af arbejdstidsloven. Kravet gælder fortsat (senest kontrolleret december 2026) og omfatter alle danske arbejdsgivere uanset størrelse og branche — også virksomheder med kun én ansat.</div></details>
       <details><summary>Hvad betyder «objektivt, pålideligt og tilgængeligt»?</summary><div class="ans">Systemet skal måle den faktiske daglige arbejdstid (ikke et skøn), give et retvisende billede der ikke kan ændres vilkårligt, og medarbejderen skal selv kunne tilgå sine egne registreringer.</div></details>
       <details><summary>Skal jeg bruge et bestemt system?</summary><div class="ans">Nej. Der er metodefrihed — papir, regneark eller software — så længe systemet kan måle den enkelte medarbejders samlede daglige arbejdstid og oplysningerne gemmes i 5 år. Automatisk registrering fjerner det daglige tastearbejde og gør tallene mere retvisende.</div></details>
       <details><summary>Hvor længe skal registreringerne gemmes?</summary><div class="ans">I 5 år — regnet fra udløbet af den 4-måneders referenceperiode, som oplysningerne vedrører (arbejdstidsloven § 4 b). Oplysningerne skal kunne dokumentere, at den gennemsnitlige ugentlige arbejdstid ikke overstiger 48 timer over referenceperioden (§ 4), og medarbejderen skal kunne tilgå sine egne data i hele perioden.</div></details>
@@ -308,57 +309,33 @@
 
 <!-- ── CTA ── -->
 <section class="sec cta" id="download">
-  <div class="wrap reveal">
-    <h2 class="serif">Lovpligtig tidsregistrering — <em class="gi">uden dagligt tastearbejde.</em></h2>
+  <div class="wrap">
+    <h2>Lovpligtig tidsregistrering uden dagligt tastearbejde</h2>
     <p>Download CaseTrace og lad registreringen ske automatisk. Ingen konto, intet kreditkort, helt gratis.</p>
-    <div class="cta-actions">
-      <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-      <a class="btn btn-ghost btn-lg" href="/#funktioner">Alle funktioner</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
-    </div>
-    <div class="dl-status" id="dl-status"></div>
-    <div class="cta-note">Windows 10 / 11 · ~<span class="dl-size">70 MB</span> installer · Alt gemmes lokalt · Ingen konto</div>
+    <p class="small">Alle funktioner fra første dag. De første 30 dage kræver intet. Derefter skriver du din e-mail og får en gratis licens, som fornys med ét klik hver 6. måned.</p>
+    <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
+      </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>
-      <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-      <div class="cp" style="margin-top:.8rem">© 2026 · Gratis automatisk tidsregistrering til danske professionelle</div>
-    </div>
-    <div class="foot-cols">
-      <div class="foot-col">
-        <h3>Brancher</h3>
-        <a href="/advokater.html">Advokater</a>
-        <a href="/revisorer.html">Revisorer</a>
-        <a href="/konsulenter.html">Konsulenter</a>
-        <a href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører</a>
-        <a href="/bureauer.html">Bureauer</a>
-        <a href="/freelancere.html">Freelancere</a>
-        <a href="/oversaettere.html">Oversættere</a>
-        <a href="/patentbureauer.html">Patentbureauer</a>
-        <a href="/taksatorer.html">Taksatorer</a>
-        <a href="/byggesagkyndige.html">Byggesagkyndige</a>
-        <a href="/computertid.html">Overblik over computertid</a>
-      </div>
-      <div class="foot-col">
-        <h3>CaseTrace</h3>
-        <a href="/#funktioner">Funktioner</a>
-        <a href="/#hvordan">Sådan virker det</a>
-        <a href="/#pris">Pris</a>
-        <a href="/#kontakt">Support</a>
-        <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a>
-        <a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a>
-        <a href="/it-dokumentation.html">IT- &amp; sikkerhedsdokumentation</a>
-        <a href="/artikler/">Artikler &amp; guides</a>
-      </div>
-    </div>
+    <div><a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a><p class="cp">Gratis tidsregistrering til Windows, lavet i Danmark.</p><p class="cp"><a href="mailto:info@casetrace.dk">info@casetrace.dk</a></p></div>
+    <div class="foot-col"><h3>Faggrupper</h3>
+      <a href="/advokater.html">Advokater</a><a href="/revisorer.html">Revisorer og bogholdere</a><a href="/konsulenter.html">Rådgivere og konsulenter</a><a href="/arkitekter-ingenioerer.html">Arkitekter og ingeniører</a><a href="/bureauer.html">Bureauer</a><a href="/freelancere.html">Freelancere</a><a href="/oversaettere.html">Oversættere</a><a href="/patentbureauer.html">Patentbureauer</a><a href="/taksatorer.html">Taksatorer</a><a href="/byggesagkyndige.html">Byggesagkyndige</a><a href="/computertid.html">Overblik over computertid</a></div>
+    <div class="foot-col"><h3>CaseTrace</h3>
+      <a href="/#hvordan">Sådan virker det</a><a href="/#funktioner">Funktioner</a><a href="/#pris">Pris</a><a href="/#beregner">Regn dit tab ud</a><a href="/#kontakt">Support</a></div>
+    <div class="foot-col"><h3>Sikkerhed og lov</h3>
+      <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a><a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a><a href="/it-dokumentation.html">IT- og sikkerhedsdokumentation</a><a href="/privatliv.html">Privatliv</a></div>
+    <div class="foot-col"><h3>Læs mere</h3>
+      <a href="/artikler/">Artikler og guides</a><a href="/alternativ-til-toggl.html">Alternativ til Toggl</a><a href="/alternativ-til-clockify.html">Alternativ til Clockify</a><a href="/alternativ-til-rescuetime.html">Alternativ til RescueTime</a></div>
   </div>
-  <div class="wrap" style="margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(128,128,128,.2);font-size:.8rem;line-height:1.6;opacity:.6">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</div>
+  <div class="wrap"><p class="legal">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</p></div>
 </footer>
-
-<script src="/landing.js"></script>
+<script src="/site.js"></script>
 <script>
 // ── Lovkravs-selvtjek: 5 spørgsmål, beregnes lokalt i browseren ──
 (function(){
@@ -394,11 +371,11 @@
       if(answers['5'] === 'nej') g.push('<strong>Undtagelse uden aftale:</strong> selvtilrettelægger-undtagelsen (§ 1, stk. 6) gælder kun, når den fremgår af ansættelseskontrakten eller et tillæg til den.');
       if(g.length === 0){
         st.textContent = 'Det ser solidt ud.';
-        note.innerHTML = 'I registrerer dagligt, medarbejderne kan se deres egne tal, I gemmer i 5 år, og undtagelser er på skrift. Husk at holde det kørende — huller i registreringen svækker dokumentationen. CaseTrace kan hjælpe med at dokumentere computertiden automatisk — <a href="#hjaelp">se hvordan →</a>';
+        note.innerHTML = 'I registrerer dagligt, medarbejderne kan se deres egne tal, I gemmer i 5 år, og undtagelser er på skrift. Husk at holde det kørende — huller i registreringen svækker dokumentationen. CaseTrace kan hjælpe med at dokumentere computertiden automatisk — <a href="#hjaelp">se hvordan</a>';
       } else {
         st.textContent = g.length === 1 ? 'Ét hul i dokumentationen.' : 'Der er huller i dokumentationen.';
         g.forEach(function(t){ const li = document.createElement('li'); li.innerHTML = t; gaps.appendChild(li); });
-        note.innerHTML = 'Hullerne er til at lukke. CaseTrace kan hjælpe med at dokumentere computertiden automatisk — dagligt, tilgængeligt for medarbejderen og med eksport til jeres 5-års arkiv. <a href="#hjaelp">Se hvordan →</a>';
+        note.innerHTML = 'Hullerne er til at lukke. CaseTrace kan hjælpe med at dokumentere computertiden automatisk — dagligt, tilgængeligt for medarbejderen og med eksport til jeres 5-års arkiv. <a href="#hjaelp">Se hvordan</a>';
       }
     }
     res.hidden = false;
@@ -406,7 +383,6 @@
   }
 })();
 </script>
-<script data-goatcounter="https://casetrace.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15181f">
+<meta name="theme-color" content="#f2f5f3">
 
 <title>Tidsregistrering for revisorer &amp; bogholdere · CaseTrace</title>
 <meta name="description" content="Automatisk tidsregistrering for revisorer og bogholdere. CaseTrace samler tiden pr. klient fra dine klientmapper — klar til afregning, uden manuel indtastning.">
@@ -30,11 +30,9 @@
 <meta name="twitter:image" content="https://casetrace.dk/og-image.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="/landing.css">
+<!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
+<link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css">
 
 <script type="application/ld+json">
 {
@@ -78,7 +76,7 @@
         {
           "@type": "Question",
           "name": "Hvor gemmes mine klientdata?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Alt gemmes lokalt på din egen maskine i en SQLite-database. Intet sendes til skyen, medmindre du selv slår e-mail-rapporter til eller sender tid eller en fakturakladde til e-conomic/Billy (kun timer pr. sag og dag, aldrig filnavne eller vinduestitler), og der er ingen telemetri — velegnet til fortrolige regnskabs- og klientoplysninger og GDPR-venligt fra dag ét." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Alt gemmes lokalt på din egen maskine i en SQLite-database. Intet sendes til skyen, medmindre du selv slår e-mail-rapporter til eller sender tid eller en fakturakladde til e-conomic/Billy (kun timer pr. sag og dag, aldrig filnavne eller vinduestitler), og der er ingen telemetri — velegnet til fortrolige regnskabs- og klientoplysninger." }
         },
         {
           "@type": "Question",
@@ -93,35 +91,44 @@
 </head>
 <body>
 
+<a class="skip" href="#indhold">Gå til indholdet</a>
 <header>
   <div class="wrap nav">
-    <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-    <nav class="nav-links">
+    <a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a>
+    <nav class="nav-links" aria-label="Hovedmenu">
       <a href="/#hvordan">Sådan virker det</a>
       <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
       <a href="/#sikkerhed">Sikkerhed</a>
-      <a href="/#pris">Pris</a>
       <a href="/tidsregistrering-lov.html">Lovkrav</a>
       <a href="/#kontakt">Support</a>
     </nav>
-    <a class="btn btn-ghost" href="/en/" style="padding:.55rem .9rem;font-size:.8rem" title="English">EN</a>
-    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Download
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Hent gratis</a>
+    <details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu">
+      <a href="/#hvordan">Sådan virker det</a>
+      <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
+      <a href="/#sikkerhed">Sikkerhed</a>
+      <a href="/tidsregistrering-lov.html">Lovkrav</a>
+      <a href="/#kontakt">Support</a>
+      <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<main>
+<main id="indhold">
 <section class="sec sec-hero">
   <div class="wrap">
     <div class="hero-inner">
       <div class="crumb"><a href="/">Forside</a> › <span>Revisorer</span></div>
-      <div class="badge"><span class="dot"></span>Til revisorer &amp; bogholdere · Windows · Gratis i øjeblikket</div>
       <h1>Tidsregistrering for revisorer og bogholdere</h1>
       <p class="lead">CaseTrace fanger automatisk alt hvad du laver — og deler tiden ned ud fra de klientmapper du arbejder i. Du får et objektivt overblik over forbrugt tid pr. klient, pr. årsregnskab og pr. opgave, helt uden timere eller manuel indtastning. Så fakturerer du retfærdigt og ved altid hvor tiden gik.</p>
-      <div class="hero-actions">
-        <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-        <a class="btn btn-ghost btn-lg" href="/#hvordan">Se hvordan det virker →</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
+      <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a><a class="btn btn-ghost btn-lg" href="/#hvordan">Sådan virker det</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
       </div>
       <div class="trust-row">
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Tid pr. klient</span>
@@ -132,33 +139,36 @@
   </div>
 </section>
 
+<section class="wrap shot-sec">
+  <figure class="shot"><a href="/img/klar-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/klar-da.webp" width="1600" height="899" alt="Klar til fakturering: hvad der mangler at blive sendt, pr. klient og sag" decoding="async"></a><figcaption>Klar til fakturering: hvad der mangler at blive sendt, pr. klient og sag. Sagerne er opdigtede.</figcaption></figure>
+</section>
+
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Derfor revisorer</span>
-      <h2>Hver klientmappe får sin <em class="gi">egen tidsopgørelse.</em></h2>
+    <div class="sec-head">
+      <h2>Hver klientmappe får sin egen tidsopgørelse</h2>
     </div>
-    <div class="prose reveal">
+    <div class="prose">
       <p>En revisors og bogholders honorar hviler på tid: timer pr. klient, eller en fast pris på en opgave du selv skal kunne stå inde for. Men tiden bliver til midt i deadline-ræset — en momsindberetning der skal afsted inden fristen, en lønkørsel, et afstemningsspørgsmål, en klient der ringer om sit årsregnskab. Det vanskelige er ikke selve bogføringen; det er at <strong>huske at notere hvert kvarter bagefter</strong>. Når flere klienter kører parallelt, smelter den fakturerbare klient-tid sammen med den interne tid — og faktureringen ender som et skøn, næsten altid i klientens favør.</p>
       <p>Heldigvis ligger revisionsarbejdet allerede struktureret: én mappe pr. klient, undermapper pr. opgave og periode, og et dokument for hvert skridt — råbalancer, bilag, indberetninger, regnskabsfiler. CaseTrace læser den struktur. Den kører passivt i baggrunden og <strong>fanger automatisk alt hvad du laver</strong> — i e-conomic, Dinero, Visma, Excel og klientmapperne — og lægger tiden ned pr. klient, pr. opgave og helt ned på den enkelte fil. Uden en eneste timer at starte og stoppe.</p>
       <p>Resultatet er et objektivt tidsgrundlag pr. klient — og et budget pr. opgave, så fast-pris-arbejde som et årsregnskab ikke stille og roligt bliver tabsgivende. Og fordi alt bliver liggende <strong>lokalt på din maskine</strong> — intet sendes til nogen sky — passer det til fortrolige klient- og regnskabsoplysninger og er til at få godkendt af både partner og IT.</p>
     </div>
-    <div class="checks reveal">
+    <div class="checks">
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Automatisk tid pr. klient, opgave og fil — intet kvarter at huske at notere</div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Fakturerbar klient-tid skilt fra intern tid — slut med skøn i klientens favør</div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Tidsbudget pr. fast-pris-opgave med varsel ved 25, 50, 75 og 100% — årsregnskabet løber ikke over i det skjulte</div>
-      <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Fortrolige klient- og regnskabsdata bliver lokalt på maskinen — GDPR-venligt fra dag ét</div>
+      <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Fortrolige klient- og regnskabsdata ligger på din egen maskine — ingen telemetri</div>
+      <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Fast månedshonorar? Se, hvad kunden reelt giver i timen, og send timerne som fakturakladde til e-conomic eller Billy</div>
     </div>
   </div>
 </section>
 
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Genkender du det?</span>
-      <h2>Stop med at underfakturere dig selv.</h2>
+    <div class="sec-head">
+      <h2>Stop med at underfakturere dig selv</h2>
     </div>
-    <div class="ps reveal">
+    <div class="ps">
       <div class="ps-item"><div class="q">Gik der 3 eller 5 timer på den klients årsregnskab?</div><div class="a">Præcis tid pr. klient og pr. opgave — logget automatisk, ikke gættet ud fra hukommelsen.</div></div>
       <div class="ps-item"><div class="q">Glemte at notere momsindberetningen og de to afstemningsopkald i deadline-ræset.</div><div class="a">Al tid i klientmappen registreres passivt — også det der plejer at falde ud, når der er travlt.</div></div>
       <div class="ps-item"><div class="q">Fast-pris-opgaven voksede, og det blev først opdaget da den var tabsgivende.</div><div class="a">Varsel ved 25, 50, 75 og 100% af det aftalte tidsbudget — mens du stadig kan nå at justere.</div></div>
@@ -169,23 +179,19 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Sådan virker det</span>
-      <h2>Automatisk tidsregistrering pr. klient — på tre trin.</h2>
+    <div class="sec-head">
+      <h2>Automatisk tidsregistrering pr. klient på tre trin</h2>
     </div>
     <div class="fgrid">
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="fcard">
         <h3>Peg på dine klientmapper</h3>
         <p>Vis CaseTrace hvor klientmapperne ligger — fx K:\Klienter\2026 eller dit dokumentarkiv. Den deler automatisk tiden ned pr. klient, pr. opgave og helt ned på det enkelte regnskab, bilag eller indberetning.</p>
       </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="fcard">
         <h3>Bogfør som du plejer</h3>
         <p>Arbejd i e-conomic, Dinero eller Visma, afstem i Excel, gør årsregnskabet færdigt. CaseTrace registrerer tiden passivt pr. klient og opgave — ingen timer at huske midt i deadline-ræset.</p>
       </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <div class="fcard">
         <h3>Rapport pr. klient</h3>
         <p>Træk en klientspecifik PDF eller CSV: tid pr. opgave og fil, timepris og total — et færdigt grundlag til honorarfakturaen, eller dokumentation hvis klienten spørger til tidsforbruget. Fakturalinjer kan desuden eksporteres i et format, der er klar til at sætte ind i Dinero, Billy m.fl.</p>
       </div>
@@ -196,17 +202,16 @@
 <!-- ── MANGE KLIENTER (automatisk kunde) ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Mange klienter på én dag</span>
-      <h2>Klientmappen viser vej — <em class="gi">også for <span style="white-space:nowrap">e-conomic</span> og skat.dk.</em></h2>
+    <div class="sec-head">
+      <h2>Klientmappen viser vej, også for <span style="white-space:nowrap">e-conomic</span> og skat.dk</h2>
     </div>
-    <div class="prose reveal">
+    <div class="prose">
       <p>En bogholder skifter klient mange gange om dagen: et bilag hos én, en momsangivelse hos en anden, et spørgsmål om lønnen hos en tredje. Tiden i klientmappen er let at fordele. Det svære er alt det rundt om — fanen i e-conomic, opslaget på skat.dk, indberetningen på Virk, mailen om det manglende bilag.</p>
       <p>Åbner du en fil fra en klientmappe — fx «Hansen VVS» — lægger CaseTrace dit øvrige arbejde på den klient: tiden i e-conomic, Dinero eller Visma og på skat.dk og Virk. Det fortsætter, indtil du åbner en fil fra en anden klient. Mails, Teams-chats og møder følger også med — peger en mail eller et møde tydeligt på en anden klient, fx på afsenderen eller mødets navn, lægges det på den i stedet. Ligger klientmapperne i mapper som «2025», «A–F» eller «Klienter», springer CaseTrace dem over og finder selve klientmappen.</p>
       <p>Mails står én for én under Uallokeret tid med et forslag til klienten ud fra emnet — og i Outlook-programmet, hvis du slår det til, også ud fra afsenderen. Dér kan du lave en regel som «mails fra @hansen-vvs.dk → Hansen VVS», så CaseTrace selv lægger dem på klienten fremover.</p>
       <p>Inden du fakturerer, gennemgår du det hele i Aktiviteter → «Pr. kunde»: hver klient kan foldes ud, og alt, der er fordelt automatisk, er mærket «automatisk». Fjern fluebenet ved det, der ikke hører til, så ligger det i Uallokeret tid igen. Er CaseTrace i tvivl — fx når du har været væk fra computeren — lægges tiden stadig på klienten, men mærkes «tjek», og den spørger: «Arbejder du stadig på Hansen VVS?» Tiden dukker op under klienten efter cirka et minut.</p>
     </div>
-    <div class="checks reveal">
+    <div class="checks">
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Klientens fil åben → tiden i e-conomic, på skat.dk og Virk lægges på samme klient</div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Mails én for én med forslag til klienten — og regler for faste afsendere i Outlook-programmet</div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Mærket «automatisk» og kan fravælges med et flueben, før du fakturerer</div>
@@ -218,47 +223,44 @@
 <!-- ── DELT TID ── -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Flere om samme klient</span>
-      <h2>Hvad kostede klienten <em class="gi">på tværs af teamet?</em></h2>
+    <div class="sec-head">
+      <h2>Hvad kostede klienten på tværs af teamet?</h2>
       <p>Et årsregnskab passerer typisk både assistent, revisor og partner — og alle arbejder i den samme klientmappe. Deler I den i OneDrive, samler CaseTrace timerne på tværs og viser dem pr. dokument og pr. person. Så bygger næste års honorar på tal frem for fornemmelser.</p>
     </div>
-    <p class="cmp-note" style="margin-top:1.1rem">Det er valgfrit pr. mappe, kræver hverken server eller konto, og alle navngiver kun sig selv. <a href="/#delt-tid">Se hvordan delt mappetid virker →</a></p>
+    <p class="cmp-note" style="margin-top:1.1rem">Det er valgfrit pr. mappe, kræver hverken server eller konto, og alle navngiver kun sig selv. <a href="/#delt-tid">Se hvordan delt mappetid virker</a></p>
   </div>
 </section>
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Også til</span>
-      <h2>Tidsregistrering til din faggruppe.</h2>
+    <div class="sec-head">
+      <h2>Tidsregistrering til din faggruppe</h2>
     </div>
-    <div class="aud-grid reveal">
-      <a class="aud-link" href="/advokater.html">Advokater &amp; jurister <span class="arr">→</span></a>
-      <a class="aud-link" href="/konsulenter.html">Konsulenter &amp; rådgivere <span class="arr">→</span></a>
-      <a class="aud-link" href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører <span class="arr">→</span></a>
-      <a class="aud-link" href="/bureauer.html">Bureauer (reklame, design, web) <span class="arr">→</span></a>
-      <a class="aud-link" href="/freelancere.html">Freelancere <span class="arr">→</span></a>
-      <a class="aud-link" href="/oversaettere.html">Oversættere &amp; bureauer <span class="arr">→</span></a>
-      <a class="aud-link" href="/patentbureauer.html">Patent- &amp; varemærkebureauer <span class="arr">→</span></a>
-      <a class="aud-link" href="/taksatorer.html">Taksatorer &amp; skadesbehandlere <span class="arr">→</span></a>
-      <a class="aud-link" href="/byggesagkyndige.html">Byggesagkyndige &amp; energikonsulenter <span class="arr">→</span></a>
-      <a class="aud-link" href="/computertid.html">Overblik over computertid <span class="arr">→</span></a>
+    <div class="aud-grid">
+      <a class="aud-link" href="/advokater.html">Advokater &amp; jurister</a>
+      <a class="aud-link" href="/konsulenter.html">Konsulenter &amp; rådgivere</a>
+      <a class="aud-link" href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører</a>
+      <a class="aud-link" href="/bureauer.html">Bureauer (reklame, design, web)</a>
+      <a class="aud-link" href="/freelancere.html">Freelancere</a>
+      <a class="aud-link" href="/oversaettere.html">Oversættere &amp; bureauer</a>
+      <a class="aud-link" href="/patentbureauer.html">Patent- &amp; varemærkebureauer</a>
+      <a class="aud-link" href="/taksatorer.html">Taksatorer &amp; skadesbehandlere</a>
+      <a class="aud-link" href="/byggesagkyndige.html">Byggesagkyndige &amp; energikonsulenter</a>
+      <a class="aud-link" href="/computertid.html">Overblik over computertid</a>
     </div>
   </div>
 </section>
 
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Ofte stillede spørgsmål.</h2>
+    <div class="sec-head">
+      <h2>Det spørger folk om</h2>
     </div>
-    <div class="faq reveal">
+    <div class="faq">
       <details><summary>Hvordan registrerer jeg tid pr. klient som revisor?</summary><div class="ans">CaseTrace kører passivt og logger automatisk al din tid — hvert program, vindue og dokument — helt uden en timer at starte og stoppe. Arbejder du i klientmapper, kan du pege CaseTrace på dem, så tiden samtidig opgøres pr. klient — årsregnskab, momsindberetning, løn og bilag.</div></details>
       <details><summary>Kan jeg se hvor meget tid jeg bruger på hver klient automatisk?</summary><div class="ans">Ja. CaseTrace giver et objektivt overblik over forbrugt tid pr. klient og pr. opgavemappe, baseret på de filer og mapper du faktisk arbejder i — ikke på et efterfølgende skøn.</div></details>
       <details><summary>Egner CaseTrace sig til bogholdere med mange små klienter?</summary><div class="ans">Ja. Du kan tracke ubegrænset antal klientmapper samtidig. Hver klient får sin egen tidsopgørelse, og du kan trække en samlet eller klientspecifik rapport som PDF eller CSV når du skal fakturere.</div></details>
-      <details><summary>Hvor gemmes mine klientdata?</summary><div class="ans">Alt gemmes lokalt på din egen maskine i en SQLite-database. Intet sendes til skyen, medmindre du selv slår e-mail-rapporter til eller sender tid eller en fakturakladde til e-conomic/Billy (kun timer pr. sag og dag, aldrig filnavne eller vinduestitler), og der er ingen telemetri — velegnet til fortrolige regnskabs- og klientoplysninger og GDPR-venligt fra dag ét.</div></details>
+      <details><summary>Hvor gemmes mine klientdata?</summary><div class="ans">Alt gemmes lokalt på din egen maskine i en SQLite-database. Intet sendes til skyen, medmindre du selv slår e-mail-rapporter til eller sender tid eller en fakturakladde til e-conomic/Billy (kun timer pr. sag og dag, aldrig filnavne eller vinduestitler), og der er ingen telemetri — velegnet til fortrolige regnskabs- og klientoplysninger.</div></details>
       <details><summary>Hvad koster CaseTrace for revisorer?</summary><div class="ans">Det er gratis. Ingen abonnement, intet kreditkort og ingen binding. Du henter programmet til Windows 10 eller 11 og er i gang på under to minutter.</div></details>
     </div>
   </div>
@@ -267,67 +269,41 @@
 <!-- ── LOVKRAV ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Lovpligtig tidsregistrering</span>
-      <h2>Et lovkrav du kan håndtere — <em class="gi">gratis.</em></h2>
-      <p>Siden 1. juli 2024 skal danske arbejdsgivere registrere medarbejdernes daglige arbejdstid — objektivt, pålideligt og gemt i 5 år. Har I ansatte, er I omfattet af kravet. CaseTrace registrerer din computertid automatisk og lokalt, så du har et automatisk grundlag for dokumentationen uden ekstra arbejde. <a href="/tidsregistrering-lov.html" style="color:var(--gold);text-decoration:underline;text-underline-offset:2px">Se hvad arbejdstidsloven kræver →</a></p>
+    <div class="sec-head">
+      <h2>Har I ansatte, skal arbejdstiden registreres</h2>
+      <p>Siden 1. juli 2024 skal danske arbejdsgivere registrere medarbejdernes daglige arbejdstid — objektivt, pålideligt og gemt i 5 år. Har I ansatte, er I omfattet af kravet. CaseTrace registrerer din computertid automatisk og lokalt, så du har et automatisk grundlag for dokumentationen uden ekstra arbejde. <a href="/tidsregistrering-lov.html">Se hvad arbejdstidsloven kræver</a></p>
     </div>
   </div>
 </section>
 
 <section class="sec cta" id="download">
-  <div class="wrap reveal">
-    <h2 class="serif">Ved altid <em class="gi">hvor tiden gik.</em></h2>
+  <div class="wrap">
+    <h2>Ved altid hvor tiden gik</h2>
     <p>Download CaseTrace og lad klientmapperne føre timesedlen for dig. Ingen konto, intet kreditkort, helt gratis.</p>
-    <div class="cta-actions">
-      <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-      <a class="btn btn-ghost btn-lg" href="/#funktioner">Alle funktioner</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
-    </div>
-    <div class="dl-status" id="dl-status"></div>
-    <div class="cta-note">Windows 10 / 11 · ~<span class="dl-size">70 MB</span> installer · Alt gemmes lokalt · Ingen konto</div>
+    <p class="small">Alle funktioner fra første dag. De første 30 dage kræver intet. Derefter skriver du din e-mail og får en gratis licens, som fornys med ét klik hver 6. måned.</p>
+    <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
+      </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>
-      <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-      <div class="cp" style="margin-top:.8rem">© 2026 · Gratis automatisk tidsregistrering til danske professionelle</div>
-    </div>
-    <div class="foot-cols">
-      <div class="foot-col">
-        <h3>Brancher</h3>
-        <a href="/advokater.html">Advokater</a>
-        <a href="/revisorer.html">Revisorer</a>
-        <a href="/konsulenter.html">Konsulenter</a>
-        <a href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører</a>
-        <a href="/bureauer.html">Bureauer</a>
-        <a href="/freelancere.html">Freelancere</a>
-        <a href="/oversaettere.html">Oversættere</a>
-        <a href="/patentbureauer.html">Patentbureauer</a>
-        <a href="/taksatorer.html">Taksatorer</a>
-        <a href="/byggesagkyndige.html">Byggesagkyndige</a>
-        <a href="/computertid.html">Overblik over computertid</a>
-      </div>
-      <div class="foot-col">
-        <h3>CaseTrace</h3>
-        <a href="/#funktioner">Funktioner</a>
-        <a href="/#hvordan">Sådan virker det</a>
-        <a href="/#pris">Pris</a>
-        <a href="/#kontakt">Support</a>
-        <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a>
-        <a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a>
-        <a href="/it-dokumentation.html">IT- &amp; sikkerhedsdokumentation</a>
-        <a href="/artikler/">Artikler &amp; guides</a>
-      </div>
-    </div>
+    <div><a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a><p class="cp">Gratis tidsregistrering til Windows, lavet i Danmark.</p><p class="cp"><a href="mailto:info@casetrace.dk">info@casetrace.dk</a></p></div>
+    <div class="foot-col"><h3>Faggrupper</h3>
+      <a href="/advokater.html">Advokater</a><a href="/revisorer.html">Revisorer og bogholdere</a><a href="/konsulenter.html">Rådgivere og konsulenter</a><a href="/arkitekter-ingenioerer.html">Arkitekter og ingeniører</a><a href="/bureauer.html">Bureauer</a><a href="/freelancere.html">Freelancere</a><a href="/oversaettere.html">Oversættere</a><a href="/patentbureauer.html">Patentbureauer</a><a href="/taksatorer.html">Taksatorer</a><a href="/byggesagkyndige.html">Byggesagkyndige</a><a href="/computertid.html">Overblik over computertid</a></div>
+    <div class="foot-col"><h3>CaseTrace</h3>
+      <a href="/#hvordan">Sådan virker det</a><a href="/#funktioner">Funktioner</a><a href="/#pris">Pris</a><a href="/#beregner">Regn dit tab ud</a><a href="/#kontakt">Support</a></div>
+    <div class="foot-col"><h3>Sikkerhed og lov</h3>
+      <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a><a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a><a href="/it-dokumentation.html">IT- og sikkerhedsdokumentation</a><a href="/privatliv.html">Privatliv</a></div>
+    <div class="foot-col"><h3>Læs mere</h3>
+      <a href="/artikler/">Artikler og guides</a><a href="/alternativ-til-toggl.html">Alternativ til Toggl</a><a href="/alternativ-til-clockify.html">Alternativ til Clockify</a><a href="/alternativ-til-rescuetime.html">Alternativ til RescueTime</a></div>
   </div>
-  <div class="wrap" style="margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(128,128,128,.2);font-size:.8rem;line-height:1.6;opacity:.6">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</div>
+  <div class="wrap"><p class="legal">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</p></div>
 </footer>
-
-<script src="/landing.js"></script>
-<script data-goatcounter="https://casetrace.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script src="/site.js"></script>
+<script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15181f">
+<meta name="theme-color" content="#f2f5f3">
 
 <title>Se hvor din tid går på computeren · CaseTrace</title>
-<meta name="description" content="Automatisk tidslog til din pc. CaseTrace fanger al din computertid og deler den ned pr. program, mappe og fil — gratis, privat og 100% lokalt.">
+<meta name="description" content="Automatisk tidslog til din pc. CaseTrace fanger al din computertid og deler den ned pr. program, mappe og fil — gratis i øjeblikket, og loggen ligger på din egen pc.">
 <link rel="canonical" href="https://casetrace.dk/computertid.html">
 <link rel="alternate" hreflang="da" href="https://casetrace.dk/computertid.html">
 <link rel="alternate" hreflang="x-default" href="https://casetrace.dk/computertid.html">
@@ -20,21 +20,19 @@
 <meta property="og:locale" content="da_DK">
 <meta property="og:url" content="https://casetrace.dk/computertid.html">
 <meta property="og:title" content="Se hvor din tid går på computeren">
-<meta property="og:description" content="Automatisk tidslog til din pc. CaseTrace fanger al din computertid og deler den ned pr. program, mappe og fil — gratis, privat og 100% lokalt.">
+<meta property="og:description" content="Automatisk tidslog til din pc. CaseTrace fanger al din computertid og deler den ned pr. program, mappe og fil — gratis i øjeblikket, og loggen ligger på din egen pc.">
 <meta property="og:image" content="https://casetrace.dk/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Se hvor din tid går på computeren">
-<meta name="twitter:description" content="Automatisk tidslog til din pc. CaseTrace fanger al din computertid og deler den ned pr. program, mappe og fil — gratis, privat og 100% lokalt.">
+<meta name="twitter:description" content="Automatisk tidslog til din pc. CaseTrace fanger al din computertid og deler den ned pr. program, mappe og fil — gratis i øjeblikket, og loggen ligger på din egen pc.">
 <meta name="twitter:image" content="https://casetrace.dk/og-image.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="/landing.css">
+<!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
+<link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css">
 
 <script type="application/ld+json">
 {
@@ -93,60 +91,72 @@
 </head>
 <body>
 
+<a class="skip" href="#indhold">Gå til indholdet</a>
 <header>
   <div class="wrap nav">
-    <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-    <nav class="nav-links">
+    <a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a>
+    <nav class="nav-links" aria-label="Hovedmenu">
       <a href="/#hvordan">Sådan virker det</a>
       <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
       <a href="/#sikkerhed">Sikkerhed</a>
-      <a href="/#pris">Pris</a>
       <a href="/tidsregistrering-lov.html">Lovkrav</a>
       <a href="/#kontakt">Support</a>
     </nav>
-    <a class="btn btn-ghost" href="/en/" style="padding:.55rem .9rem;font-size:.8rem" title="English">EN</a>
-    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Download
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Hent gratis</a>
+    <details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu">
+      <a href="/#hvordan">Sådan virker det</a>
+      <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
+      <a href="/#sikkerhed">Sikkerhed</a>
+      <a href="/tidsregistrering-lov.html">Lovkrav</a>
+      <a href="/#kontakt">Support</a>
+      <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<main>
+<main id="indhold">
 <section class="sec sec-hero">
   <div class="wrap">
     <div class="hero-inner">
       <div class="crumb"><a href="/">Forside</a> › <span>Overblik over computertid</span></div>
-      <div class="badge"><span class="dot"></span>Automatisk tidslog · 100% privat &amp; lokalt · Gratis</div>
       <h1>Se hvor din tid går på computeren</h1>
       <p class="lead">CaseTrace fanger automatisk alt hvad du laver — og deler tiden ned ud fra de mapper og filer du arbejder i. Du får en automatisk tidslog og et ærligt overblik over din arbejdstid, helt uden timere. Uanset om du skal fakturere eller bare vil vide hvor tiden går.</p>
-      <div class="hero-actions">
-        <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-        <a class="btn btn-ghost btn-lg" href="/#hvordan">Se hvordan det virker →</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
+      <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a><a class="btn btn-ghost btn-lg" href="/#hvordan">Sådan virker det</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
       </div>
       <div class="trust-row">
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Automatisk tidslog</span>
-        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>100% privat &amp; lokalt</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Gemmes på din egen pc</span>
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Ingen konto</span>
       </div>
     </div>
   </div>
 </section>
 
+<section class="wrap shot-sec">
+  <figure class="shot"><a href="/img/aktiviteter-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/aktiviteter-da.webp" width="1600" height="950" alt="Aktiviteter: dagens programmer, dokumenter og møder, og tiden på hver" decoding="async"></a><figcaption>Aktiviteter: dagens programmer, dokumenter og møder, og tiden på hver. Sagerne er opdigtede.</figcaption></figure>
+</section>
+
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Derfor overblik</span>
-      <h2>Hvor blev dagen <em class="gi">egentlig af?</em></h2>
+    <div class="sec-head">
+      <h2>Hvor blev dagen egentlig af?</h2>
     </div>
-    <div class="prose reveal">
+    <div class="prose">
       <p>Du satte dig ved skærmen klokken ni med en plan. Nu er klokken fem, indbakken er stadig fuld, og du kan dårligt gøre rede for hvor de otte timer blev af. Det er ikke fordi du lavede ingenting — det er fordi tiden gik i små stykker: et faneskift her, en hurtig besked der, en halv time der forsvandt i et dokument du ikke engang skulle åbne.</p>
       <p>Problemet er at hukommelsen er en elendig logbog. Vi husker det vi <em>ville</em> lave, ikke det vi faktisk lavede, og vi undervurderer systematisk hvor meget afbrydelser og kontekstskift koster. Skal du blive klogere på din egen tid, har du brug for en optegnelse der ikke pynter — ikke et skøn fra hukommelsen om aftenen.</p>
-      <p>CaseTrace kører passivt og <strong>fanger automatisk alt hvad du laver</strong> — hvert program, hvert vindue, hver mappe og fil — og samler det til en ærlig tidslinje over dagen. Du ser sort på hvidt hvor timerne gik: hvad der trak fokus, hvor de blev spist op af småting, og hvilke mapper og projekter der reelt åd din tid. Helt uden timere at starte, og uden at en eneste byte forlader din maskine.</p>
+      <p>CaseTrace kører passivt og <strong>fanger automatisk alt hvad du laver</strong> — hvert program, hvert vindue, hver mappe og fil — og samler det til en ærlig tidslinje over dagen. Du ser sort på hvidt hvor timerne gik: hvad der trak fokus, hvor de blev spist op af småting, og hvilke mapper og projekter der reelt åd din tid. Helt uden timere at starte, og loggen forlader ikke din pc af sig selv.</p>
     </div>
-    <div class="checks reveal">
+    <div class="checks">
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>En ærlig tidslinje over dagen — bygget af sig selv, uden en eneste timer</div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Se tiden fordelt pr. program, mappe og dag — hvad der tog fokus, og hvor den blev spist op</div>
-      <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>100% privat: alt bliver lokalt på din maskine — ingen sky, ingen konto, ingen telemetri</div>
+      <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Loggen ligger på din egen maskine — ingen sky, ingen konto, ingen telemetri</div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Ren indsigt, ikke overvågning — ingen skal se dine data, og fakturering er helt valgfri</div>
     </div>
   </div>
@@ -154,11 +164,10 @@
 
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Genkender du det?</span>
-      <h2>Fra fornemmelse til fakta.</h2>
+    <div class="sec-head">
+      <h2>Fra fornemmelse til fakta</h2>
     </div>
-    <div class="ps reveal">
+    <div class="ps">
       <div class="ps-item"><div class="q">Jeg havde travlt hele dagen — men kan ikke sige hvad der tog tiden.</div><div class="a">Tidslinjen viser timerne minut for minut, så dagen ikke længere er ét stort hul i hukommelsen.</div></div>
       <div class="ps-item"><div class="q">Jeg fornemmer at e-mail og chat æder dagen, men ved det ikke.</div><div class="a">Se den faktiske tid fordelt pr. program — så du kan se om fornemmelsen holder.</div></div>
       <div class="ps-item"><div class="q">Ét projekt løber altid løbsk, men jeg kan ikke pege på hvor tiden går.</div><div class="a">Peg CaseTrace på mappen, så ser du tiden samlet pr. projekt — sort på hvidt.</div></div>
@@ -169,23 +178,19 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Sådan virker det</span>
-      <h2>Automatisk tidslog på din pc — på tre trin.</h2>
+    <div class="sec-head">
+      <h2>Automatisk tidslog på din pc på tre trin</h2>
     </div>
     <div class="fgrid">
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="fcard">
         <h3>Installér og lad den køre</h3>
         <p>CaseTrace begynder at føre tidslinjen fra første minut — hvert program og vindue logges automatisk, uden opsætning. Vil du have tiden delt op pr. projekt, kan du valgfrit pege den på de mapper du arbejder i; ellers får du bare det samlede overblik over hvor tiden gik.</p>
       </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="fcard">
         <h3>Brug computeren som du plejer</h3>
         <p>Arbejd, læs, skriv, skift mellem opgaver. Tiden logges passivt i baggrunden — ingen knapper at trykke på, ingen forstyrrelser, intet du skal huske.</p>
       </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <div class="fcard">
         <h3>Se hvor tiden gik</h3>
         <p>Åbn tidslinjen og se dagen lagt ud: hvilke programmer der tog fokus, hvordan tiden faldt pr. mappe og dag, og hvor den blev spist op. Eksportér til PDF eller CSV, hvis du vil gemme eller dele det.</p>
       </div>
@@ -195,32 +200,30 @@
 
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Skal du fakturere?</span>
-      <h2>Tidsregistrering til din faggruppe.</h2>
+    <div class="sec-head">
+      <h2>Tidsregistrering til din faggruppe</h2>
     </div>
-    <div class="aud-grid reveal">
-      <a class="aud-link" href="/advokater.html">Advokater &amp; jurister <span class="arr">→</span></a>
-      <a class="aud-link" href="/revisorer.html">Revisorer &amp; bogholdere <span class="arr">→</span></a>
-      <a class="aud-link" href="/konsulenter.html">Konsulenter &amp; rådgivere <span class="arr">→</span></a>
-      <a class="aud-link" href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører <span class="arr">→</span></a>
-      <a class="aud-link" href="/bureauer.html">Bureauer (reklame, design, web) <span class="arr">→</span></a>
-      <a class="aud-link" href="/freelancere.html">Freelancere <span class="arr">→</span></a>
-      <a class="aud-link" href="/oversaettere.html">Oversættere &amp; bureauer <span class="arr">→</span></a>
-      <a class="aud-link" href="/patentbureauer.html">Patent- &amp; varemærkebureauer <span class="arr">→</span></a>
-      <a class="aud-link" href="/taksatorer.html">Taksatorer &amp; skadesbehandlere <span class="arr">→</span></a>
-      <a class="aud-link" href="/byggesagkyndige.html">Byggesagkyndige &amp; energikonsulenter <span class="arr">→</span></a>
+    <div class="aud-grid">
+      <a class="aud-link" href="/advokater.html">Advokater &amp; jurister</a>
+      <a class="aud-link" href="/revisorer.html">Revisorer &amp; bogholdere</a>
+      <a class="aud-link" href="/konsulenter.html">Konsulenter &amp; rådgivere</a>
+      <a class="aud-link" href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører</a>
+      <a class="aud-link" href="/bureauer.html">Bureauer (reklame, design, web)</a>
+      <a class="aud-link" href="/freelancere.html">Freelancere</a>
+      <a class="aud-link" href="/oversaettere.html">Oversættere &amp; bureauer</a>
+      <a class="aud-link" href="/patentbureauer.html">Patent- &amp; varemærkebureauer</a>
+      <a class="aud-link" href="/taksatorer.html">Taksatorer &amp; skadesbehandlere</a>
+      <a class="aud-link" href="/byggesagkyndige.html">Byggesagkyndige &amp; energikonsulenter</a>
     </div>
   </div>
 </section>
 
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Ofte stillede spørgsmål.</h2>
+    <div class="sec-head">
+      <h2>Det spørger folk om</h2>
     </div>
-    <div class="faq reveal">
+    <div class="faq">
       <details><summary>Hvordan ser jeg hvor jeg bruger min tid på computeren?</summary><div class="ans">CaseTrace kører passivt og logger automatisk al din computertid — hvert program, vindue og dokument. Du får et samlet overblik over hvor tiden faktisk går hen, helt uden at gøre noget aktivt. Arbejder du i mapper, kan du pege CaseTrace på dem, så tiden også deles op pr. mappe og fil.</div></details>
       <details><summary>Kan jeg få en automatisk tidslog på min pc?</summary><div class="ans">Ja. CaseTrace fører en automatisk tidslog på Windows ved passivt at registrere alt hvad du laver — hvert program, vindue og dokument. Der er ingen timer at starte — loggen bygger sig selv, mens du bruger computeren.</div></details>
       <details><summary>Sender CaseTrace mine data nogen steder hen?</summary><div class="ans">Nej, ikke af sig selv. Alle data gemmes lokalt på din egen maskine i en SQLite-database. Der er ingen cloud, ingen konto og ingen telemetri — din aktivitet forlader kun din computer, hvis du selv slår e-mail-rapporter til eller sender tid eller en fakturakladde til e-conomic/Billy (kun timer pr. sag og dag, aldrig filnavne eller vinduestitler), og aldrig til CaseTrace.</div></details>
@@ -231,58 +234,33 @@
 </section>
 
 <section class="sec cta" id="download">
-  <div class="wrap reveal">
-    <h2 class="serif">Forstå din tid — <em class="gi">helt automatisk.</em></h2>
+  <div class="wrap">
+    <h2>Forstå din tid helt automatisk</h2>
     <p>Download CaseTrace og få et ærligt overblik over hvor din computertid går. Ingen konto, intet kreditkort, helt gratis.</p>
-    <div class="cta-actions">
-      <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-      <a class="btn btn-ghost btn-lg" href="/#funktioner">Alle funktioner</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
-    </div>
-    <div class="dl-status" id="dl-status"></div>
-    <div class="cta-note">Windows 10 / 11 · ~<span class="dl-size">70 MB</span> installer · 100% privat &amp; lokalt · Ingen konto</div>
+    <p class="small">Alle funktioner fra første dag. De første 30 dage kræver intet. Derefter skriver du din e-mail og får en gratis licens, som fornys med ét klik hver 6. måned.</p>
+    <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
+      </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>
-      <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-      <div class="cp" style="margin-top:.8rem">© 2026 · Gratis automatisk tidsregistrering til danske professionelle</div>
-    </div>
-    <div class="foot-cols">
-      <div class="foot-col">
-        <h3>Brancher</h3>
-        <a href="/advokater.html">Advokater</a>
-        <a href="/revisorer.html">Revisorer</a>
-        <a href="/konsulenter.html">Konsulenter</a>
-        <a href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører</a>
-        <a href="/bureauer.html">Bureauer</a>
-        <a href="/freelancere.html">Freelancere</a>
-        <a href="/oversaettere.html">Oversættere</a>
-        <a href="/patentbureauer.html">Patentbureauer</a>
-        <a href="/taksatorer.html">Taksatorer</a>
-        <a href="/byggesagkyndige.html">Byggesagkyndige</a>
-        <a href="/computertid.html">Overblik over computertid</a>
-      </div>
-      <div class="foot-col">
-        <h3>CaseTrace</h3>
-        <a href="/#funktioner">Funktioner</a>
-        <a href="/#hvordan">Sådan virker det</a>
-        <a href="/#pris">Pris</a>
-        <a href="/#kontakt">Support</a>
-        <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a>
-        <a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a>
-        <a href="/it-dokumentation.html">IT- &amp; sikkerhedsdokumentation</a>
-        <a href="/artikler/">Artikler &amp; guides</a>
-      </div>
-    </div>
+    <div><a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a><p class="cp">Gratis tidsregistrering til Windows, lavet i Danmark.</p><p class="cp"><a href="mailto:info@casetrace.dk">info@casetrace.dk</a></p></div>
+    <div class="foot-col"><h3>Faggrupper</h3>
+      <a href="/advokater.html">Advokater</a><a href="/revisorer.html">Revisorer og bogholdere</a><a href="/konsulenter.html">Rådgivere og konsulenter</a><a href="/arkitekter-ingenioerer.html">Arkitekter og ingeniører</a><a href="/bureauer.html">Bureauer</a><a href="/freelancere.html">Freelancere</a><a href="/oversaettere.html">Oversættere</a><a href="/patentbureauer.html">Patentbureauer</a><a href="/taksatorer.html">Taksatorer</a><a href="/byggesagkyndige.html">Byggesagkyndige</a><a href="/computertid.html">Overblik over computertid</a></div>
+    <div class="foot-col"><h3>CaseTrace</h3>
+      <a href="/#hvordan">Sådan virker det</a><a href="/#funktioner">Funktioner</a><a href="/#pris">Pris</a><a href="/#beregner">Regn dit tab ud</a><a href="/#kontakt">Support</a></div>
+    <div class="foot-col"><h3>Sikkerhed og lov</h3>
+      <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a><a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a><a href="/it-dokumentation.html">IT- og sikkerhedsdokumentation</a><a href="/privatliv.html">Privatliv</a></div>
+    <div class="foot-col"><h3>Læs mere</h3>
+      <a href="/artikler/">Artikler og guides</a><a href="/alternativ-til-toggl.html">Alternativ til Toggl</a><a href="/alternativ-til-clockify.html">Alternativ til Clockify</a><a href="/alternativ-til-rescuetime.html">Alternativ til RescueTime</a></div>
   </div>
-  <div class="wrap" style="margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(128,128,128,.2);font-size:.8rem;line-height:1.6;opacity:.6">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</div>
+  <div class="wrap"><p class="legal">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</p></div>
 </footer>
-
-<script src="/landing.js"></script>
-<script data-goatcounter="https://casetrace.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script src="/site.js"></script>
+<script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

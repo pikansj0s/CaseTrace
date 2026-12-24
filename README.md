@@ -15,7 +15,7 @@ This repository hosts the **[casetrace.dk](https://casetrace.dk)** marketing sit
 committed to the tree).
 
 - `index.html` — front page (Danish / English)
-- `landing.css` — shared styles for the subpages
+- `site.css` + `site.js` — shared styles and script for all pages (fonts in `fonts/`, pictures in `img/`)
 - Static site, no build step — open `index.html` or serve the folder.
 
 CaseTrace is free software with a free license — for everyone who bills their

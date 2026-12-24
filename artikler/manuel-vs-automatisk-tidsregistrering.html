@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15181f">
+<meta name="theme-color" content="#f2f5f3">
 
 <title>Manuel vs. automatisk tidsregistrering · CaseTrace</title>
 <meta name="description" content="Timesedler, start/stop-timere eller passiv automatisk registrering? Sammenligning af de tre metoder — nøjagtighed, disciplin, dokumentation og privatliv.">
@@ -28,11 +28,9 @@
 <meta name="twitter:image" content="https://casetrace.dk/og-image.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="/landing.css">
+<!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
+<link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css">
 
 <script type="application/ld+json">
 {
@@ -65,25 +63,35 @@
 </head>
 <body>
 
+<a class="skip" href="#indhold">Gå til indholdet</a>
 <header>
   <div class="wrap nav">
-    <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-    <nav class="nav-links">
+    <a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a>
+    <nav class="nav-links" aria-label="Hovedmenu">
       <a href="/#hvordan">Sådan virker det</a>
       <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
       <a href="/#sikkerhed">Sikkerhed</a>
-      <a href="/#pris">Pris</a>
       <a href="/tidsregistrering-lov.html">Lovkrav</a>
       <a href="/#kontakt">Support</a>
     </nav>
-    <a class="btn btn-ghost" href="/en/" style="padding:.55rem .9rem;font-size:.8rem" title="English">EN</a>
-    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Download
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Hent gratis</a>
+    <details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu">
+      <a href="/#hvordan">Sådan virker det</a>
+      <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
+      <a href="/#sikkerhed">Sikkerhed</a>
+      <a href="/tidsregistrering-lov.html">Lovkrav</a>
+      <a href="/#kontakt">Support</a>
+      <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<main>
+<main id="indhold">
 <section class="sec sec-hero">
   <div class="wrap">
     <div class="hero-inner">
@@ -94,9 +102,9 @@
   </div>
 </section>
 
-<section class="sec" style="padding-top:0">
+<section class="sec">
   <div class="wrap">
-    <div class="prose reveal">
+    <div class="prose">
       <div class="art-meta">10. juni 2026 · CaseTrace · 5 min. læsning</div>
 
       <h2>De tre metoder</h2>
@@ -108,7 +116,7 @@
       <p>Software måler selv, hvad du arbejder i — fx hvilke sagsmapper og dokumenter, der er aktive — og bygger en tidslinje uden at du trykker på noget. Nøjagtigheden afhænger ikke af din disciplin, og afbrydelser registreres præcis som de skete. Til gengæld kræver metoden, at arbejdet foregår ved computeren, og at du supplerer med manuel tilføjelse for møder og telefonsamtaler.</p>
 
       <h2>Sammenligning</h2>
-      <table>
+      <div class="cmp-wrap"><table>
         <tr><th></th><th>Manuel</th><th>Timer (start/stop)</th><th>Automatisk</th></tr>
         <tr><td><strong>Nøjagtighed</strong></td><td>Lav — skøn og nedrunding</td><td>Middel–høj, hvis disciplinen holder</td><td>Høj — målt, ikke husket</td></tr>
         <tr><td><strong>Krav til disciplin</strong></td><td>Høj, hver dag</td><td>Høj, ved hvert skift</td><td>Næsten ingen</td></tr>
@@ -116,7 +124,7 @@
         <tr><td><strong>Dokumentationsværdi</strong></td><td>Lav (skøn)</td><td>Middel</td><td>Høj (objektiv log pr. fil)</td></tr>
         <tr><td><strong>Arbejde væk fra skærmen</strong></td><td>Ja</td><td>Ja</td><td>Tilføjes manuelt</td></tr>
         <tr><td><strong>Tidsforbrug på registrering</strong></td><td>10–20 min/dag</td><td>5–10 min/dag</td><td>~0 min/dag</td></tr>
-      </table>
+      </table></div>
 
       <h2>Hvornår er manuel registrering fint?</h2>
       <ul>
@@ -144,73 +152,47 @@
 <!-- ── LÆS OGSÅ ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Læs også</span>
-      <h2>Mere om tidsregistrering.</h2>
+    <div class="sec-head">
+      <h2>Mere om tidsregistrering</h2>
     </div>
-    <div class="aud-grid reveal">
-      <a class="aud-link" href="/artikler/glemte-fakturerbare-timer.html">Hvad koster glemte timer? <span class="arr">→</span></a>
-      <a class="aud-link" href="/artikler/vaelg-tidsregistreringssystem.html">Sådan vælger du system (tjekliste) <span class="arr">→</span></a>
-      <a class="aud-link" href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering <span class="arr">→</span></a>
-      <a class="aud-link" href="/artikler/">Alle artikler &amp; guides <span class="arr">→</span></a>
+    <div class="aud-grid">
+      <a class="aud-link" href="/artikler/glemte-fakturerbare-timer.html">Hvad koster glemte timer?</a>
+      <a class="aud-link" href="/artikler/vaelg-tidsregistreringssystem.html">Sådan vælger du system (tjekliste)</a>
+      <a class="aud-link" href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a>
+      <a class="aud-link" href="/artikler/">Alle artikler &amp; guides</a>
     </div>
   </div>
 </section>
 
 <!-- ── CTA ── -->
 <section class="sec cta" id="download">
-  <div class="wrap reveal">
-    <h2 class="serif">Drop timesedlen. <em class="gi">Behold timerne.</em></h2>
+  <div class="wrap">
+    <h2>Drop timesedlen. Behold timerne.</h2>
     <p>Download CaseTrace — automatisk tidsregistrering pr. sag og mappe. Ingen konto, intet kreditkort, helt gratis.</p>
-    <div class="cta-actions">
-      <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-      <a class="btn btn-ghost btn-lg" href="/#funktioner">Alle funktioner</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
-    </div>
-    <div class="dl-status" id="dl-status"></div>
-    <div class="cta-note">Windows 10 / 11 · ~<span class="dl-size">70 MB</span> installer · Alt gemmes lokalt · Ingen konto</div>
+    <p class="small">Alle funktioner fra første dag. De første 30 dage kræver intet. Derefter skriver du din e-mail og får en gratis licens, som fornys med ét klik hver 6. måned.</p>
+    <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
+      </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>
-      <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-      <div class="cp" style="margin-top:.8rem">© 2026 · Gratis automatisk tidsregistrering til danske professionelle</div>
-    </div>
-    <div class="foot-cols">
-      <div class="foot-col">
-        <h3>Brancher</h3>
-        <a href="/advokater.html">Advokater</a>
-        <a href="/revisorer.html">Revisorer</a>
-        <a href="/konsulenter.html">Konsulenter</a>
-        <a href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører</a>
-        <a href="/bureauer.html">Bureauer</a>
-        <a href="/freelancere.html">Freelancere</a>
-        <a href="/oversaettere.html">Oversættere</a>
-        <a href="/patentbureauer.html">Patentbureauer</a>
-        <a href="/taksatorer.html">Taksatorer</a>
-        <a href="/byggesagkyndige.html">Byggesagkyndige</a>
-        <a href="/computertid.html">Overblik over computertid</a>
-      </div>
-      <div class="foot-col">
-        <h3>CaseTrace</h3>
-        <a href="/#funktioner">Funktioner</a>
-        <a href="/#hvordan">Sådan virker det</a>
-        <a href="/#pris">Pris</a>
-        <a href="/#kontakt">Support</a>
-        <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a>
-        <a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a>
-        <a href="/it-dokumentation.html">IT- &amp; sikkerhedsdokumentation</a>
-        <a href="/artikler/">Artikler &amp; guides</a>
-      </div>
-    </div>
+    <div><a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a><p class="cp">Gratis tidsregistrering til Windows, lavet i Danmark.</p><p class="cp"><a href="mailto:info@casetrace.dk">info@casetrace.dk</a></p></div>
+    <div class="foot-col"><h3>Faggrupper</h3>
+      <a href="/advokater.html">Advokater</a><a href="/revisorer.html">Revisorer og bogholdere</a><a href="/konsulenter.html">Rådgivere og konsulenter</a><a href="/arkitekter-ingenioerer.html">Arkitekter og ingeniører</a><a href="/bureauer.html">Bureauer</a><a href="/freelancere.html">Freelancere</a><a href="/oversaettere.html">Oversættere</a><a href="/patentbureauer.html">Patentbureauer</a><a href="/taksatorer.html">Taksatorer</a><a href="/byggesagkyndige.html">Byggesagkyndige</a><a href="/computertid.html">Overblik over computertid</a></div>
+    <div class="foot-col"><h3>CaseTrace</h3>
+      <a href="/#hvordan">Sådan virker det</a><a href="/#funktioner">Funktioner</a><a href="/#pris">Pris</a><a href="/#beregner">Regn dit tab ud</a><a href="/#kontakt">Support</a></div>
+    <div class="foot-col"><h3>Sikkerhed og lov</h3>
+      <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a><a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a><a href="/it-dokumentation.html">IT- og sikkerhedsdokumentation</a><a href="/privatliv.html">Privatliv</a></div>
+    <div class="foot-col"><h3>Læs mere</h3>
+      <a href="/artikler/">Artikler og guides</a><a href="/alternativ-til-toggl.html">Alternativ til Toggl</a><a href="/alternativ-til-clockify.html">Alternativ til Clockify</a><a href="/alternativ-til-rescuetime.html">Alternativ til RescueTime</a></div>
   </div>
-  <div class="wrap" style="margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(128,128,128,.2);font-size:.8rem;line-height:1.6;opacity:.6">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</div>
+  <div class="wrap"><p class="legal">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</p></div>
 </footer>
-
-<script src="/landing.js"></script>
-<script data-goatcounter="https://casetrace.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script src="/site.js"></script>
+<script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

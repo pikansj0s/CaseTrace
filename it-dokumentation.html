@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15181f">
+<meta name="theme-color" content="#f2f5f3">
 
 <title>IT- &amp; sikkerhedsdokumentation · CaseTrace</title>
-<meta name="description" content="Teknisk beslutningsgrundlag for IT, sikkerhed og DPO: hvad CaseTrace gør og ikke gør, komplet liste over netværkstrafik, datalagring, persondata og installation. Afstemt med kildekoden.">
+<meta name="description" content="Til IT, sikkerhed og DPO: hvad CaseTrace gør og ikke gør, alle netværkskald, datalagring, persondata og installation. Afstemt med kildekoden.">
 <link rel="canonical" href="https://casetrace.dk/it-dokumentation.html">
 <link rel="alternate" hreflang="da" href="https://casetrace.dk/it-dokumentation.html">
 <link rel="alternate" hreflang="x-default" href="https://casetrace.dk/it-dokumentation.html">
@@ -30,11 +30,9 @@
 <meta name="twitter:image" content="https://casetrace.dk/og-image.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="/landing.css">
+<!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
+<link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css">
 
 <script type="application/ld+json">
 {
@@ -49,7 +47,7 @@
       "inLanguage": "da-DK",
       "isPartOf": { "@id": "https://casetrace.dk/#website" },
       "description": "Teknisk beslutningsgrundlag for IT-afdelinger, sikkerhedsansvarlige og DPO'er: hvad CaseTrace gør og ikke gør, komplet netværkstrafik, datalagring, persondata og installation.",
-      "dateModified": "2026-10-01"
+      "dateModified": "2026-12-24"
     },
     {
       "@type": "BreadcrumbList",
@@ -64,42 +62,62 @@
 </head>
 <body>
 
+<a class="skip" href="#indhold">Gå til indholdet</a>
 <header>
   <div class="wrap nav">
-    <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-    <nav class="nav-links">
+    <a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a>
+    <nav class="nav-links" aria-label="Hovedmenu">
       <a href="/#hvordan">Sådan virker det</a>
       <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
       <a href="/#sikkerhed">Sikkerhed</a>
-      <a href="/#pris">Pris</a>
       <a href="/tidsregistrering-lov.html">Lovkrav</a>
       <a href="/#kontakt">Support</a>
     </nav>
-    <a class="btn btn-ghost" href="/en/" style="padding:.55rem .9rem;font-size:.8rem" title="English">EN</a>
-    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Download
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Hent gratis</a>
+    <details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu">
+      <a href="/#hvordan">Sådan virker det</a>
+      <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
+      <a href="/#sikkerhed">Sikkerhed</a>
+      <a href="/tidsregistrering-lov.html">Lovkrav</a>
+      <a href="/#kontakt">Support</a>
+      <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<main>
+<main id="indhold">
 <!-- ── HERO ── -->
 <section class="sec sec-hero">
   <div class="wrap">
     <div class="hero-inner">
       <div class="crumb"><a href="/">Forside</a> › <span>IT- &amp; sikkerhedsdokumentation</span></div>
-      <div class="badge"><span class="dot"></span>Teknisk beslutningsgrundlag · Afstemt med kildekoden</div>
-      <h1>IT- &amp; sikkerhedsdokumentation</h1>
-      <p class="lead">Denne side er skrevet til IT-afdelinger, sikkerhedsansvarlige og DPO'er der skal vurdere CaseTrace før installation i en organisation — privat eller offentlig. Den beskriver præcist hvad programmet gør, hvilken netværkstrafik det kan lave, og hvordan data håndteres. Indholdet er afstemt med den faktiske kildekode. Den kan læses som beslutningsgrundlag på ca. 5 minutter.</p>
+      <h1>IT- og sikkerheds&shy;dokumentation</h1>
+      <p class="lead">Denne side er skrevet til IT-afdelinger, sikkerhedsansvarlige og DPO'er der skal vurdere CaseTrace før installation i en organisation — privat eller offentlig. Den beskriver præcist hvad programmet gør, hvilken netværkstrafik det kan lave, og hvordan data håndteres. Indholdet er afstemt med den faktiske kildekode. Den kan læses som beslutningsgrundlag på ca. 20 minutter — det korte svar står herunder.</p>
     </div>
   </div>
+</section>
+
+<section class="wrap shot-sec">
+  <div class="duo"><h2>Kort fortalt</h2><ul class="plain">
+    <li>Registreringerne ligger i en SQLite-fil i brugerens egen profil. De forlader ikke pc’en af sig selv.</li>
+    <li>Programmet henter selv et versionsnummer og en licens-spærreliste. <a href="#trafik">Hele listen over netværkskald</a></li>
+    <li>Tidsdata sendes kun, hvis brugeren slår e-mail-rapporter eller et regnskabsprogram til.</li>
+    <li>Databasen er ikke krypteret af programmet. Brug BitLocker. <a href="#data">Datalagring og sletning</a></li>
+    <li>Vinduestitler, filnavne og mappenavne gemmes, og de kan indeholde persondata. <a href="#gdpr">Til DPO’en</a></li>
+    <li>Installeres pr. bruger uden administrator-rettigheder. .exe-filen er ikke kodesigneret endnu, Store-udgaven er verificeret af Microsoft. <a href="#drift">Installation og drift</a></li>
+  </ul></div>
 </section>
 
 <!-- ── 1. HVAD CASETRACE GØR ── -->
 <section class="sec" style="padding-top:1rem">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">1 · Teknisk overblik</span><h2>Hvad CaseTrace gør</h2></div>
-    <div class="prose reveal">
+    <div class="sec-head"><h2>Hvad CaseTrace gør</h2></div>
+    <div class="prose">
       <p>CaseTrace er et lokalt Windows-skrivebordsprogram til tidsregistrering. Det kører i den enkelte brugers session og registrerer, hvor tiden bruges, ud fra hvilket vindue der er i fokus.</p>
       <ul>
         <li><strong>Mappe- og filtid:</strong> Brugeren udvælger selv et antal rodmapper. CaseTrace registrerer aktiv tid pr. mappe og fil, når en fil fra en overvåget mappe er åben i det aktive vindue. Detektionen sker via vinduestitler, åbne fil-handles og Windows' filsystem-hændelser (ReadDirectoryChangesW) — der læses <strong>kun metadata</strong> (filnavn, sti, tidsstempler), aldrig filindhold.</li>
@@ -118,10 +136,10 @@
 <!-- ── 2. HVAD CASETRACE ALDRIG GØR ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">2 · Afgrænsning</span><h2>Hvad CaseTrace ikke gør</h2></div>
-    <div class="prose reveal">
+    <div class="sec-head"><h2>Hvad CaseTrace ikke gør</h2></div>
+    <div class="prose">
       <ul>
-        <li><strong>Ingen telemetri eller analytics.</strong> Programmet indeholder ingen analytics-, telemetri- eller fejlrapporterings-biblioteker, og sender ikke brugs- eller registreringsdata til CaseTrace (leverandøren). En fejllog skrives <em>lokalt</em> til <code>%LOCALAPPDATA%\CaseTrace\crash.log</code> og forlader aldrig maskinen.</li>
+        <li><strong>Ingen telemetri eller analytics.</strong> Programmet indeholder ingen analytics-, telemetri- eller fejlrapporterings-biblioteker, og sender ikke brugs- eller registreringsdata til CaseTrace (leverandøren). En fejllog skrives <em>lokalt</em> til <code>%LOCALAPPDATA%\CaseTrace\crash.log</code>. Den forlader kun maskinen, hvis brugeren selv sender den med Hjælp → «Send nedbrudsrapport …» (fra version 1.2.83): programmet viser teksten først og åbner derefter brugerens eget mailprogram.</li>
         <li><strong>Ingen registreringsdata sendes til CaseTrace.</strong> Tidsregistreringer, mappenavne og aktiviteter ligger i den lokale database. De forlader kun maskinen, hvis brugeren <em>selv</em> eksporterer (PDF/CSV), sender en rapport på e-mail eller slår en automatisk e-mail-rapport til (ugerapport/planlagt rapport — se afsnit 3), sender tid til e-conomic eller en fakturakladde til e-conomic eller Billy (afsnit 3), vælger en synkroniseret backup-mappe (afsnit 4) eller slår den valgfri deling af mappetid til for en bestemt mappe (afsnit 5). Intet af det går til CaseTrace.</li>
         <li><strong>Ingen keylogging, ingen skærmbilleder.</strong> Der opsættes ingen tastatur-/muse-hooks der opfanger indhold, og der tages ingen screenshots. Der læses metadata: vinduestitler, filnavne, stier og tidsstempler.</li>
         <li><strong>Ingen forhøjede rettigheder.</strong> Programmet installeres og kører som almindelig bruger. Installeren kører med <code>PrivilegesRequired=lowest</code> (ingen UAC-elevation), og den kørende .exe anmoder ikke om administrator-rettigheder. Alle filer ligger i brugerens egen profil; al registry-skrivning sker under <code>HKEY_CURRENT_USER</code>.</li>
@@ -134,12 +152,12 @@
 <!-- ── 3. NETVÆRKSTRAFIK ── -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">3 · Netværk</span><h2>Komplet liste over udgående trafik</h2></div>
-    <div class="prose reveal">
+    <div class="sec-head"><h2 id="trafik">Komplet liste over udgående trafik</h2></div>
+    <div class="prose">
       <p>CaseTrace fungerer fuldt ud offline. Nedenstående er <strong>samtlige</strong> udgående kald koden kan lave. Intet kald sender tidsregistreringer til CaseTrace. Tidsregistreringer forlader kun maskinen via to af kaldene, og kun efter brugerens valg: <strong>e-mail-rapporter</strong> (via organisationens egen SMTP-server) og <strong>tid til regnskabsprogrammet</strong> (tidsposter eller fakturakladder til e-conomic, fakturakladder til Billy).</p>
 
       <h3>Kald appen kan lave automatisk</h3>
-      <table>
+      <div class="cmp-wrap"><table>
         <tr><th>Kald</th><th>Endpoint</th><th>Hvornår</th><th>Hvad sendes</th></tr>
         <tr>
           <td>Opdaterings­tjek</td>
@@ -165,19 +183,19 @@
           <td>Ved opstart og derefter én gang i døgnet, i baggrunden (10 sek. timeout). Fejler hentningen, sker der intet</td>
           <td><strong>Intet</strong> (offentligt GET uden indhold). Svaret er kun anonyme sha256-hashes af spærrede maskine-ID'er; sammenligningen sker lokalt. Står maskinen på listen, bliver CaseTrace skrivebeskyttet: registreret tid kan stadig ses, eksporteres og sendes som fakturakladde, men der registreres ikke ny tid</td>
         </tr>
-      </table>
+      </table></div>
       <div class="note">Opdateringstjekket <strong>henter kun en versionsfil</strong> fra GitHub og sammenligner versionsnummeret lokalt. Der sendes <strong>ingen oplysninger om dig eller din maskine</strong> — intet maskin-ID, ingen licensnøgle, intet versionsnummer og ingen OS-info. Den eneste HTTP-header er en statisk <code>User-Agent: «CaseTrace-updatecheck»</code> (identificerer ikke brugeren). Findes der en nyere version, viser programmet en ikke-modal besked med knappen «Opdater nu» — download og installation sker først, når brugeren klikker.</div>
 
       <h3>Kald der kun sker efter brugerens valg</h3>
       <p>Disse kald sker kun ved en aktiv brugerhandling eller efter, at brugeren selv har sat funktionen op og slået den til. Ingen af dem er slået til fra start.</p>
-      <table>
+      <div class="cmp-wrap"><table>
         <tr><th>Kald</th><th>Endpoint</th><th>Udløses af</th></tr>
         <tr><td>CVR-opslag</td><td><code>cvrapi.dk/api</code></td><td>Når brugeren skriver et gyldigt CVR-nummer i kundeformularens CVR-felt (opslaget sker automatisk efter et øjeblik), klikker «Slå op» (også i «Ny sag …») eller bruger søgefeltets «Hent fra CVR-registret». Resultatet kan udfylde en ny kunde. Der sendes kun CVR-nummeret eller søgeordet — søgefeltet sender aldrig noget af sig selv</td></tr>
         <tr><td>Få / forny gratis licens</td><td>CaseTraces licens-tjeneste (Google Apps Script)</td><td>Brugeren klikker «Få gratis licens» eller «Forny gratis i 6 måneder» i licens-boksen. Boksen kommer selv frem 14 dage før licensen (eller prøveperioden) udløber — højst én gang om dagen — og ved opstart efter udløb; den kan også åbnes via Hjælp → Anmod om / forny licens eller ved at klikke på licens-mærket. E-mail er påkrævet. Sender e-mail + maskine-fingerprint + version og får en gratis licens på 6 måneder retur. E-mailen bruges til at udstede og forny licensen og til at kunne kontakte brugeren om den, og gemmes kun lokalt, når licens-tjenesten har accepteret den. Er tjenesten ikke til at nå ved udløb, kører programmet videre i 14 dages henstand og bliver derefter skrivebeskyttet (data bevares)</td></tr>
         <tr><td>Send rapport på e-mail</td><td>Brugerens <strong>egen</strong> SMTP-server</td><td>Brugeren sender en rapport — eller <strong>automatisk</strong>, når brugeren har slået «ugerapport pr. e-mail» (fredag) eller en planlagt rapport til; derefter sendes uden yderligere klik. Forbindelsen oprettes til den SMTP-server brugeren selv har konfigureret (vært/port/login). Indhold: vinduestitler/aktiviteter med tid for perioden (ugerapporten: de 20 største; planlagt rapport: PDF). Modtageren er den adresse, brugeren har skrevet. CaseTrace driver ingen mailserver</td></tr>
         <tr><td>e-conomic: tid og fakturakladde</td><td><code>casetrace-eco-proxy.juliancilea.workers.dev</code> → <code>restapi.e-conomic.com</code> og <code>apis.e-conomic.com</code></td><td>Brugeren har forbundet e-conomic (Indstillinger → Regnskabsprogram → «Forbind e-conomic»). <strong>Henter</strong> firmanavn og aftalenummer, kunder, varer, projekter, medarbejdere og aktiviteter — når der forbindes, ved «Opdatér fra e-conomic» og derefter ved opstart højst hver 6. time. <strong>Sender</strong> kun, når brugeren selv sender efter en opsummering (fx Rapporter → «Send tid til e-conomic …»): én tidspost pr. sag pr. dag med <strong>projekt-, aktivitets- og medarbejdernummer, dato, timer og sagens navn</strong> — eller en <em>fakturakladde</em> med én linje pr. sag: <strong>sagsnavn, periode, fakturerbare timer og timepris</strong>. En tidspost, CaseTrace selv har sendt, rettes, hvis tiden ændres, og slettes kun efter brugerens ja; poster, der er godkendt i e-conomic, røres ikke. Ingen vinduestitler eller filnavne. Brugerens adgangstoken sendes som header og gemmes lokalt krypteret med Windows DPAPI. Kaldet går gennem CaseTraces forbindelsesserver (en Cloudflare Worker), som sætter CaseTraces app-nøgle på og sender det videre til e-conomic — den <strong>gemmer intet og logger intet</strong> og videresender kun de adresser og metoder, CaseTrace bruger</td></tr>
         <tr><td>Fakturakladde til Billy</td><td><code>api.billysbilling.com</code></td><td>Brugeren har sat Billy op (Indstillinger → Regnskabsprogram) og tester forbindelsen eller sender en kladde. Samme indhold som fakturakladden til e-conomic (sagsnavn, periode, timer, timepris)</td></tr>
-      </table>
+      </table></div>
       <div class="note"><strong>Sådan forbindes e-conomic:</strong> brugeren giver selv adgangen i sin browser på e-conomics egen side. Derefter sender e-conomic browseren til <code>casetrace.dk/e-conomic/forbundet/</code> med adgangstokenet i adressen. Siden giver det videre til programmet via CaseTraces <code>casetrace://</code>-link og fjerner det fra adresselinjen og browserens tilbage-knap; den henter intet udefra, sender ingen referrer, og siden selv gemmer og logger intet. Men fordi tokenet står i adressen, ender den fulde adresse med tokenet i hjemmesidens webhotels adgangslog og i browserens historik (og dermed i en eventuel browser-synkronisering). Tokenet kan ikke bruges direkte mod e-conomic, som også kræver CaseTraces app-nøgle — men gennem CaseTraces forbindelsesserver (adressen står i tabellen ovenfor), der kun tjekker tokenets form, giver det adgang til de data og handlinger, CaseTrace bruger: læse firmanavn, kunder, varer, projekter, medarbejdere, aktiviteter og tidsposter, oprette fakturakladder samt oprette, rette og slette tidsposter. Det gælder, indtil CaseTrace fjernes under <strong>Apps</strong> i e-conomic — det er sådan adgangen tilbagekaldes («Afbryd forbindelse» i CaseTrace sletter kun programmets egen kopi). Behandl derfor tokenet som en adgangskode. Et <code>casetrace://</code>-link tages kun imod inden for 15 minutter efter et klik på «Forbind e-conomic». Adgangstokenet til Billy henter brugeren selv hos Billy. Regnskabsudbyderen er organisationens egen leverandør (og databehandler) — ikke CaseTraces.</div>
 
       <div class="note">Vil organisationen forhindre al udgående trafik, kan domænerne ovenfor blokeres i firewall/proxy. CaseTrace fungerer fortsat til lokal tidsregistrering; kun de tilhørende funktioner (opdaterings­tjek, CVR-opslag, online licens, e-mail-rapport, tid og fakturakladder til e-conomic/Billy) bliver utilgængelige.</div>
@@ -188,8 +206,8 @@
 <!-- ── 4. DATALAGRING & KRYPTERING ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">4 · Data</span><h2>Datalagring, kryptering og sletning</h2></div>
-    <div class="prose reveal">
+    <div class="sec-head"><h2 id="data">Datalagring, kryptering og sletning</h2></div>
+    <div class="prose">
       <h3>Placering</h3>
       <p>Al data ligger under brugerens profil i <code>%LOCALAPPDATA%\CaseTrace\</code>:</p>
       <ul>
@@ -225,8 +243,8 @@
 <!-- ── 5. PERSONDATA — DPO ── -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">5 · Til DPO'en</span><h2>Persondata &amp; GDPR</h2></div>
-    <div class="prose reveal">
+    <div class="sec-head"><h2 id="gdpr">Persondata &amp; GDPR</h2></div>
+    <div class="prose">
       <ul>
         <li><strong>Hvilke persondata behandles:</strong> CaseTrace gemmer vinduestitler samt fil- og mappenavne fra de overvågede mapper. Indeholder disse navne personoplysninger (fx klientnavne, sagsnumre eller CPR i et filnavn), behandles de oplysninger lokalt i databasen. Det gælder også titler fra mail og samarbejde: Gmail og Outlook på nettet skriver mailens emne og brugerens egen konto (adresse eller navn) i titlen, SharePoint og OneDrive dokumentnavnet, og Teams (i browseren og programmet) kanal- eller chatnavnet. Programmet viser den tid pr. mail-emne, dokument og samtale ud fra de samme titler — der læses intet indhold. <strong>Organisationen er dataansvarlig</strong> for denne behandling; CaseTrace er ikke databehandler, da leverandøren ikke modtager data.</li>
         <li><strong>Valgfri «Vis enkelte mails fra Outlook-programmet»:</strong> slået fra fra start (brugeren spørges én gang; indstillingen <code>outlook_mail_details</code>). Slås det til, læser programmet <strong>emnet og modpartens e-mailadresse</strong> på den mail, der er valgt eller åbnet i Outlook-programmet — afsenderen, eller den første modtager på mails brugeren selv har sendt — og gemmer dem som aktivitetens vinduestitel (<code>activity_log</code>, lokalt). Det gælder både det klassiske og det nye Outlook, med samme samtykke: det klassiske Outlook læses via Outlooks eget COM-interface, det nye Outlook via Windows' UI Automation (den tilgængeligheds­grænseflade, skærmlæsere bruger) — kun emnelinjen og afsenderlinjen på den valgte mail, aldrig mappens liste over mails. Aldrig brødtekst, vedhæftninger eller øvrige modtagere; Outlook startes aldrig, og intet element ændres eller markeres som læst. For at undgå Outlooks egen sikkerhedsadvarsel læser programmet lokalt Outlooks sikkerhedsindstilling i registreringsdatabasen og antivirus-status fra Windows Sikkerhedscenter; intet af det gemmes eller sendes. Brugerens egne adresser (indstillingen <code>outlook_own_addresses</code>) hentes automatisk fra Outlook-kontiene og bruges kun til at holde egne og kollegers mails ude af sagsregler og regel-forslag og til at finde modparten på sendte mails. Da modpartens adresse er en personoplysning, bør funktionen nævnes i fortegnelsen, hvis den tages i brug.</li>
@@ -249,9 +267,9 @@
 <!-- ── 6. INSTALLATION & DRIFT ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">6 · Installation</span><h2>Installation &amp; drift</h2></div>
-    <div class="prose reveal">
-      <table>
+    <div class="sec-head"><h2 id="drift">Installation &amp; drift</h2></div>
+    <div class="prose">
+      <div class="cmp-wrap"><table>
         <tr><td><strong>Platform</strong></td><td>Windows 10 / 11, 64-bit (x64)</td></tr>
         <tr><td><strong>Installer-størrelse</strong></td><td>ca. <span class="dl-size">70 MB</span> (selvstændig — ingen separate runtime-afhængigheder; Python og biblioteker er bundtet)</td></tr>
         <tr><td><strong>Installationssti</strong></td><td>Brugerens egen profil: <code>%LOCALAPPDATA%\Programs\CaseTrace\</code> (ingen skrivning til <code>Program Files</code>)</td></tr>
@@ -261,17 +279,17 @@
         <tr><td><strong>URL-protokol</strong></td><td>Installeren registrerer <code>casetrace://</code> for brugeren under <code>HKCU\Software\Classes\casetrace</code> (åbner <code>CaseTrace.exe "%1"</code>); Store-udgaven erklærer den i MSIX-manifestet (<code>windows.protocol</code>). Bruges kun til at tage imod e-conomic-adgangen fra <code>casetrace.dk/e-conomic/forbundet/</code>, og et link tages kun imod inden for 15 minutter efter et klik på «Forbind e-conomic». Fjernes ved afinstallation</td></tr>
         <tr><td><strong>Opdateringer</strong></td><td>Ingen tvungen eller tavs opdatering. Programmet tjekker selv for nye versioner (ca. 8 sek. efter start og derefter hver 4. time) ved kun at hente en versionsfil fra GitHub — uden identificerende oplysninger. Findes en nyere version, vises en ikke-modal besked med «Opdater nu»; download og installation sker først, når brugeren klikker, og foregår i brugerens egen profil</td></tr>
         <tr><td><strong>Licensmodel</strong></td><td>Gratis, 6 måneder ad gangen; fornyes med ét klik og kræver en e-mailadresse. Licensen er bundet til maskinens ID (en envejs-hash af Windows' installations-id), som gemmes i datamappen (<code>identity.json</code>); kopieres datamappen, følger licensen med. Valideres offline via indlejret Ed25519-nøgle</td></tr>
-      </table>
+      </table></div>
       <p style="margin-top:1rem">CaseTrace kan distribueres til arbejdsstationer ved at køre installeren (interaktivt eller silent: <code>CaseTraceSetup_v&lt;version&gt;.exe /VERYSILENT</code>). Da alt installeres pr. bruger uden admin, er der ingen maskinbrede ændringer.</p>
 
       <h3>Verificér download (SHA-256)</h3>
       <p>Da installeren ikke er kodesigneret, kan IT bekræfte at den hentede fil er uændret ved at sammenligne dens SHA-256-tjeksum med den officielle værdi for den aktuelle udgivelse (<span class="dl-version">v1.2.82</span>):</p>
       <p style="margin:.4rem 0"><strong>SHA-256:</strong> <code class="dl-sha256">64eeac5aa051d75a540a98bb7023a4d651ff1ce13d885355b939908b6fc181b0</code></p>
       <p>Beregn tjeksummen af den hentede fil i en kommandoprompt og sammenlign:</p>
-      <table>
+      <div class="cmp-wrap"><table>
         <tr><td>Windows (indbygget)</td><td><code>certutil -hashfile CaseTraceSetup_v&lt;version&gt;.exe SHA256</code></td></tr>
         <tr><td>PowerShell</td><td><code>Get-FileHash CaseTraceSetup_v&lt;version&gt;.exe -Algorithm SHA256</code></td></tr>
-      </table>
+      </table></div>
       <div class="note">Tjeksummen genereres automatisk som en del af hver udgivelse (ud fra den faktiske installer-fil), så værdien ovenfor følger altid den seneste version.</div>
     </div>
   </div>
@@ -280,8 +298,8 @@
 <!-- ── 7. KONTAKT ── -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">7 · Kontakt</span><h2>Tekniske &amp; sikkerhedsmæssige henvendelser</h2></div>
-    <div class="prose reveal">
+    <div class="sec-head"><h2>Tekniske &amp; sikkerhedsmæssige henvendelser</h2></div>
+    <div class="prose">
       <p>Spørgsmål til denne dokumentation eller andre tekniske og sikkerhedsmæssige henvendelser:<br>
       <strong><a href="mailto:info@casetrace.dk">info@casetrace.dk</a></strong></p>
     </div>
@@ -290,58 +308,33 @@
 
 <!-- ── CTA ── -->
 <section class="sec cta" id="download">
-  <div class="wrap reveal">
-    <h2 class="serif">Klar til evaluering.</h2>
+  <div class="wrap">
+    <h2>Klar til evaluering</h2>
     <p>Download CaseTrace og test det i et kontrolleret miljø. Ingen konto, intet kreditkort, installeres pr. bruger uden admin.</p>
-    <div class="cta-actions">
-      <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-      <a class="btn btn-ghost btn-lg" href="/#sikkerhed">Sikkerhed &amp; data</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
-    </div>
-    <div class="dl-status" id="dl-status"></div>
-    <div class="cta-note">Windows 10 / 11 · ca. <span class="dl-size">70 MB</span> · installeres pr. bruger · ingen admin</div>
+    <p class="small">Alle funktioner fra første dag. De første 30 dage kræver intet. Derefter skriver du din e-mail og får en gratis licens, som fornys med ét klik hver 6. måned.</p>
+    <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
+      </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>
-      <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-      <div class="cp" style="margin-top:.8rem">© 2026 · Gratis automatisk tidsregistrering til danske professionelle</div>
-    </div>
-    <div class="foot-cols">
-      <div class="foot-col">
-        <h3>Brancher</h3>
-        <a href="/advokater.html">Advokater</a>
-        <a href="/revisorer.html">Revisorer</a>
-        <a href="/konsulenter.html">Konsulenter</a>
-        <a href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører</a>
-        <a href="/bureauer.html">Bureauer</a>
-        <a href="/freelancere.html">Freelancere</a>
-        <a href="/oversaettere.html">Oversættere</a>
-        <a href="/patentbureauer.html">Patentbureauer</a>
-        <a href="/taksatorer.html">Taksatorer</a>
-        <a href="/byggesagkyndige.html">Byggesagkyndige</a>
-        <a href="/computertid.html">Overblik over computertid</a>
-      </div>
-      <div class="foot-col">
-        <h3>CaseTrace</h3>
-        <a href="/#funktioner">Funktioner</a>
-        <a href="/#hvordan">Sådan virker det</a>
-        <a href="/#pris">Pris</a>
-        <a href="/#kontakt">Support</a>
-        <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a>
-        <a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a>
-        <a href="/it-dokumentation.html">IT- &amp; sikkerhedsdokumentation</a>
-        <a href="/artikler/">Artikler &amp; guides</a>
-      </div>
-    </div>
+    <div><a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a><p class="cp">Gratis tidsregistrering til Windows, lavet i Danmark.</p><p class="cp"><a href="mailto:info@casetrace.dk">info@casetrace.dk</a></p></div>
+    <div class="foot-col"><h3>Faggrupper</h3>
+      <a href="/advokater.html">Advokater</a><a href="/revisorer.html">Revisorer og bogholdere</a><a href="/konsulenter.html">Rådgivere og konsulenter</a><a href="/arkitekter-ingenioerer.html">Arkitekter og ingeniører</a><a href="/bureauer.html">Bureauer</a><a href="/freelancere.html">Freelancere</a><a href="/oversaettere.html">Oversættere</a><a href="/patentbureauer.html">Patentbureauer</a><a href="/taksatorer.html">Taksatorer</a><a href="/byggesagkyndige.html">Byggesagkyndige</a><a href="/computertid.html">Overblik over computertid</a></div>
+    <div class="foot-col"><h3>CaseTrace</h3>
+      <a href="/#hvordan">Sådan virker det</a><a href="/#funktioner">Funktioner</a><a href="/#pris">Pris</a><a href="/#beregner">Regn dit tab ud</a><a href="/#kontakt">Support</a></div>
+    <div class="foot-col"><h3>Sikkerhed og lov</h3>
+      <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a><a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a><a href="/it-dokumentation.html">IT- og sikkerhedsdokumentation</a><a href="/privatliv.html">Privatliv</a></div>
+    <div class="foot-col"><h3>Læs mere</h3>
+      <a href="/artikler/">Artikler og guides</a><a href="/alternativ-til-toggl.html">Alternativ til Toggl</a><a href="/alternativ-til-clockify.html">Alternativ til Clockify</a><a href="/alternativ-til-rescuetime.html">Alternativ til RescueTime</a></div>
   </div>
-  <div class="wrap" style="margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(128,128,128,.2);font-size:.8rem;line-height:1.6;opacity:.6">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</div>
+  <div class="wrap"><p class="legal">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</p></div>
 </footer>
-
-<script src="/landing.js"></script>
-<script data-goatcounter="https://casetrace.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script src="/site.js"></script>
+<script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

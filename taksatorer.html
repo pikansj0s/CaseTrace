@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15181f">
+<meta name="theme-color" content="#f2f5f3">
 
 <title>Tidsregistrering for taksatorer – pr. skadesag · CaseTrace</title>
 <meta name="description" content="Automatisk tidsregistrering for taksatorer og skadesbehandlere. CaseTrace dokumenterer passivt tiden pr. skadesag — objektivt overblik over mange parallelle sager.">
@@ -30,11 +30,9 @@
 <meta name="twitter:image" content="https://casetrace.dk/og-image.png">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="/landing.css">
+<!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
+<link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css">
 
 <script type="application/ld+json">
 {
@@ -78,7 +76,7 @@
         {
           "@type": "Question",
           "name": "Er forsikrings- og skadedata sikre og GDPR-venlige?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Alle data gemmes lokalt på din egen maskine i en SQLite-database — intet sendes til skyen, medmindre du selv slår e-mail-rapporter til eller sender tid eller en fakturakladde til e-conomic/Billy (kun timer pr. sag og dag, aldrig filnavne eller vinduestitler), og der er ingen telemetri. CaseTrace registrerer kun mappe- og filnavne for at måle tid, ikke indholdet i rapporter eller fotos, hvilket passer til følsomme personoplysninger i skadesager." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Ja. Alle data gemmes lokalt på din egen maskine i en SQLite-database — intet sendes til skyen, medmindre du selv slår e-mail-rapporter til eller sender tid eller en fakturakladde til e-conomic/Billy (kun timer pr. sag og dag, aldrig filnavne eller vinduestitler), og der er ingen telemetri. CaseTrace registrerer kun navne på mapper, filer og vinduer for at måle tid, ikke indholdet i rapporter eller fotos, hvilket passer til følsomme personoplysninger i skadesager." }
         },
         {
           "@type": "Question",
@@ -93,36 +91,45 @@
 </head>
 <body>
 
+<a class="skip" href="#indhold">Gå til indholdet</a>
 <header>
   <div class="wrap nav">
-    <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-    <nav class="nav-links">
+    <a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a>
+    <nav class="nav-links" aria-label="Hovedmenu">
       <a href="/#hvordan">Sådan virker det</a>
       <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
       <a href="/#sikkerhed">Sikkerhed</a>
-      <a href="/#pris">Pris</a>
       <a href="/tidsregistrering-lov.html">Lovkrav</a>
       <a href="/#kontakt">Support</a>
     </nav>
-    <a class="btn btn-ghost" href="/en/" style="padding:.55rem .9rem;font-size:.8rem" title="English">EN</a>
-    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Download
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Hent gratis</a>
+    <details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu">
+      <a href="/#hvordan">Sådan virker det</a>
+      <a href="/#funktioner">Funktioner</a>
+      <a href="/#hvem">Faggrupper</a>
+      <a href="/#sikkerhed">Sikkerhed</a>
+      <a href="/tidsregistrering-lov.html">Lovkrav</a>
+      <a href="/#kontakt">Support</a>
+      <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+      </nav>
+    </details>
   </div>
 </header>
 
-<main>
+<main id="indhold">
 <!-- ── HERO ── -->
 <section class="sec sec-hero">
   <div class="wrap">
     <div class="hero-inner">
       <div class="crumb"><a href="/">Forside</a> › <span>Taksatorer</span></div>
-      <div class="badge"><span class="dot"></span>Til taksatorer &amp; skadesbehandlere · Windows · Gratis i øjeblikket</div>
       <h1>Tidsregistrering for taksatorer og skadesbehandlere</h1>
       <p class="lead">CaseTrace fanger automatisk alt hvad du laver — og deler tiden ned ud fra de skadesagsmapper du arbejder i. Tid pr. sag og pr. dokument, uden timere eller manuel indtastning. Når mange sager kører parallelt, får du et objektivt overblik over tidsforbruget pr. skade — helt passivt.</p>
-      <div class="hero-actions">
-        <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-        <a class="btn btn-ghost btn-lg" href="/#hvordan">Se hvordan det virker →</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
+      <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a><a class="btn btn-ghost btn-lg" href="/#hvordan">Sådan virker det</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
       </div>
       <div class="trust-row">
         <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Tid pr. skadesag</span>
@@ -133,34 +140,37 @@
   </div>
 </section>
 
+<section class="wrap shot-sec">
+  <figure class="shot"><a href="/img/mappetid-da.webp" title="Åbn billedet i fuld størrelse"><img src="/img/mappetid-da.webp" width="1600" height="950" alt="Mappetid: tiden pr. sag og pr. fil, med budget i timer og kroner" decoding="async"></a><figcaption>Mappetid: tiden pr. sag og pr. fil, med budget i timer og kroner. Sagerne er opdigtede.</figcaption></figure>
+</section>
+
 <!-- ── HVEM ER DET TIL ── -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Derfor taksatorer</span>
-      <h2>Din skadesagsmappe er <em class="gi">allerede din timeseddel.</em></h2>
+    <div class="sec-head">
+      <h2>Din skadesagsmappe er allerede din timeseddel</h2>
     </div>
-    <div class="prose reveal">
+    <div class="prose">
       <p>En taksators dag falder i to dele: ud til skadestedet på besigtigelse, og hjem igen for at taksere og skrive rapporten. Begge dele tæller, men kun den ene foregår foran skærmen — og imens kører der typisk mange skadesager parallelt, hver med sit skadenummer og sin forsikrings-deadline. At huske <strong>hvor lang tid hver enkelt skade reelt tog</strong>, når man hopper mellem en vandskade om formiddagen og tre brandskader om eftermiddagen, er nærmest umuligt.</p>
       <p>Skadesbehandling lever heldigvis i en fast struktur: én mappe pr. skadesag med fotos fra besigtigelsen, taksationsrapporten og korrespondancen med selskabet. CaseTrace kører passivt i baggrunden og <strong>fanger automatisk alt hvad du laver</strong> — i taksationssystemet, Word, PDF og din mail — og lægger tiden ned pr. skadesag og helt ned på det enkelte dokument. Hver sag holdes adskilt af sig selv, uden en eneste timer at starte og stoppe.</p>
-      <p>Resultatet er et objektivt billede af tidsforbruget pr. skade — både besigtigelsen og rapportskrivningen. Det giver et korrekt grundlag for afregningen med selskabet og et reelt overblik over, hvor mange sager du kan have kørende på én gang uden at deadlines skrider. Alt bliver liggende <strong>lokalt på din egen maskine</strong>, så de følsomme skade- og personoplysninger aldrig forlader computeren.</p>
+      <p>Resultatet er et objektivt billede af tidsforbruget pr. skade — rapportskrivningen af sig selv og besigtigelsen, når du lægger den på sagen. Det giver et korrekt grundlag for afregningen med selskabet og et reelt overblik over, hvor mange sager du kan have kørende på én gang uden at deadlines skrider. Alt bliver liggende <strong>lokalt på din egen maskine</strong>, så de følsomme skade- og personoplysninger ikke forlader computeren af sig selv.</p>
     </div>
-    <div class="checks reveal">
-      <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Automatisk tid pr. skadesag — både besigtigelse og rapportskrivning, uden manuel indtastning</div>
+    <div class="checks">
+      <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Automatisk tid pr. skadesag ved computeren — og besigtigelsen lægger du på sagen, når du er tilbage</div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Mange parallelle skadenumre holdes adskilt af sig selv — også med tredive sager i gang</div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Objektiv dokumentation af tidsforbruget pr. skade — til afregning med selskabet og intern planlægning</div>
       <div class="c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Følsomme skade- og personoplysninger bliver lokalt på maskinen — intet sendes til skyen af sig selv</div>
     </div>
-    <div class="reveal" style="margin-top:2.3rem">
-      <div class="eyebrow" style="margin-bottom:.8rem">Eksempel · din mappestruktur</div>
-      <div style="background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:1.3rem 1.45rem;font-family:var(--mono);font-size:.88rem;color:var(--ink-2);line-height:1.9;max-width:35rem">
+    <div style="margin-top:2.3rem">
+      <p>Eksempel på din mappestruktur:</p>
+      <div class="sum">
         <div style="color:var(--ink);font-weight:600">📁 Skadesager</div>
         <div>&nbsp;&nbsp;📁 SK-2026-3391 · Vandskade</div>
-        <div style="color:var(--muted)">&nbsp;&nbsp;&nbsp;&nbsp;↳ taksationsrapport.pdf</div>
-        <div style="color:var(--muted)">&nbsp;&nbsp;&nbsp;&nbsp;↳ skadefotos/</div>
-        <div style="color:var(--muted)">&nbsp;&nbsp;&nbsp;&nbsp;↳ korrespondance.eml</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;↳ taksationsrapport.pdf</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;↳ skadefotos/</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;↳ korrespondance.eml</div>
         <div>&nbsp;&nbsp;📁 SK-2026-3402 · Brandskade</div>
-        <div style="color:var(--muted)">&nbsp;&nbsp;&nbsp;&nbsp;↳ besigtigelse.docx</div>
+        <div>&nbsp;&nbsp;&nbsp;&nbsp;↳ besigtigelse.docx</div>
       </div>
       <p style="font-size:.95rem;color:var(--ink-2);margin-top:1rem;max-width:40rem">CaseTrace opgør automatisk tiden pr. skadesag og pr. fil — så du ser hvor lang tid hver enkelt skade reelt tog, uden at føre regnskab i hånden.</p>
     </div>
@@ -170,12 +180,11 @@
 <!-- ── GENKENDER DU DET ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Genkender du det?</span>
-      <h2>Slut med at gætte på tiden pr. skade.</h2>
+    <div class="sec-head">
+      <h2>Slut med at gætte på tiden pr. skade</h2>
     </div>
-    <div class="ps reveal">
-      <div class="ps-item"><div class="q">»Hvor meget tid gik der egentlig i den skadesag?«</div><div class="a">Objektiv tid pr. skadesag, opgjort automatisk ud fra mappen — besigtigelse og rapport hver for sig.</div></div>
+    <div class="ps">
+      <div class="ps-item"><div class="q">»Hvor meget tid gik der egentlig i den skadesag?«</div><div class="a">Tiden ved computeren er opgjort automatisk ud fra mappen. Besigtigelsen står ved siden af, når du har lagt den på.</div></div>
       <div class="ps-item"><div class="q">Tredive skadenumre kørende — umuligt at huske tiden på hver.</div><div class="a">Hver skadesag spores adskilt, helt af sig selv — du behøver ikke huske hvilken du sidst var i.</div></div>
       <div class="ps-item"><div class="q">Selskabet beder om dokumentation for det fakturerede tidsforbrug.</div><div class="a">PDF-/CSV-rapport pr. skadesag med tid pr. dokument — et objektivt grundlag for afregningen.</div></div>
       <div class="ps-item"><div class="q">Rapportskrivningen hjemmefra forsvinder helt ud af regnestykket.</div><div class="a">Også taksering og rapport på kontoret logges pr. sag — ikke kun timerne ude på skadestedet.</div></div>
@@ -186,23 +195,19 @@
 <!-- ── SÅDAN ── -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Sådan virker det</span>
-      <h2>Fra skadesagsmappe til afregningsgrundlag — <em class="gi">på tre trin.</em></h2>
+    <div class="sec-head">
+      <h2>Fra skadesagsmappe til afregningsgrundlag på tre trin</h2>
     </div>
     <div class="fgrid">
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="fcard">
         <h3>Peg på dine skadesagsmapper</h3>
         <p>Vis CaseTrace hvor skadesagerne ligger — fx en mappe pr. skadenummer på drevet. Den deler automatisk tiden ned pr. skadesag og helt ned på taksationsrapporten, skadefotos og korrespondancen.</p>
       </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <div class="fcard">
         <h3>Behandl sagerne som du plejer</h3>
         <p>Gennemgå besigtigelsesfotos, taksér i fagsystemet, skriv rapporten i Word, svar selskabet i mailen. CaseTrace registrerer tiden passivt pr. skadesag — ingen timer at huske, selv når du springer mellem sager.</p>
       </div>
-      <div class="fcard reveal">
-        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <div class="fcard">
         <h3>Træk overblik & rapport</h3>
         <p>Eksportér tid pr. skadesag som PDF eller CSV: tid pr. dokument og total — til afregning med selskabet, intern dokumentation og planlægning af hvor mange sager du kan have kørende.</p>
       </div>
@@ -213,21 +218,20 @@
 <!-- ── ANDRE BRANCHER ── -->
 <section class="sec">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Også til</span>
-      <h2>Tidsregistrering til din faggruppe.</h2>
+    <div class="sec-head">
+      <h2>Tidsregistrering til din faggruppe</h2>
     </div>
-    <div class="aud-grid reveal">
-      <a class="aud-link" href="/advokater.html">Advokater &amp; jurister <span class="arr">→</span></a>
-      <a class="aud-link" href="/revisorer.html">Revisorer &amp; bogholdere <span class="arr">→</span></a>
-      <a class="aud-link" href="/konsulenter.html">Konsulenter &amp; rådgivere <span class="arr">→</span></a>
-      <a class="aud-link" href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører <span class="arr">→</span></a>
-      <a class="aud-link" href="/bureauer.html">Bureauer (reklame, design, web) <span class="arr">→</span></a>
-      <a class="aud-link" href="/freelancere.html">Freelancere <span class="arr">→</span></a>
-      <a class="aud-link" href="/oversaettere.html">Oversættere &amp; bureauer <span class="arr">→</span></a>
-      <a class="aud-link" href="/patentbureauer.html">Patent- &amp; varemærkebureauer <span class="arr">→</span></a>
-      <a class="aud-link" href="/byggesagkyndige.html">Byggesagkyndige &amp; energikonsulenter <span class="arr">→</span></a>
-      <a class="aud-link" href="/computertid.html">Overblik over computertid <span class="arr">→</span></a>
+    <div class="aud-grid">
+      <a class="aud-link" href="/advokater.html">Advokater &amp; jurister</a>
+      <a class="aud-link" href="/revisorer.html">Revisorer &amp; bogholdere</a>
+      <a class="aud-link" href="/konsulenter.html">Konsulenter &amp; rådgivere</a>
+      <a class="aud-link" href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører</a>
+      <a class="aud-link" href="/bureauer.html">Bureauer (reklame, design, web)</a>
+      <a class="aud-link" href="/freelancere.html">Freelancere</a>
+      <a class="aud-link" href="/oversaettere.html">Oversættere &amp; bureauer</a>
+      <a class="aud-link" href="/patentbureauer.html">Patent- &amp; varemærkebureauer</a>
+      <a class="aud-link" href="/byggesagkyndige.html">Byggesagkyndige &amp; energikonsulenter</a>
+      <a class="aud-link" href="/computertid.html">Overblik over computertid</a>
     </div>
   </div>
 </section>
@@ -235,15 +239,14 @@
 <!-- ── FAQ ── -->
 <section class="sec tinted">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Ofte stillede spørgsmål.</h2>
+    <div class="sec-head">
+      <h2>Det spørger folk om</h2>
     </div>
-    <div class="faq reveal">
+    <div class="faq">
       <details><summary>Hvordan registrerer jeg tid pr. skadesag uden en timer?</summary><div class="ans">CaseTrace kører passivt og logger automatisk al din tid — hvert program, vindue og dokument — helt uden en timer at starte og stoppe. Arbejder du i skadesagsmapper, kan du pege CaseTrace på dem, så tiden samtidig deles op pr. skadesag — taksationsrapporter, fotos og korrespondance.</div></details>
       <details><summary>Kan jeg få et objektivt overblik over tid pr. sag?</summary><div class="ans">Ja. Fordi CaseTrace fanger al din tid automatisk og deler den op ud fra mappestrukturen, får du tid opgjort pr. skadesag og pr. dokument. Du ser objektivt hvor tiden gik hen — nyttigt til intern dokumentation, ressourceplanlægning og afregning.</div></details>
       <details><summary>Kan det håndtere mange skadesager på én gang?</summary><div class="ans">Ja. Hver skadesag har sin egen mappe, og tiden holdes adskilt automatisk — også når du har tredive sager kørende parallelt. Du behøver ikke huske hvilken sag du sidst arbejdede i; CaseTrace gør det for dig.</div></details>
-      <details><summary>Er forsikrings- og skadedata sikre og GDPR-venlige?</summary><div class="ans">Ja. Alle data gemmes lokalt på din egen maskine i en SQLite-database — intet sendes til skyen, medmindre du selv slår e-mail-rapporter til eller sender tid eller en fakturakladde til e-conomic/Billy (kun timer pr. sag og dag, aldrig filnavne eller vinduestitler), og der er ingen telemetri. CaseTrace registrerer kun mappe- og filnavne for at måle tid, ikke indholdet i rapporter eller fotos, hvilket passer til følsomme personoplysninger i skadesager.</div></details>
+      <details><summary>Er forsikrings- og skadedata sikre og GDPR-venlige?</summary><div class="ans">Ja. Alle data gemmes lokalt på din egen maskine i en SQLite-database — intet sendes til skyen, medmindre du selv slår e-mail-rapporter til eller sender tid eller en fakturakladde til e-conomic/Billy (kun timer pr. sag og dag, aldrig filnavne eller vinduestitler), og der er ingen telemetri. CaseTrace registrerer kun navne på mapper, filer og vinduer for at måle tid, ikke indholdet i rapporter eller fotos, hvilket passer til følsomme personoplysninger i skadesager.</div></details>
       <details><summary>Hvad koster CaseTrace for taksatorer?</summary><div class="ans">CaseTrace er gratis. Der er intet abonnement, intet kreditkort og ingen binding — du downloader programmet til Windows 10 eller 11 og er i gang på under to minutter.</div></details>
     </div>
   </div>
@@ -251,58 +254,33 @@
 
 <!-- ── CTA ── -->
 <section class="sec cta" id="download">
-  <div class="wrap reveal">
-    <h2 class="serif">Objektiv tid <em class="gi">på hver skadesag.</em></h2>
+  <div class="wrap">
+    <h2>Objektiv tid på hver skadesag</h2>
     <p>Download CaseTrace og lad dine skadesagsmapper holde styr på tiden. Ingen konto, intet kreditkort, helt gratis.</p>
-    <div class="cta-actions">
-      <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg> Hent fra Microsoft Store</a>
-      <a class="btn btn-ghost btn-lg" href="/#funktioner">Alle funktioner</a><div class="dl-sub"><span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verificeret — ingen SmartScreen-advarsel</span><a class="exe-link" data-dl href="#download">eller download .exe-installeren direkte</a></div>
-    </div>
-    <div class="dl-status" id="dl-status"></div>
-    <div class="cta-note">Windows 10 / 11 · ~<span class="dl-size">70 MB</span> installer · Alt gemmes lokalt · Ingen konto</div>
+    <p class="small">Alle funktioner fra første dag. De første 30 dage kræver intet. Derefter skriver du din e-mail og får en gratis licens, som fornys med ét klik hver 6. måned.</p>
+    <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Hent fra Microsoft Store</a></div>
+        <p>Gratis og Microsoft-verificeret, så Windows viser ingen advarsel. Du kan også <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">hente .exe-installeren</a> (ca. <span class="dl-size">70 MB</span>).</p>
+      </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>
-      <a href="/" class="logo"><span class="mark">C</span>CaseTrace</a>
-      <div class="cp" style="margin-top:.8rem">© 2026 · Gratis automatisk tidsregistrering til danske professionelle</div>
-    </div>
-    <div class="foot-cols">
-      <div class="foot-col">
-        <h3>Brancher</h3>
-        <a href="/advokater.html">Advokater</a>
-        <a href="/revisorer.html">Revisorer</a>
-        <a href="/konsulenter.html">Konsulenter</a>
-        <a href="/arkitekter-ingenioerer.html">Arkitekter &amp; ingeniører</a>
-        <a href="/bureauer.html">Bureauer</a>
-        <a href="/freelancere.html">Freelancere</a>
-        <a href="/oversaettere.html">Oversættere</a>
-        <a href="/patentbureauer.html">Patentbureauer</a>
-        <a href="/taksatorer.html">Taksatorer</a>
-        <a href="/byggesagkyndige.html">Byggesagkyndige</a>
-        <a href="/computertid.html">Overblik over computertid</a>
-      </div>
-      <div class="foot-col">
-        <h3>CaseTrace</h3>
-        <a href="/#funktioner">Funktioner</a>
-        <a href="/#hvordan">Sådan virker det</a>
-        <a href="/#pris">Pris</a>
-        <a href="/#kontakt">Support</a>
-        <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a>
-        <a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a>
-        <a href="/it-dokumentation.html">IT- &amp; sikkerhedsdokumentation</a>
-        <a href="/artikler/">Artikler &amp; guides</a>
-      </div>
-    </div>
+    <div><a href="/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a><p class="cp">Gratis tidsregistrering til Windows, lavet i Danmark.</p><p class="cp"><a href="mailto:info@casetrace.dk">info@casetrace.dk</a></p></div>
+    <div class="foot-col"><h3>Faggrupper</h3>
+      <a href="/advokater.html">Advokater</a><a href="/revisorer.html">Revisorer og bogholdere</a><a href="/konsulenter.html">Rådgivere og konsulenter</a><a href="/arkitekter-ingenioerer.html">Arkitekter og ingeniører</a><a href="/bureauer.html">Bureauer</a><a href="/freelancere.html">Freelancere</a><a href="/oversaettere.html">Oversættere</a><a href="/patentbureauer.html">Patentbureauer</a><a href="/taksatorer.html">Taksatorer</a><a href="/byggesagkyndige.html">Byggesagkyndige</a><a href="/computertid.html">Overblik over computertid</a></div>
+    <div class="foot-col"><h3>CaseTrace</h3>
+      <a href="/#hvordan">Sådan virker det</a><a href="/#funktioner">Funktioner</a><a href="/#pris">Pris</a><a href="/#beregner">Regn dit tab ud</a><a href="/#kontakt">Support</a></div>
+    <div class="foot-col"><h3>Sikkerhed og lov</h3>
+      <a href="/tidsregistrering-lov.html">Lovkrav til tidsregistrering</a><a href="/tidsregistrering-uden-cloud.html">Tidsregistrering uden cloud</a><a href="/it-dokumentation.html">IT- og sikkerhedsdokumentation</a><a href="/privatliv.html">Privatliv</a></div>
+    <div class="foot-col"><h3>Læs mere</h3>
+      <a href="/artikler/">Artikler og guides</a><a href="/alternativ-til-toggl.html">Alternativ til Toggl</a><a href="/alternativ-til-clockify.html">Alternativ til Clockify</a><a href="/alternativ-til-rescuetime.html">Alternativ til RescueTime</a></div>
   </div>
-  <div class="wrap" style="margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(128,128,128,.2);font-size:.8rem;line-height:1.6;opacity:.6">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</div>
+  <div class="wrap"><p class="legal">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</p></div>
 </footer>
-
-<script src="/landing.js"></script>
-<script data-goatcounter="https://casetrace.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script src="/site.js"></script>
+<script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

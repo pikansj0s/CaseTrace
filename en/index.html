@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15181f">
+<meta name="theme-color" content="#f2f5f3">
 
 <!-- ── Primær SEO ── -->
 <title>Automatic time tracking – free for Windows · CaseTrace</title>
-<meta name="description" content="Free automatic time tracking for Windows. CaseTrace automatically captures everything you do — and breaks the time down per case and document. No timers, no manual entry.">
+<meta name="description" content="Free automatic time tracking for Windows. CaseTrace records what you work on and breaks the time down per case and document. No timers, no manual entry.">
 <link rel="canonical" href="https://casetrace.dk/en/">
 <link rel="alternate" hreflang="da" href="https://casetrace.dk/">
 <link rel="alternate" hreflang="en" href="https://casetrace.dk/en/">
@@ -25,7 +25,7 @@
 <meta property="og:url" content="https://casetrace.dk/en/">
 <meta property="og:title" content="Automatic time tracking – free for Windows">
 <meta property="og:description" content="Free time tracking that automatically documents your time per case, client and document. No timers, no manual entry. For Windows 10/11.">
-<meta property="og:image" content="https://casetrace.dk/og-image.png">
+<meta property="og:image" content="https://casetrace.dk/og-image-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CaseTrace – automatic time tracking for lawyers and accountants">
@@ -34,13 +34,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Automatic time tracking – free for Windows">
 <meta name="twitter:description" content="Free time tracking that automatically documents your time per case, client and document. For Windows 10/11.">
-<meta name="twitter:image" content="https://casetrace.dk/og-image.png">
+<meta name="twitter:image" content="https://casetrace.dk/og-image-en.png">
 
-<!-- ── Skrifttyper: hentes uden at blokere rendering (preload → swap) ── -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
+<link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css">
 
 <!-- ── Structured data (JSON-LD): Organization + WebSite + SoftwareApplication ── -->
 <script type="application/ld+json">
@@ -72,10 +70,11 @@
       "applicationSubCategory": "Tidsregistrering / Time tracking",
       "url": "https://casetrace.dk/en/",
       "downloadUrl": "https://casetrace.dk/en/",
-      "softwareVersion": "1.0",
+      "softwareVersion": "1.2.82",
       "inLanguage": "da-DK",
       "description": "Automatic time tracking that passively logs your time per case, folder and document — for lawyers, accountants and consultants. Export billing-ready PDF and CSV reports.",
       "publisher": { "@id": "https://casetrace.dk/#organization" },
+      "screenshot": ["https://casetrace.dk/img/mappetid-en.webp", "https://casetrace.dk/img/klar-en.webp"],
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -119,747 +118,229 @@
      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "23", "bestRating": "5" }
 -->
 <meta name="robots" content="index, follow, max-image-preview:large">
-<style>
-:root{
-  --cream:#faf9f5; --cream-2:#f3f0e9; --panel:#fffefb;
-  --ink:#15181f; --ink-2:#3a3f4a; --muted:#5d626f;
-  --gold:#b08544; --gold-2:#c2a05c; --gold-soft:#bf9f5e; --gold-deep:#876727;
-  --line:#e8e3d8; --line-2:#efebe2;
-  --dark:#0d1014; --dark-2:#161b22; --dark-row:#1b212b;
-  --amber:#e3b341; --green:#4caf6e; --green2:#3fb950;
-  --serif:"Fraunces",Georgia,"Times New Roman",serif;
-  --sans:"Inter",system-ui,-apple-system,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"JetBrains Mono",monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 2rem}
-section{position:relative}
-.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
-.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
-.gold{color:var(--gold)}
-em.gi{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
-
-/* ── Header ── */
-header{position:sticky;top:0;z-index:100;background:rgba(250,249,245,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.logo{display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
-.logo .mark{width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1rem;font-weight:500}
-.nav-links{display:flex;gap:2rem;font-size:.9rem;color:var(--ink-2)}
-.nav-links a{transition:color .15s}
-.nav-links a:hover{color:var(--gold)}
-.btn{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.9rem;padding:.7rem 1.3rem;border-radius:9px;cursor:pointer;border:none;transition:transform .12s,background .15s,box-shadow .15s;font-family:var(--sans)}
-.btn-dark{background:var(--ink);color:var(--cream)}
-.btn-dark:hover{background:#23282f;transform:translateY(-1px);box-shadow:0 8px 24px rgba(21,24,31,.18)}
-.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
-.btn-lg{padding:.95rem 1.7rem;font-size:.98rem;border-radius:11px}
-
-/* ── Hero ── */
-.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:4rem;align-items:center;padding:4rem 0 3rem}
-.badge{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--ink-2);background:var(--cream-2);border:1px solid var(--line);padding:.4rem .85rem;border-radius:99px;margin-bottom:1.8rem}
-.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green2)}
-h1.hero-title{font-family:var(--serif);font-weight:500;font-size:clamp(2.9rem,5.4vw,4.6rem);line-height:1.02;letter-spacing:-.02em;margin-bottom:1.6rem}
-.hero p.lead{font-size:1.12rem;color:var(--ink-2);max-width:30rem;margin-bottom:2.2rem;line-height:1.7}
-/* Law-requirement flag (hero) — short hook; expanded in the law section */
-.law-flag{display:inline-flex;align-items:flex-start;gap:.6rem;max-width:33rem;margin-bottom:1.2rem;padding:.6rem .95rem;background:var(--cream-2);border:1px solid var(--gold-soft);border-radius:12px}
-.law-flag svg{color:var(--gold);flex-shrink:0;margin-top:.15rem}
-.law-flag p{font-size:.85rem;color:var(--ink-2);line-height:1.5;margin:0}
-.law-flag a{color:var(--gold-deep);font-weight:600;border-bottom:1px solid var(--gold-soft)}
-.law-flag a:hover{color:var(--gold);border-color:var(--gold)}
-.hero p.lead-law{font-size:.93rem;color:var(--muted);max-width:30rem;margin:-1.2rem 0 2.1rem;padding-left:.85rem;border-left:2px solid var(--gold-soft);line-height:1.6}
-.hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;margin-bottom:1.8rem}
-.trust-row{display:flex;flex-wrap:wrap;gap:1.1rem 1.6rem;margin-bottom:.9rem}
-.trust-row span{display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem;color:var(--ink-2)}
-.trust-row svg{color:var(--gold);flex-shrink:0}
-.install-note{font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.02em}
-
-/* ── App window mockup ── */
-.mock{background:var(--dark);border-radius:16px;box-shadow:0 40px 90px -30px rgba(21,24,31,.45),0 0 0 1px rgba(21,24,31,.06);overflow:hidden;font-family:var(--mono)}
-.mock-bar{display:flex;align-items:center;gap:.5rem;padding:.85rem 1.1rem;border-bottom:1px solid #20262f}
-.mock-bar .tl{display:flex;gap:.45rem}
-.mock-bar .tl i{width:11px;height:11px;border-radius:50%;display:block}
-.mock-bar .tl i:nth-child(1){background:#ff5f57}.mock-bar .tl i:nth-child(2){background:#febc2e}.mock-bar .tl i:nth-child(3){background:#28c840}
-.mock-bar .ttl{font-size:.76rem;color:#7d8694;margin-left:.4rem}
-.mock-body{padding:1.4rem 1.5rem}
-.mock-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.4rem}
-.mock-lbl{font-size:.66rem;letter-spacing:.16em;color:#6b7480;text-transform:uppercase;margin-bottom:.4rem}
-.mock-clock{font-size:2.05rem;font-weight:600;color:#e9edf2;letter-spacing:.02em}
-.mock-today{font-size:1.05rem;font-weight:600;color:var(--amber);text-align:right}
-.mock-rows{display:flex;flex-direction:column}
-.mrow{display:flex;justify-content:space-between;align-items:center;padding:.5rem .55rem;font-size:.82rem;border-radius:6px}
-.mrow .nm{color:#aeb6c2}
-.mrow.folder{background:#1a2029}.mrow.folder .nm{color:#e9edf2;font-weight:500}
-.mrow.file .nm{color:#8b93a1;padding-left:.4rem}
-.mrow .tm{color:#7e8794}
-.mrow.budget{background:#1a2029;margin-top:.3rem}
-.mrow.budget .nm{color:#e9edf2;font-weight:500}
-.mrow.budget .warn{color:var(--amber);font-size:.74rem}
-.mrow .right{display:flex;gap:.9rem;align-items:center}
-.mock-foot{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;padding-top:1rem;border-top:1px solid #20262f;font-size:.74rem}
-.mock-foot .live{color:#7d8694;display:flex;align-items:center;gap:.45rem}
-.mock-foot .live .d{width:7px;height:7px;border-radius:50%;background:var(--green2);box-shadow:0 0 8px var(--green2)}
-.mock-foot .rec{color:var(--gold-2)}
-
-/* ── Marquee ── */
-.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cream-2);overflow:hidden;padding:1rem 0}
-.marquee-track{display:flex;gap:3rem;white-space:nowrap;animation:mq 32s linear infinite;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.marquee-track span{display:inline-flex;align-items:center;gap:3rem}
-.marquee-track span::before{content:"◆";color:var(--gold);font-size:.6rem}
-@keyframes mq{to{transform:translateX(-50%)}}
-
-/* ── Generic section ── */
-.sec{padding:4.4rem 0}
-.sec-head{max-width:42rem;margin-bottom:3.5rem}
-.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
-.sec-head .eyebrow{margin-bottom:1rem;display:block}
-h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,3.6vw,3.05rem);line-height:1.08;letter-spacing:-.02em;margin-bottom:1.1rem}
-.sec-head p{font-size:1.08rem;color:var(--ink-2);line-height:1.7}
-
-/* ── Audience cards ── */
-.aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.aud{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:2rem 1.8rem;transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column}
-.aud:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(21,24,31,.3);border-color:var(--gold-soft)}
-.aud h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;margin-bottom:.9rem}
-.aud p{font-size:.95rem;color:var(--ink-2);line-height:1.7;margin-bottom:1.6rem}
-.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);border:1px solid var(--line);padding:.35rem .7rem;border-radius:99px;display:inline-block;margin-top:auto;align-self:flex-start}
-
-/* ── Stats + problem/solution ── */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}
-.stats{display:flex;gap:2.5rem;margin:2.2rem 0 0}
-.stat .n{font-family:var(--serif);font-size:2.6rem;font-weight:500;color:var(--gold);line-height:1}
-.stat .l{font-size:.82rem;color:var(--muted);margin-top:.4rem;max-width:9rem}
-.ps{display:flex;flex-direction:column;gap:1rem}
-.ps-item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:1.2rem 1.3rem}
-.ps-item .q{font-size:.95rem;color:var(--muted);display:flex;gap:.6rem;align-items:flex-start}
-.ps-item .q::before{content:"✕";color:#c2554d;font-weight:700;flex-shrink:0}
-.ps-item .a{font-size:.95rem;color:var(--ink);font-weight:500;display:flex;gap:.6rem;align-items:flex-start;margin-top:.7rem}
-.ps-item .a::before{content:"✓";color:var(--green2);font-weight:700;flex-shrink:0}
-
-/* ── Steps ── */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
-.step{border-top:2px solid var(--line);padding-top:1.4rem}
-.step .num{font-family:var(--serif);font-size:1.5rem;color:var(--gold);font-weight:500;margin-bottom:.8rem}
-.step h3{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin-bottom:.7rem}
-.step p{font-size:.92rem;color:var(--ink-2);line-height:1.65}
-
-/* ── Features ── */
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.feat{padding:1.9rem 1.6rem;border:1px solid var(--line);border-radius:15px;background:var(--panel);transition:border-color .18s,transform .18s}
-.feat:hover{border-color:var(--gold-soft);transform:translateY(-3px)}
-.feat .ic{width:42px;height:42px;border-radius:10px;background:var(--cream-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold);margin-bottom:1.2rem}
-.feat h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;margin-bottom:.6rem}
-.feat p{font-size:.92rem;color:var(--ink-2);line-height:1.65}
-.feat-grid.compact{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.2rem}
-.feat.sm{padding:1.3rem 1.2rem}
-.feat.sm .ic{width:34px;height:34px;margin-bottom:.85rem}
-.feat.sm h3{font-size:1.08rem;margin-bottom:.45rem}
-.feat.sm p{font-size:.85rem;line-height:1.55}
-
-/* ── Screenshots ("See the app") ── */
-.shots{gap:2.5rem}
-.shot{display:flex;flex-direction:column;gap:.9rem;margin:0}
-.shot picture,.shot img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(21,24,31,.3)}
-.shot-ph{aspect-ratio:16/10;border-radius:14px;border:1px dashed var(--gold-soft);background:var(--cream-2);display:flex;align-items:center;justify-content:center}
-.shot-ph span{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.shot figcaption{font-size:.9rem;color:var(--ink-2);text-align:center;line-height:1.5}
-
-/* ── Security ── */
-.sec-dark{background:var(--ink);color:var(--cream)}
-.sec-dark h2{color:var(--cream)}
-.sec-dark .eyebrow{color:var(--gold-2)}
-.sec-dark .sec-head p{color:#b6bcc8}
-.sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:center}
-.sec-list{display:flex;flex-direction:column;gap:.2rem}
-.sec-list .li{display:flex;align-items:center;gap:.9rem;padding:.95rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.98rem;color:#d6dae2}
-.sec-list .li svg{color:var(--gold-2);flex-shrink:0}
-.pill{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:13px;padding:1.3rem;margin-bottom:1rem}
-.pill h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin-bottom:.4rem;color:var(--cream)}
-.pill p{font-size:.9rem;color:#aab0bd;line-height:1.6}
-.sec-note{margin-top:1.4rem;font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:#8b93a1}
-
-/* ── Testimonials ── */
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.testi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:2rem 1.8rem}
-.testi q{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.15rem;line-height:1.5;color:var(--ink);margin-bottom:1.6rem}
-.testi q::before{content:"“";color:var(--gold);font-size:2.2rem;line-height:0;vertical-align:-.4rem;margin-right:.1rem}
-.testi .who{display:flex;align-items:center;gap:.8rem}
-.testi .av{width:40px;height:40px;border-radius:50%;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:500}
-.testi .nm{font-weight:600;font-size:.92rem}
-.testi .rl{font-size:.82rem;color:var(--muted)}
-
-/* ── Pricing ── */
-.price-wrap{max-width:430px;margin:0 auto}
-.price-card{background:var(--ink);color:var(--cream);border-radius:20px;padding:2.6rem 2.2rem;text-align:center;box-shadow:0 40px 80px -40px rgba(21,24,31,.5)}
-.price-card .pe{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-2);margin-bottom:1rem}
-.price-card .amt{font-family:var(--serif);font-weight:500;display:flex;align-items:baseline;justify-content:center;gap:.4rem;margin-bottom:1rem}
-.price-card .amt .n{font-size:4.5rem;line-height:1}
-.price-card .amt .k{font-size:1.3rem;color:#aab0bd}
-.price-card .pd{color:#b6bcc8;font-size:.95rem;margin-bottom:1.8rem;line-height:1.6}
-.price-feats{list-style:none;text-align:left;margin-bottom:1.8rem;display:flex;flex-direction:column;gap:.75rem}
-.price-feats li{display:flex;gap:.7rem;align-items:center;font-size:.92rem;color:#d6dae2}
-.price-feats li svg{color:var(--gold-2);flex-shrink:0}
-.btn-gold{background:var(--gold);color:#fff;width:100%;justify-content:center;font-size:1rem;padding:1rem}
-.btn-gold:hover{background:var(--gold-2);transform:translateY(-1px)}
-.price-guarantee{text-align:center;margin-top:1.6rem;font-family:var(--mono);font-size:.74rem;color:var(--muted);letter-spacing:.03em}
-
-/* ── CTA ── */
-.cta{text-align:center;padding:4.6rem 0}
-.cta h2{font-size:clamp(2.3rem,4.4vw,3.6rem);margin-bottom:1.3rem}
-.cta p{font-size:1.1rem;color:var(--ink-2);max-width:34rem;margin:0 auto 2.2rem;line-height:1.7}
-.cta-actions{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin-bottom:1.3rem}
-.dl-status{min-height:1.3rem;font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-top:.4rem}
-.dl-status.error{color:#c2554d}
-.dl-status a{color:var(--gold);text-decoration:underline}
-.cta-note{font-family:var(--mono);font-size:.75rem;color:var(--muted);letter-spacing:.03em}
-
-/* ── Contact + footer ── */
-.contact{background:var(--cream-2);border-top:1px solid var(--line);text-align:center;padding:5rem 0}
-.contact h2{font-size:2.2rem;margin-bottom:.8rem}
-.contact p{color:var(--ink-2);margin-bottom:1.6rem}
-.contact a.mail{color:var(--gold);font-weight:600}
-footer{border-top:1px solid var(--line);padding:2.5rem 0;text-align:center}
-.foot{display:flex;flex-direction:column;align-items:center;gap:1.1rem}
-.foot .cp{font-size:.82rem;color:var(--muted)}
-.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 1.6rem;font-size:.85rem;color:var(--ink-2)}
-.foot-links a:hover{color:var(--gold)}
-
-/* ── Reveal ── */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-/* ── Responsive ── */
-.hamburger{display:none}
-
-/* Large tablet / small laptop (≤960px): 3-col grids → 2-col */
-@media(max-width:960px){
-  .aud-grid,.feat-grid,.testi-grid{grid-template-columns:repeat(2,1fr)}
-}
-
-/* Tablet portrait (≤900px) */
-@media(max-width:900px){
-  .wrap{padding:0 1.7rem}
-  .nav-links{display:none}
-  .hero{grid-template-columns:1fr;gap:2.6rem;padding:3rem 0 2.5rem}
-  .hero p.lead{max-width:none}
-  .split,.sec-grid{grid-template-columns:1fr;gap:2.6rem}
-  .steps{grid-template-columns:1fr 1fr}
-  .sec{padding:3.2rem 0}
-  .stats{gap:1.6rem}
-  /* #hvordan has inline padding:3rem 3rem — tame the sides on smaller screens */
-  #hvordan{padding-left:1.7rem!important;padding-right:1.7rem!important}
-  /* .hero/.sec/.cta zero out .wrap's side padding via their shorthand — restore it */
-  .hero,.sec,.cta{padding-left:1.7rem;padding-right:1.7rem}
-}
-
-/* Phone (≤600px) */
-@media(max-width:600px){
-  .wrap{padding:0 1.7rem}
-  .nav{height:60px}
-  .aud-grid,.feat-grid,.testi-grid,.steps{grid-template-columns:1fr}
-  h1.hero-title{font-size:clamp(2.4rem,9vw,3rem)}
-  .hero{padding:2rem 0 1.6rem;gap:2.2rem}
-  .hero p.lead{font-size:1.04rem}
-  .hero-actions{gap:.7rem}
-  .hero-actions .btn,.cta-actions .btn{width:100%;justify-content:center}
-  .btn-lg{padding:.92rem 1.4rem;font-size:.95rem}
-  .sec{padding:3.6rem 0}
-  .sec-head{margin-bottom:2.4rem}
-  #hvordan{padding-top:3.4rem!important;padding-bottom:3.4rem!important}
-  /* Stats wrap nicely instead of overflowing */
-  .stats{gap:1.1rem 1.7rem;flex-wrap:wrap}
-  .stat{min-width:6rem}
-  .stat .n{font-size:2.2rem}
-  /* App-window mockup: shrink so it never overflows a narrow screen */
-  .mock-body{padding:1.1rem 1rem}
-  .mock-clock{font-size:1.7rem}
-  .mock-today{font-size:.9rem}
-  .mrow{font-size:.75rem;padding:.42rem .4rem}
-  .mrow .right{gap:.45rem}
-  .mrow.budget .warn{font-size:.64rem}
-  .mock-foot{font-size:.66rem;flex-direction:column;align-items:flex-start;gap:.45rem}
-  .price-card{padding:2.2rem 1.5rem}
-  .price-card .amt .n{font-size:3.6rem}
-  .contact{padding:3.6rem 0}
-  .contact h2{font-size:1.85rem}
-  .foot{justify-content:center;text-align:center}
-  .foot-links{justify-content:center}
-  /* restore the side padding that .hero/.sec/.cta shorthands zero out */
-  .hero,.sec,.cta{padding-left:1.7rem;padding-right:1.7rem}
-}
-
-/* Small phone (≤380px) */
-@media(max-width:380px){
-  h1.hero-title{font-size:2.2rem}
-  .badge{flex-wrap:wrap;font-size:.68rem}
-  .stats{gap:1rem 1.3rem}
-}
-
-/* ── Respektér brugerens ønske om reduceret bevægelse ── */
-@media(prefers-reduced-motion:reduce){
-  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  html{scroll-behavior:auto}
-  .reveal{opacity:1!important;transform:none!important}
-}
-
-/* ── Front-page conversion: illustration + CTA + social proof (ported from DA) ── */
-.fi-wrap{display:flex;flex-direction:column;gap:.7rem}
-.fi-panel{border-radius:14px;overflow:hidden}
-.fi-folders{background:var(--dark-2);box-shadow:0 30px 60px -32px rgba(21,24,31,.45),0 0 0 1px rgba(21,24,31,.05)}
-.fi-bar{display:flex;align-items:center;gap:.5rem;padding:.7rem .9rem;border-bottom:1px solid #20262f}
-.fi-bar .dots{display:flex;gap:.4rem}.fi-bar .dots i{width:10px;height:10px;border-radius:50%;background:#39404b;display:block}
-.fi-bar .path{font-family:var(--mono);font-size:.74rem;color:#8b93a1;margin-left:.3rem}
-.fi-frows{padding:.55rem .5rem}
-.fi-frow{display:flex;align-items:center;gap:.5rem;padding:.5rem .55rem;border-radius:7px;font-family:var(--mono);font-size:.8rem}
-.fi-frow+.fi-frow{margin-top:.15rem}
-.fi-frow .nm{color:#e9edf2;font-weight:500;white-space:nowrap}
-.fi-frow .tg{font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-2);border:1px solid rgba(194,160,92,.35);border-radius:99px;padding:.1rem .45rem}
-.fi-frow .tm{margin-left:auto;color:#7e8794}
-.fi-ffoot{display:flex;align-items:center;gap:.45rem;padding:.6rem .9rem;border-top:1px solid #20262f;font-family:var(--mono);font-size:.7rem;color:#7d8694}
-.fi-ffoot .d{width:7px;height:7px;border-radius:50%;background:var(--green2);box-shadow:0 0 8px var(--green2)}
-.fi-arrow{display:flex;align-items:center;justify-content:center;gap:.7rem;color:var(--gold);padding:.05rem 0}
-.fi-arrow .lbl{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)}
-.fi-invoice{background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 60px -32px rgba(21,24,31,.18)}
-.fi-ihead{display:flex;justify-content:space-between;align-items:baseline;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
-.fi-ihead .t{font-family:var(--serif);font-weight:500;font-size:1.05rem}
-.fi-ihead .dt{font-family:var(--mono);font-size:.68rem;color:var(--muted)}
-.fi-irows{padding:.4rem .35rem}
-.fi-irow{display:flex;align-items:center;padding:.48rem .65rem;font-size:.84rem}
-.fi-irow .nm{flex:1;font-weight:500;color:var(--ink)}
-.fi-irow .hr{width:3.2rem;text-align:right;color:var(--muted);font-family:var(--mono);font-size:.76rem}
-.fi-irow .am{width:5rem;text-align:right;font-family:var(--mono);font-weight:600;color:var(--ink)}
-.fi-itot{display:flex;align-items:center;padding:.65rem 1rem;border-top:1px solid var(--line);background:#fbf8f1}
-.fi-itot .l{flex:1;font-family:var(--serif);font-weight:500}
-.fi-itot .hr{width:3.2rem;text-align:right;font-family:var(--mono);font-size:.76rem;color:var(--gold-deep)}
-.fi-itot .am{width:5rem;text-align:right;font-family:var(--mono);font-weight:600;color:var(--gold)}
-.fi-ifoot{padding:.5rem 1rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted);text-align:center}
-.fi-note{margin:0;font-size:.74rem;color:var(--ink-2);text-align:center;font-style:italic;letter-spacing:.01em}
-.dl-verified{display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem;font-weight:500;color:#2f7d3f}
-.dl-verified svg{color:var(--green2);flex-shrink:0}
-.exe-link{font-size:.86rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-.exe-link:hover{color:var(--ink)}
-.social-proof{display:flex;justify-content:center;padding:1.6rem 0 .2rem}
-.sp-inner{display:inline-flex;align-items:center;gap:.7rem;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:.5rem 1.1rem .5rem .5rem;font-size:.92rem;color:var(--ink-2)}
-.sp-av{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--cream);display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:.85rem;flex-shrink:0}
-.sp-inner strong{color:var(--ink);font-weight:600}
-
-/* ── Loss calculator ("what do the forgotten hours cost you?") ── */
-.calc-card{max-width:860px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:2.6rem 2.4rem;box-shadow:0 30px 60px -35px rgba(21,24,31,.22)}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;margin-bottom:2.1rem}
-.calc-field .lbl{font-family:var(--mono);font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);display:block;margin-bottom:.55rem}
-.calc-field .val{font-family:var(--serif);font-weight:500;font-size:2.1rem;line-height:1;margin-bottom:1.1rem}
-.calc-field .val .u{font-family:var(--sans);font-weight:400;font-size:.95rem;color:var(--muted);margin-left:.3rem}
-.calc-range{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;outline:none;cursor:pointer;background:linear-gradient(to right,var(--gold) var(--fill,50%),var(--line-2) var(--fill,50%))}
-.calc-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:var(--panel);border:3px solid var(--gold);box-shadow:0 2px 10px rgba(21,24,31,.2)}
-.calc-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--panel);border:3px solid var(--gold);box-shadow:0 2px 10px rgba(21,24,31,.2)}
-.calc-range:focus-visible{box-shadow:0 0 0 4px rgba(194,160,92,.35)}
-.calc-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-top:.5rem}
-.calc-result{background:var(--ink);color:var(--cream);border-radius:16px;padding:2rem 1.6rem;text-align:center}
-.calc-result .rl{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-bottom:.75rem}
-.calc-result .rn{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,5.5vw,4rem);line-height:1;color:var(--gold-2);letter-spacing:-.01em}
-.calc-result .rs{font-size:.9rem;color:#aab0bd;margin-top:.9rem;line-height:1.5}
-.calc-note{margin-top:1.3rem;text-align:center;font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;color:var(--muted);line-height:1.7}
-.calc-cta{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin-top:2.2rem}
-@media(max-width:700px){
-  .calc-card{padding:1.8rem 1.3rem}
-  .calc-grid{grid-template-columns:1fr;gap:1.8rem}
-  .calc-cta .btn{width:100%;justify-content:center}
-}
-</style>
 </head>
 <body>
-
+<a class="skip" href="#indhold">Skip to content</a>
 <header>
   <div class="wrap nav">
-    <a href="#top" class="logo"><span class="mark">C</span>CaseTrace</a>
-    <nav class="nav-links">
-      <a href="#hvem">Who it&#39;s for</a>
+    <a href="#top" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a>
+    <nav class="nav-links" aria-label="Main menu">
       <a href="#hvordan">How it works</a>
-      <a href="#screenshots">See the app</a>
       <a href="#funktioner">Features</a>
+      <a href="#hvem">Who it’s for</a>
       <a href="#sikkerhed">Security</a>
       <a href="#kontakt">Support</a>
     </nav>
-    <a class="btn btn-ghost" href="/" style="padding:.55rem .9rem;font-size:.8rem" title="Dansk">DA</a>
-    <a class="btn btn-dark" id="nav-dl" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Download
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-    </a>
+    <a class="lang" href="/" hreflang="da" lang="da">Dansk</a>
+    <a class="btn btn-dark" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">Get it free</a>
+    <details class="menu"><summary aria-label="Menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <nav aria-label="Menu">
+      <a href="#hvordan">How it works</a>
+      <a href="#funktioner">Features</a>
+      <a href="#hvem">Who it’s for</a>
+      <a href="#sikkerhed">Security</a>
+      <a href="#kontakt">Support</a>
+      <a class="lang" href="/" hreflang="da" lang="da">Dansk</a>
+      </nav>
+    </details>
   </div>
 </header>
-
 <a id="top"></a>
-<main>
-<!-- ── HERO ── -->
-<section class="wrap hero">
-  <div>
-    <div class="badge"><span class="dot"></span>Windows 10/11 · Local data · No account</div>
-    <h1 class="hero-title">Automatic time tracking<br><em class="gi">that proves every minute.</em></h1>
-    <p class="lead">Free time tracking for everyone who bills their time. CaseTrace runs passively in the background and captures everything you do on your computer — and if you work in case folders, it breaks the time down per case and file. So you capture the billable hours that otherwise slip away. Without a single click.</p>
-    <p class="lead-law">Objective, reliable records kept for 5 years — as Danish law requires, with no timers and no subscription.</p>
-    <div class="hero-actions">
-      <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
-        Get it from Microsoft Store</a>
-      <span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verified — no SmartScreen warning</span>
-      <a class="exe-link" id="hero-dl" href="#download">or download the .exe installer directly</a>
-    </div>
-    <div class="trust-row">
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Windows 10/11</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Free</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>No account</span>
-      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Privacy-friendly</span>
-    </div>
-    <div class="install-note">Installer: ~<span class="dl-size">70 MB</span> · Windows 10/11 only (no Mac) · No lock-in · Your data stays on your machine</div>
-    <div class="law-flag" style="margin-top:1.5rem;margin-bottom:0">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8M3 7h18M7.5 7 5 13a2.5 2.5 0 0 0 5 0L7.5 7Zm9 0L14 13a2.5 2.5 0 0 0 5 0L16.5 7Z"/></svg>
-      <p><a href="/tidsregistrering-lov.html">Danish working-hours law</a> has required time registration since 1 July 2024 — CaseTrace helps you document your workday automatically, locally and free.</p>
-    </div>
+<main id="indhold">
+<section class="wrap sec hero">
+  <h1>Automatic time tracking <span>that documents every minute</span></h1>
+  <div class="cols">
+    <p class="lead">CaseTrace runs in the background on your Windows PC and records what you work on. If you work in case folders, the time goes on the right case and file, so the billable hours make it onto the invoice. No timers, and nothing to write down.</p>
+    <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Get it from Microsoft Store</a></div>
+        <p>Free and Microsoft-verified, so Windows shows no warning. You can also <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">download the .exe installer</a> (about <span class="dl-size">70 MB</span>).</p>
+      </div>
   </div>
+  <div class="day">
+      <div class="day-top"><p>On top: the day as it went. Below: the same day, placed on the cases.</p><div class="seg" role="group" aria-label="Choose profession"><button type="button" aria-pressed="true" aria-controls="dag-advokat">Lawyer</button><button type="button" aria-pressed="false" aria-controls="dag-revisor">Accountant</button><button type="button" aria-pressed="false" aria-controls="dag-arkitekt">Architect</button></div></div>
+      <div class="clock" aria-hidden="true"><span class="" style="left:0.00%">08</span><span class="odd" style="left:11.76%">09</span><span class="" style="left:23.53%">10</span><span class="odd" style="left:35.29%">11</span><span class="" style="left:47.06%">12</span><span class="odd" style="left:58.82%">13</span><span class="" style="left:70.59%">14</span><span class="odd" style="left:82.35%">15</span><span class="" style="left:94.12%">16</span></div>
+      <div class="board" id="dag-advokat" role="img" aria-label="Example of a workday split across Nørgaard mod Holm ApS, Dødsbo Ellen Kjær, Succession, Møller">
+        <div class="track all"></div>
+        <div class="lane" style="--n:0"><div class="cap"><b>Nørgaard mod Holm ApS</b><span><i>3.2 h</i> <i>5,920 DKK</i></span></div><div class="track"></div></div>
+        <div class="lane" style="--n:1"><div class="cap"><b>Dødsbo Ellen Kjær</b><span><i>1.1 h</i> <i>1,815 DKK</i></span></div><div class="track"></div></div>
+        <div class="lane" style="--n:2"><div class="cap"><b>Succession, Møller</b><span><i>2.5 h</i> <i>5,000 DKK</i></span></div><div class="track"></div></div>
+        <div class="lane none" style="--n:3"><div class="cap"><b>Not on a case</b><span><i>0.8 h</i></span></div><div class="track"></div></div>
+        <span class="ghost" style="--x:0.98%;--w:6.86%;--n:3;--d:0ms;--c:var(--c0)" data-k="0"></span><span class="blk" style="--x:0.98%;--w:6.86%;--n:3;--d:0ms;--c:var(--c0)" data-k="0" data-t="8:05–8:40" data-what="Inbox in Outlook"></span><span class="ghost" style="--x:7.84%;--w:14.71%;--n:0;--d:55ms;--c:var(--c1)" data-k="1"></span><span class="blk" style="--x:7.84%;--w:14.71%;--n:0;--d:55ms;--c:var(--c1)" data-k="1" data-t="8:40–9:55" data-what="Svarskrift udkast.docx in Word"></span><span class="ghost" style="--x:22.55%;--w:4.90%;--n:1;--d:110ms;--c:var(--c2)" data-k="2"></span><span class="blk" style="--x:22.55%;--w:4.90%;--n:1;--d:110ms;--c:var(--c2)" data-k="2" data-t="9:55–10:20" data-what="Boopgørelse.xlsx in Excel"></span><span class="ghost" style="--x:27.45%;--w:9.80%;--n:0;--d:165ms;--c:var(--c1)" data-k="3"></span><span class="blk" style="--x:27.45%;--w:9.80%;--n:0;--d:165ms;--c:var(--c1)" data-k="3" data-t="10:20–11:10" data-what="Settlement talks in Teams"></span><span class="ghost" style="--x:37.25%;--w:6.86%;--n:2;--d:220ms;--c:var(--c3)" data-k="4"></span><span class="blk" style="--x:37.25%;--w:6.86%;--n:2;--d:220ms;--c:var(--c3)" data-k="4" data-t="11:10–11:45" data-what="Ejeraftale v2.docx in Word"></span><span class="ghost" style="--x:50.98%;--w:12.75%;--n:2;--d:275ms;--c:var(--c3)" data-k="5"></span><span class="blk" style="--x:50.98%;--w:12.75%;--n:2;--d:275ms;--c:var(--c3)" data-k="5" data-t="12:20–13:25" data-what="Aktieoverdragelse.docx in Word"></span><span class="ghost" style="--x:63.73%;--w:2.94%;--n:0;--d:330ms;--c:var(--c1)" data-k="6"></span><span class="blk" style="--x:63.73%;--w:2.94%;--n:0;--d:330ms;--c:var(--c1)" data-k="6" data-t="13:25–13:40" data-what="Tenancy act on retsinformation.dk"></span><span class="ghost" style="--x:66.67%;--w:7.84%;--n:1;--d:385ms;--c:var(--c2)" data-k="7"></span><span class="blk" style="--x:66.67%;--w:7.84%;--n:1;--d:385ms;--c:var(--c2)" data-k="7" data-t="13:40–14:20" data-what="Brev til arvinger.docx in Word"></span><span class="ghost" style="--x:74.51%;--w:2.94%;--n:3;--d:440ms;--c:var(--c0)" data-k="8"></span><span class="blk" style="--x:74.51%;--w:2.94%;--n:3;--d:440ms;--c:var(--c0)" data-k="8" data-t="14:20–14:35" data-what="News in the browser"></span><span class="ghost" style="--x:77.45%;--w:10.78%;--n:0;--d:495ms;--c:var(--c1)" data-k="9"></span><span class="blk" style="--x:77.45%;--w:10.78%;--n:0;--d:495ms;--c:var(--c1)" data-k="9" data-t="14:35–15:30" data-what="Stævning.docx in Word"></span><span class="ghost" style="--x:88.24%;--w:9.80%;--n:2;--d:550ms;--c:var(--c3)" data-k="10"></span><span class="blk" style="--x:88.24%;--w:9.80%;--n:2;--d:550ms;--c:var(--c3)" data-k="10" data-t="15:30–16:20" data-what="Vurderingsrapport.pdf"></span>
+      </div>
+      <div class="board" id="dag-revisor" hidden role="img" aria-label="Example of a workday split across Møller Maskiner, annual accounts, Café Nord, VAT, Bergs Tømrerfirma, bookkeeping">
+        <div class="track all"></div>
+        <div class="lane" style="--n:0"><div class="cap"><b>Møller Maskiner, annual accounts</b><span><i>3.3 h</i> <i>3,630 DKK</i></span></div><div class="track"></div></div>
+        <div class="lane" style="--n:1"><div class="cap"><b>Café Nord, VAT</b><span><i>1.2 h</i> <i>1,140 DKK</i></span></div><div class="track"></div></div>
+        <div class="lane" style="--n:2"><div class="cap"><b>Bergs Tømrerfirma, bookkeeping</b><span><i>2.2 h</i> <i>1,870 DKK</i></span></div><div class="track"></div></div>
+        <div class="lane none" style="--n:3"><div class="cap"><b>Not on a client</b><span><i>0.8 h</i></span></div><div class="track"></div></div>
+        <span class="ghost" style="--x:0.00%;--w:4.90%;--n:3;--d:0ms;--c:var(--c0)" data-k="0"></span><span class="blk" style="--x:0.00%;--w:4.90%;--n:3;--d:0ms;--c:var(--c0)" data-k="0" data-t="8:00–8:25" data-what="Inbox in Outlook"></span><span class="ghost" style="--x:4.90%;--w:19.61%;--n:2;--d:55ms;--c:var(--c3)" data-k="1"></span><span class="blk" style="--x:4.90%;--w:19.61%;--n:2;--d:55ms;--c:var(--c3)" data-k="1" data-t="8:25–10:05" data-what="Vouchers in e-conomic"></span><span class="ghost" style="--x:24.51%;--w:9.80%;--n:1;--d:110ms;--c:var(--c2)" data-k="2"></span><span class="blk" style="--x:24.51%;--w:9.80%;--n:1;--d:110ms;--c:var(--c2)" data-k="2" data-t="10:05–10:55" data-what="Momsafstemning.xlsx in Excel"></span><span class="ghost" style="--x:34.31%;--w:10.78%;--n:0;--d:165ms;--c:var(--c1)" data-k="3"></span><span class="blk" style="--x:34.31%;--w:10.78%;--n:0;--d:165ms;--c:var(--c1)" data-k="3" data-t="10:55–11:50" data-what="Balance.xlsx in Excel"></span><span class="ghost" style="--x:51.96%;--w:14.71%;--n:0;--d:220ms;--c:var(--c1)" data-k="4"></span><span class="blk" style="--x:51.96%;--w:14.71%;--n:0;--d:220ms;--c:var(--c1)" data-k="4" data-t="12:25–13:40" data-what="Årsrapport udkast.docx in Word"></span><span class="ghost" style="--x:66.67%;--w:4.90%;--n:1;--d:275ms;--c:var(--c2)" data-k="5"></span><span class="blk" style="--x:66.67%;--w:4.90%;--n:1;--d:275ms;--c:var(--c2)" data-k="5" data-t="13:40–14:05" data-what="Filing on skat.dk"></span><span class="ghost" style="--x:71.57%;--w:6.86%;--n:2;--d:330ms;--c:var(--c3)" data-k="6"></span><span class="blk" style="--x:71.57%;--w:6.86%;--n:2;--d:330ms;--c:var(--c3)" data-k="6" data-t="14:05–14:40" data-what="Email about missing vouchers"></span><span class="ghost" style="--x:78.43%;--w:3.92%;--n:3;--d:385ms;--c:var(--c0)" data-k="7"></span><span class="blk" style="--x:78.43%;--w:3.92%;--n:3;--d:385ms;--c:var(--c0)" data-k="7" data-t="14:40–15:00" data-what="Calendar"></span><span class="ghost" style="--x:82.35%;--w:13.73%;--n:0;--d:440ms;--c:var(--c1)" data-k="8"></span><span class="blk" style="--x:82.35%;--w:13.73%;--n:0;--d:440ms;--c:var(--c1)" data-k="8" data-t="15:00–16:10" data-what="Noter til regnskab.docx in Word"></span>
+      </div>
+      <div class="board" id="dag-arkitekt" hidden role="img" aria-label="Example of a workday split across Strandvejen 14, extension, Nordhavn Skole, permit stage, Villa Lund, sketches">
+        <div class="track all"></div>
+        <div class="lane" style="--n:0"><div class="cap"><b>Strandvejen 14, extension</b><span><i>3.2 h</i> <i>3,040 DKK</i></span></div><div class="track"></div></div>
+        <div class="lane" style="--n:1"><div class="cap"><b>Nordhavn Skole, permit stage</b><span><i>2.1 h</i> <i>2,205 DKK</i></span></div><div class="track"></div></div>
+        <div class="lane" style="--n:2"><div class="cap"><b>Villa Lund, sketches</b><span><i>1.8 h</i> <i>1,620 DKK</i></span></div><div class="track"></div></div>
+        <div class="lane none" style="--n:3"><div class="cap"><b>Not on a project</b><span><i>0.7 h</i></span></div><div class="track"></div></div>
+        <span class="ghost" style="--x:2.94%;--w:22.55%;--n:0;--d:0ms;--c:var(--c1)" data-k="0"></span><span class="blk" style="--x:2.94%;--w:22.55%;--n:0;--d:0ms;--c:var(--c1)" data-k="0" data-t="8:15–10:10" data-what="Tilbygning plan.rvt in Revit"></span><span class="ghost" style="--x:25.49%;--w:3.92%;--n:3;--d:55ms;--c:var(--c0)" data-k="1"></span><span class="blk" style="--x:25.49%;--w:3.92%;--n:3;--d:55ms;--c:var(--c0)" data-k="1" data-t="10:10–10:30" data-what="Inbox in Outlook"></span><span class="ghost" style="--x:29.41%;--w:13.73%;--n:1;--d:110ms;--c:var(--c2)" data-k="2"></span><span class="blk" style="--x:29.41%;--w:13.73%;--n:1;--d:110ms;--c:var(--c2)" data-k="2" data-t="10:30–11:40" data-what="Brandplan.dwg in AutoCAD"></span><span class="ghost" style="--x:49.02%;--w:7.84%;--n:2;--d:165ms;--c:var(--c3)" data-k="3"></span><span class="blk" style="--x:49.02%;--w:7.84%;--n:2;--d:165ms;--c:var(--c3)" data-k="3" data-t="12:10–12:50" data-what="Skitse 3.pdf"></span><span class="ghost" style="--x:56.86%;--w:10.78%;--n:1;--d:220ms;--c:var(--c2)" data-k="4"></span><span class="blk" style="--x:56.86%;--w:10.78%;--n:1;--d:220ms;--c:var(--c2)" data-k="4" data-t="12:50–13:45" data-what="Project meeting in Teams"></span><span class="ghost" style="--x:67.65%;--w:14.71%;--n:0;--d:275ms;--c:var(--c1)" data-k="5"></span><span class="blk" style="--x:67.65%;--w:14.71%;--n:0;--d:275ms;--c:var(--c1)" data-k="5" data-t="13:45–15:00" data-what="Facader.rvt in Revit"></span><span class="ghost" style="--x:82.35%;--w:3.92%;--n:3;--d:330ms;--c:var(--c0)" data-k="6"></span><span class="blk" style="--x:82.35%;--w:3.92%;--n:3;--d:330ms;--c:var(--c0)" data-k="6" data-t="15:00–15:20" data-what="Supplier sites in the browser"></span><span class="ghost" style="--x:86.27%;--w:12.75%;--n:2;--d:385ms;--c:var(--c3)" data-k="7"></span><span class="blk" style="--x:86.27%;--w:12.75%;--n:2;--d:385ms;--c:var(--c3)" data-k="7" data-t="15:20–16:25" data-what="Materialeliste.xlsx in Excel"></span>
+      </div>
+      <p class="read">Point at or tap a part of the day to see what was being worked on.</p>
+    </div>
+    <p class="day-note">Made-up example. The amounts are hours times rate, not a promise of earnings.</p>
+  <p class="quote"><span>In active use at, among others, the consultancy <strong>Byg og Brand</strong></span></p>
+</section>
 
-  <div class="fi-wrap reveal">
-    <div class="fi-panel fi-folders">
-      <div class="fi-bar"><span class="dots"><i></i><i></i><i></i></span><span class="path">C:\Cases</span></div>
-      <div class="fi-frows">
-        <div class="fi-frow"><span class="nm">📁 Case-758340</span><span class="tg">lawyer</span><span class="tm">3:31:42</span></div>
-        <div class="fi-frow"><span class="nm">📁 Project Nord</span><span class="tg">architect</span><span class="tm">5:12:08</span></div>
-        <div class="fi-frow"><span class="nm">📁 Client Ltd</span><span class="tg">accountant</span><span class="tm">2:00:55</span></div>
-      </div>
-      <div class="fi-ffoot"><span class="d"></span>LIVE · tracking in the background</div>
+<section class="sec tinted" id="hvordan">
+  <div class="wrap">
+    <div class="sec-head"><h2>Install it once. Then it takes care of itself.</h2></div>
+    <div class="step">
+      <div><h3><i>1.</i>Work as you normally do</h3><p>CaseTrace records from the first minute. No buttons to remember and no setup. When you take a break, the time stops by itself.</p></div>
+      <figure class="shot"><a href="/img/aktiviteter-en.webp" title="Open the picture in full size"><img src="/img/aktiviteter-en.webp" width="1600" height="950" alt="The Activities tab in CaseTrace with the day’s documents, emails and meetings and the time spent on each" loading="lazy" decoding="async"></a></figure>
     </div>
-    <div class="fi-arrow">
-      <span class="lbl">time</span>
-      <svg width="22" height="34" viewBox="0 0 22 34" fill="none" stroke="currentColor" stroke-width="2"><line x1="11" y1="0" x2="11" y2="28"/><polyline points="5 21 11 28 17 21"/></svg>
-      <span class="lbl">passive tracking</span>
+    <div class="step">
+      <div><h3><i>2.</i>Point at the folder with your cases</h3><p>The time is then broken down per case and per file. Add hours and an hourly rate, and get a warning before the budget is used.</p><p>This is optional. You can also create cases without a folder.</p></div>
+      <figure class="shot"><a href="/img/mappetid-en.webp" title="Open the picture in full size"><img src="/img/mappetid-en.webp" width="1600" height="950" alt="The Folder time tab with four cases, time per file and budget in hours and DKK" loading="lazy" decoding="async"></a></figure>
     </div>
-    <div class="fi-panel fi-invoice">
-      <div class="fi-ihead"><span class="t">Time record</span><span class="dt">June 2026</span></div>
-      <div class="fi-irows">
-        <div class="fi-irow"><span class="nm">Case-758340</span><span class="hr">3.5 h</span><span class="am">6,300 kr</span></div>
-        <div class="fi-irow"><span class="nm">Project Nord</span><span class="hr">5.2 h</span><span class="am">4,940 kr</span></div>
-        <div class="fi-irow"><span class="nm">Client Ltd</span><span class="hr">2.0 h</span><span class="am">2,500 kr</span></div>
-      </div>
-      <div class="fi-itot"><span class="l">Total</span><span class="hr">10.7 h</span><span class="am">13,740 kr</span></div>
-      <div class="fi-ifoot">per file, per day · PDF · CSV</div>
+    <div class="step">
+      <div><h3><i>3.</i>Pass the hours on</h3><p>«Ready to invoice» collects what you have yet to send. Make a time summary as PDF, or send a draft invoice to e-conomic or Billy.</p></div>
+      <div><figure class="shot"><a href="/img/klar-en.webp" title="Open the picture in full size"><img src="/img/klar-en.webp" width="1600" height="899" alt="The Ready to invoice window with hours, amount and oldest day per case" loading="lazy" decoding="async"></a></figure>
+      <figure class="shot paper"><a href="/img/timeoversigt-en.webp" title="Open the picture in full size"><img src="/img/timeoversigt-en.webp" width="1580" height="500" alt="Time summary as PDF with hours per file, hourly rate and amount" loading="lazy" decoding="async"></a><figcaption>The client asks what took four hours? Here it is, file by file.</figcaption></figure></div>
     </div>
-    <p class="fi-note">Example figures — not a promise of earnings.</p>
+    <p class="small" id="screenshots">The pictures show the real program with made-up cases. There is also <a href="/videos/casetrace-guide.mp4">a video walkthrough</a> (just under 8 minutes), recorded with the program’s old look.</p>
   </div>
 </section>
 
-<div class="social-proof wrap">
-  <span class="sp-inner"><span class="sp-av">B</span><span>In active use at e.g. the consultancy <strong>Byg og Brand</strong></span></span>
-</div>
-
-<!-- ── HVEM ── -->
 <section class="wrap sec" id="hvem">
-  <div class="sec-head center reveal">
-    <span class="eyebrow">Who it's for</span>
-    <h2>For everyone who <em class="gi">bills their time.</em></h2>
-  </div>
-  <p class="aud-more" style="text-align:center;max-width:52rem;margin:1.4rem auto 0;font-size:1.02rem;line-height:2">
-    <a href="/advokater.html">Lawyers</a> &middot; <a href="/revisorer.html">Accountants</a> &middot;
-    <a href="/konsulenter.html">Consultants</a> &middot; <a href="/arkitekter-ingenioerer.html">Architects &amp; engineers</a> &middot;
-    <a href="/bureauer.html">Agencies</a> &middot; <a href="/freelancere.html">Freelancers</a> &middot;
-    <a href="/oversaettere.html">Translators</a> &middot; <a href="/patentbureauer.html">Patent firms</a> &middot;
-    <a href="/taksatorer.html">Loss adjusters</a> &middot; <a href="/byggesagkyndige.html">Building surveyors</a>
-  </p>
-</section>
-
-<!-- ── HVORDAN ── -->
-<section class="wrap sec" id="hvordan" style="background:var(--cream-2);border-radius:24px;padding:5rem 3rem;margin:0 auto">
-  <div class="sec-head reveal">
-    <span class="eyebrow">How it works</span>
-    <h2>Turn it on — <em class="gi">the rest takes care of itself.</em></h2>
-  </div>
-  <div class="steps">
-    <div class="step reveal"><div class="num">01</div><h3>Install it and work as you normally do</h3><p>CaseTrace runs passively and automatically captures your entire computer time — every app, window and document — in a detailed timeline. No buttons, no setup.</p></div>
-    <div class="step reveal"><div class="num">02</div><h3>Point it at a folder — optional</h3><p>Show CaseTrace your main folder and the time is broken down per case and file. Add hours and an hourly rate, and it warns you along the way.</p></div>
-    <div class="step reveal"><div class="num">03</div><h3>Report ready for invoicing</h3><p>Export an overview per case or day as PDF or CSV. Time spent, hourly rate, total — ready to attach to an invoice.</p></div>
-  </div>
-  <div class="reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2.8rem">
-    <div class="ps-item"><div class="q">Forgot to restart the timer after the break.</div><div class="a">Break registered automatically. Time logged per document.</div></div>
-    <div class="ps-item"><div class="q">The client asks: &quot;What took 4 hours?&quot;</div><div class="a">Per-case PDF report with file-by-file documentation.</div></div>
-    <div class="ps-item"><div class="q">The case blew the budget — discovered too late.</div><div class="a">Alerts at 25%, 50%, 75% and 100% of budget.</div></div>
-  </div>
-  <div class="stats reveal" style="margin-top:2.2rem;justify-content:center;gap:3.5rem">
-    <div class="stat"><div class="n">0</div><div class="l">Manual clicks per day</div></div>
-    <div class="stat"><div class="n">&lt;2 min</div><div class="l">From setup to first entry</div></div>
+  <div class="sec-head"><h2>For everyone who bills their time</h2><p>The pages for each profession are in Danish.</p></div>
+  <div class="aud-grid">
+    <a class="aud-link" href="/advokater.html" hreflang="da">Lawyers</a>
+    <a class="aud-link" href="/revisorer.html" hreflang="da">Accountants</a>
+    <a class="aud-link" href="/konsulenter.html" hreflang="da">Consultants</a>
+    <a class="aud-link" href="/arkitekter-ingenioerer.html" hreflang="da">Architects and engineers</a>
+    <a class="aud-link" href="/bureauer.html" hreflang="da">Agencies</a>
+    <a class="aud-link" href="/freelancere.html" hreflang="da">Freelancers</a>
+    <a class="aud-link" href="/oversaettere.html" hreflang="da">Translators</a>
+    <a class="aud-link" href="/patentbureauer.html" hreflang="da">Patent firms</a>
+    <a class="aud-link" href="/taksatorer.html" hreflang="da">Loss adjusters</a>
+    <a class="aud-link" href="/byggesagkyndige.html" hreflang="da">Building surveyors</a>
+    <a class="aud-link" href="/computertid.html" hreflang="da">Overview of your computer time</a>
   </div>
 </section>
 
-<!-- ── LOSS CALCULATOR ── -->
-<section class="wrap sec" id="beregner">
-  <div class="sec-head center reveal">
-    <span class="eyebrow">Do the math</span>
-    <h2>What do the forgotten hours <em class="gi">cost you?</em></h2>
-    <p>Drag the sliders and see what the time that never reaches an invoice adds up to over a year.</p>
-  </div>
-  <div class="calc-card reveal">
-    <div class="calc-grid">
-      <div class="calc-field">
-        <label class="lbl" for="calcRate">Your hourly rate</label>
-        <div class="val"><span id="calcRateVal">750</span><span class="u">kr/h</span></div>
-        <input class="calc-range" type="range" id="calcRate" min="100" max="2500" step="50" value="750">
-        <div class="calc-scale"><span>100</span><span>2,500</span></div>
-      </div>
-      <div class="calc-field">
-        <label class="lbl" for="calcHours">Forgotten hours per week</label>
-        <div class="val"><span id="calcHoursVal">2</span><span class="u">h/week</span></div>
-        <input class="calc-range" type="range" id="calcHours" min="0" max="15" step="0.5" value="2">
-        <div class="calc-scale"><span>0</span><span>15</span></div>
-      </div>
-    </div>
-    <div class="calc-result" aria-live="polite">
-      <div class="rl">Potential loss per year</div>
-      <div class="rn" id="calcOut">69,000 kr</div>
-      <div class="rs">CaseTrace is free at the moment — all it costs is a 2-minute install.</div>
-    </div>
-    <p class="calc-note">Example calculation: rate × forgotten hours × 46 working weeks — not a promise.<br>Calculated in your browser; nothing is sent anywhere.</p>
-  </div>
-  <div class="calc-cta reveal">
-    <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
-      Get it from Microsoft Store</a>
-    <span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verified — no SmartScreen warning</span>
-    <a class="exe-link" id="calc-dl" href="#download">or download the .exe installer directly</a>
+<section class="sec tinted" id="funktioner">
+  <div class="wrap">
+    <div class="sec-head"><h2>Everything you need. Nothing you don’t.</h2></div>
+    <div class="group"><h3>Captures the time</h3><dl>
+      <div><dt>Everything is recorded by itself</dt><dd>Apps, windows and documents are recorded while you work, and local files right down to the single file and folder.</dd></div>
+      <div><dt>Emails and documents by subject</dt><dd>Gmail and Outlook on the web are listed email by email, and the Outlook app too, if you turn it on. SharePoint, OneDrive and Teams are listed per document and conversation. Only subject and sender are read, never the message itself.</dd></div>
+      <div><dt>Meetings, calls and time away</dt><dd>Fetch meetings from Outlook, log a call, or put the time on a case when you are back at the computer.</dd></div>
+      <div><dt>You decide what gets logged</dt><dd>Block a domain or an app with a right-click. Breaks count only if you want them to.</dd></div>
+      <div><dt>Quiet during meetings</dt><dd>When CaseTrace can tell that you are in a meeting or sharing your screen, its messages wait until afterwards. Not every share can be detected, so case and client names can also be hidden entirely.</dd></div>
+    </dl></div>
+    <div class="group"><h3>Puts it on the case</h3><dl>
+      <div><dt>Automatic customer</dt><dd>Open a file from a customer’s folder, and browser, emails and meetings go on the same customer until you move on to another, or 15 minutes pass without signs from the customer. It is all marked «automatic» and can be deselected.</dd></div>
+      <div><dt>Suggests the case</dt><dd>CaseTrace recognises the case from your own folder names. If you pick it yourself, a few letters find it.</dd></div>
+      <div><dt>New case with conflict check</dt><dd>Folder, subfolders, case number and hourly rate are created in one step. First the customer and counterparties are checked against your own customers and cases, only on your own computer, and every check is logged.</dd></div>
+      <div><dt>Company file for colleagues</dt><dd>Save the company’s cases, rates and rules in one file, e.g. in your shared OneDrive. Colleagues see what is new before anything is imported. Never recorded time or passwords.</dd></div>
+    </dl></div>
+    <div class="group"><h3>Gets it ready for the invoice</h3><dl>
+      <div><dt>Ready to invoice</dt><dd>One overview of the time you have not invoiced yet, per client and case. You can write down before it goes out.</dd></div>
+      <div><dt>Draft to e-conomic and Billy</dt><dd>Send the hours as a draft invoice. Only hours per case and day, never file names or window titles, and only when you press send. For other software there is PDF and CSV.</dd></div>
+      <div><dt>Budgets, prepaid hours and fixed price</dt><dd>Get a warning at 25, 50, 75 and 100%. If the case has a fixed price or a monthly fee, you can see the real hourly rate.</dd></div>
+      <div><dt>Month close</dt><dd>Collect the whole month’s documentation, case by case, in one folder.</dd></div>
+      <div><dt>Billing in whole units</dt><dd>6, 15 or 30 minutes per case. Documentation, report and invoice show the same number.</dd></div>
+    </dl></div>
   </div>
 </section>
 
-<!-- ── SEE THE APP (screenshots) ── -->
-<section class="wrap sec" id="screenshots">
-  <div class="sec-head center reveal">
-    <span class="eyebrow">See the app</span>
-    <h2>See CaseTrace <em class="gi">in action.</em></h2>
-    <p>A short walkthrough: let CaseTrace capture your time automatically — and see how you can break it down per case if you work in folders.</p>
-  </div>
-  <div class="reveal" style="max-width:920px;margin:0 auto">
-    <video controls preload="metadata" playsinline
-           poster="/videos/casetrace-guide-poster.jpg"
-           style="width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 50px -30px rgba(21,24,31,.3);background:#000">
-      <source src="/videos/casetrace-guide.mp4" type="video/mp4">
-      <track kind="subtitles" srclang="en" label="English" src="/videos/casetrace-guide.en.vtt" default>
-      <track kind="subtitles" srclang="da" label="Dansk" src="/videos/casetrace-guide.da.vtt">
-      Your browser can&#39;t play the video — <a href="/videos/casetrace-guide.mp4">download it here</a>.
-    </video>
-  </div>
-</section>
-
-<!-- ── FUNKTIONER ── -->
-<section class="wrap sec" id="funktioner">
-  <div class="sec-head center reveal">
-    <span class="eyebrow">Features</span>
-    <h2>Everything you need.<br>Nothing you don&#39;t.</h2>
-    
-  </div>
-  <div class="feat-grid">
-    <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div><h3>Captures everything automatically</h3><p>Every app, window and document logged passively — and local files right down to file and folder level.</p></div>
-    <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><h3>Automatic customer</h3><p>Open a file from a customer’s folder, and all the rest of your work — browser, accounting software, emails and meetings — goes on the same customer until you touch another customer’s file, or 15 minutes pass without files or clear signs from the customer (e.g. the customer’s name or number in a browser tab, or an email from a sender you have put on the customer before — a customer name of just one word is not enough on its own). Anything that clearly points to another customer goes there, and private things are kept out. It is all marked «automatic» and can be deselected with a checkbox. If CaseTrace is in doubt, the time is marked «check» and it asks.</p></div>
-    <div class="feat reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><h3>Emails and documents by subject</h3><p>Gmail and Outlook on the web are listed email by email — the Outlook desktop app too, if you turn it on. SharePoint, OneDrive, Teams and Office on the web are listed per document and conversation. CaseTrace suggests the case and only reads the subject and sender — never the message itself.</p></div>
-  </div>
-  <div class="feat-grid compact">
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h3>Reports &amp; export</h3><p>PDF, CSV and invoice lines for your accounting software — plus a client report you can email. The Dashboard shows what is ready to invoice.</p></div>
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Time budgets &amp; prepaid hours</h3><p>Limit and hourly rate per case. Alerts at 25, 50, 75 and 100%.</p></div>
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg></div><h3>Billing in whole units</h3><p>6, 15 or 30 minutes per case — evidence, report and invoice show the same number.</p></div>
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><h3>Suggests the case for you</h3><p>Recognises the case from your own folder names. Right-click an activity → «Assign to case» shows the suggestions. If you pick it yourself, a few letters find the case. Meetings can come from Outlook.</p></div>
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18.36 6.64A9 9 0 1 1 5.64 6.64"/><line x1="12" y1="2" x2="12" y2="12"/></svg></div><h3>You decide what gets logged</h3><p>Block a domain or app with a right-click. Breaks count only if you want — and time away from the computer, e.g. at a client’s, can go straight onto a case.</p></div>
-    
-  </div>
-  <div class="feat-grid compact">
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg></div><h3>New case with conflict check</h3><p>File → «New case …» creates the case folder with subfolders, the next case number and the hourly rate in one step. First the customer, counterparties and case name are checked against your customers, folders and the parties of earlier cases — only on your own computer — and every check is logged.</p></div>
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h3>Company file for colleagues</h3><p>Save the company’s cases, hourly rates, rules and customers in one file, e.g. in your shared OneDrive folder. Colleagues see what is new before anything is imported. Setup only — never recorded time, passwords or keys.</p></div>
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.78 5.78 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg></div><h3>No pop-ups during meetings</h3><p>When CaseTrace can tell that you are in a meeting, sharing your screen or presenting, its own messages — such as a budget alert with the case name — wait until afterwards, and alerts don’t take the keyboard away from Word. Not every share can be detected, so case and client names can also be hidden in all messages. Everything is checked locally.</p></div>
-  </div>
-</section>
-
-<!-- ── SHARED TIME (team) ── -->
 <section class="wrap sec" id="delt-tid">
-  <div class="sec-head center reveal">
-    <span class="eyebrow">Several people, one project</span>
-    <h2>See the whole team’s time — <em class="gi">if you want to.</em></h2>
-    <p>If several of you work in the same OneDrive folder, CaseTrace can add your hours together. Optional per folder — and without a server or account.</p>
+  <div class="sec-head"><h2>See the whole team’s time, if you want to</h2><p>If several of you work in the same OneDrive folder, CaseTrace can add your hours together. It is optional per folder and needs neither a server nor an account.</p></div>
+  <div class="three">
+    <div><h3>Time per file, per person</h3><p>One row per file and one column per colleague, and what the case cost in total.</p></div>
+    <div><h3>Everyone names only themselves</h3><p>Each person picks their own name. Nobody can rename you.</p></div>
+    <div><h3>Only the folder you chose</h3><p>Only time per day and file for that one folder. Never contents or the rest of your computer.</p></div>
   </div>
-  <div class="feat-grid compact">
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div><h3>Time per file, per person</h3><p>One row per file, one column per colleague — and what the project cost in total.</p></div>
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><h3>Everyone names only themselves</h3><p>Each person picks their own name. Never on anyone else’s — and nobody can rename you.</p></div>
-    <div class="feat sm reveal"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Only the folder you chose</h3><p>Only time per day and file for that one folder. Never contents, titles or the rest of your computer.</p></div>
-  </div>
-  <div class="sec-note" style="text-align:center;margin-top:1.6rem">Requires CaseTrace on each machine. Updates with a few minutes’ delay, as OneDrive syncs.</div>
+  <p class="small">Requires CaseTrace on each machine. The figures lag by a few minutes, because OneDrive has to sync.</p>
 </section>
 
-<!-- ── SIKKERHED ── -->
-<section class="sec sec-dark" id="sikkerhed">
-  <div class="wrap sec-grid">
-    <div class="reveal">
-      <span class="eyebrow">Reliable documentation</span>
-      <h2 style="margin-top:1rem">Passive tracking is more <em class="gi">objective</em> than manual entry.</h2>
-      <p style="color:#b6bcc8;font-size:1.05rem;line-height:1.7">Passive computer tracking gives an objective, reliable picture of where your time went — with no manual entry. Practical when you need to document your hours to a client, or just keep track yourself.</p>
-      <div style="margin-top:2rem">
-        <div class="pill"><h3>Keep your data as long as you like</h3><p>You decide how many backups to keep — data is stored safely on your own machine and drives.</p></div>
-        <div class="pill"><h3>Your data — yours alone</h3><p>You always have full access to your own records in an open format — nobody looking over your shoulder, nobody locking them away.</p></div>
+<section class="sec tinted" id="beregner">
+  <div class="wrap">
+    <div class="sec-head"><h2>What do the forgotten hours cost you?</h2></div>
+    <div class="calc-card">
+      <div>
+        <div class="calc-field"><label for="calcRate">Your hourly rate</label><div class="val"><span id="calcRateVal">750</span><span class="u">DKK per hour</span></div><input class="calc-range" type="range" id="calcRate" min="100" max="2500" step="50" value="750"></div>
+        <div class="calc-field"><label for="calcHours">Forgotten hours per week</label><div class="val"><span id="calcHoursVal">2</span><span class="u">hours</span></div><input class="calc-range" type="range" id="calcHours" min="0" max="15" step="0.5" value="2"></div>
       </div>
-      <div class="sec-note">Designed with attorney-client confidentiality in mind.</div>
-      <div class="sec-note">Intended for tracking your own work time. If used to monitor others (e.g. employees), the organisation deploying it is responsible for legal compliance — including GDPR&#39;s lawful-basis and transparency requirements. The vendor provides only the tool and receives no data.</div>
+      <div class="calc-result" aria-live="polite"><div class="rl">Potential loss in a year</div><div class="rn" id="calcOut">69,000 DKK</div><p class="calc-note">Example: rate times forgotten hours times 46 working weeks. It is calculated in your browser and sent nowhere.</p></div>
     </div>
-    <div class="reveal">
-      <div class="sec-list">
-        <div class="li"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Data stored locally — never in someone else’s cloud</div>
-        <div class="li"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Open data format (SQLite) — full insight, always</div>
-        <div class="li"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>No tracking, no telemetry</div>
-        <div class="li"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>Full data portability &amp; right to erasure</div>
-      
-      </div>
-    </div>
-  </div>
-  <div class="wrap" style="margin-top:2.4rem;border-top:1px solid rgba(255,255,255,.12);padding-top:1.8rem">
-    <h3 style="font-family:var(--serif);font-weight:500;font-size:1.25rem;color:#fff">Can my IT department approve CaseTrace?</h3>
-    <p style="color:#b6bcc8;font-size:1.02rem;line-height:1.7;max-width:46rem;margin-top:.6rem">Yes. Data stays local, no registration data is sent to us, and the app installs per user without administrator rights. For IT, security officers and DPOs we have a technical one-pager with a complete network list, data storage and personal-data details — aligned with the source code.</p>
-    <a class="btn btn-gold" href="/it-dokumentation.html" style="margin-top:1.1rem">Technical documentation for IT departments →</a>
   </div>
 </section>
 
-<!-- ── LEGAL REQUIREMENT ── -->
+<section class="sec deep" id="sikkerhed">
+  <div class="wrap cols">
+    <div>
+      <h2>Your data is on your own computer</h2>
+      <p>Passive recording is more objective than writing hours down afterwards. So you must also be able to trust where it is kept. CaseTrace is made with attorney-client confidentiality in mind.</p>
+      <div class="links"><a class="btn btn-gold" href="/it-dokumentation.html">Documentation for your IT department</a><a href="/tidsregistrering-uden-cloud.html">Time tracking without the cloud (in Danish)</a></div>
+    </div>
+    <ul class="ticks">
+      <li>Records are stored locally, not in someone else’s cloud</li>
+      <li>No telemetry in the program</li>
+      <li>Open data format (SQLite), so you can always check</li>
+      <li>Export or delete everything whenever you like</li>
+      <li>Installs without administrator rights</li>
+    </ul>
+    <p style="grid-column:1/-1">Intended for tracking your own work time. If used to monitor others (e.g. employees), the organisation deploying it is responsible for legal compliance, including GDPR’s lawful-basis and transparency requirements. The vendor provides only the tool and receives no data.</p>
+  </div>
+</section>
+
 <section class="wrap sec" id="lovkrav">
-  <div class="sec-head center reveal">
-    <span class="eyebrow">Statutory time registration</span>
-    <h2>Danish law requires <em class="gi">time registration.</em></h2>
-    <p>Since 1 July 2024 working hours must be recorded objectively and kept for 5 years. CaseTrace captures computer time automatically — a starting point you control yourself.</p>
-  </div>
-  <p class="aud-more" style="text-align:center;margin-top:1.2rem">
-    <a href="/tidsregistrering-lov.html">The requirements explained</a> &middot;
-    <a href="/artikler/tidsregistrering-selvstaendig.html">Self-employed with no staff?</a> &middot;
-    <a href="/artikler/">Articles &amp; guides</a> <span style="color:var(--muted)">(in Danish)</span>
-  </p>
+  <div class="duo"><h2>Danish law requires time registration</h2><div><p>Since 1 July 2024 working hours in Denmark must be recorded objectively and kept for 5 years. CaseTrace records the time at the computer. It is a starting point that you complete and check yourself.</p>
+  <div class="linkrow"><a href="/tidsregistrering-lov.html">The requirements explained</a><a href="/artikler/tidsregistrering-selvstaendig.html">Self-employed with no staff?</a><a href="/artikler/">Articles and guides</a><span>(in Danish)</span></div></div></div>
 </section>
 
-<!-- ── PRIS ── -->
+<section class="sec tinted" id="hvorfor">
+  <div class="wrap duo">
+    <h2>Hi, I’m Julian</h2>
+    <div><p>I’m a developer, not a lawyer or an accountant. But I have sat with an invoice myself, trying to work out where the week went, and every time there were hours missing that I had forgotten to write down.</p>
+    <p>Everything I could find required a subscription, an account or my data on someone else’s server. So I built what I was missing, and I use it every day. It’s free because I made it for myself first.</p></div>
+  </div>
+</section>
 
+<section class="wrap sec" id="faq">
+  <div class="duo">
+    <h2>What people ask</h2>
+    <div class="faq"><details><summary>Is CaseTrace free?</summary><div class="ans">Yes. The first 30 days need nothing. After that you enter your e-mail and get a free licence for 6 months at a time. If a paid version arrives one day, your licence is valid until it expires.</div></details><details><summary>Does it work on a Mac or a phone?</summary><div class="ans">No, only on Windows 10 and 11.</div></details><details><summary>What about meetings, calls and client visits?</summary><div class="ans">Meetings can come from Outlook or a calendar file. You enter calls with «Log call». If you have been away from the computer, CaseTrace asks whether the time belongs on a case.</div></details><details><summary>Can others see what I do?</summary><div class="ans">Not through CaseTrace. The records are on your own computer and are only shared if you send a report, connect accounting software or turn on shared time for a folder.</div></details><details><summary>Can I get my data out again?</summary><div class="ans">Yes. Everything is in an ordinary SQLite file on your computer. You can export it as PDF or CSV and delete it whenever you like.</div></details></div>
+  </div>
+</section>
 
-<!-- ── CTA ── -->
 <a id="pris"></a>
-<section class="wrap cta" id="download">
-  <div class="reveal">
-    <span class="eyebrow">Free — DKK 0</span>
-    <h2 class="serif">Switch it on.<br><em class="gi">The rest is automatic.</em></h2>
-    <p>All features, no limits. No account, no credit card, no lock-in — and if we ever introduce paid plans, your licence stays as it is.</p>
-    <div class="cta-actions">
-      <a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
-        Get it from Microsoft Store</a>
-      <span class="dl-verified"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg>Microsoft-verified — no SmartScreen warning</span>
-      <a class="exe-link" id="cta-dl" href="#download">or download the .exe installer directly</a>
-    </div>
-    <div class="dl-status" id="dl-status"></div>
+<section class="sec tinted cta" id="download">
+  <div class="wrap">
+  <h2>Free to use, and up and running in two minutes</h2>
+  <p class="lead" style="margin-top:1.2rem">All features from day one. The first 30 days need nothing. After that you enter your e-mail and get a free licence, renewed with one click every 6 months. No password, no credit card, no lock-in.</p>
+  <div class="get">
+        <div class="row"><a class="btn btn-dark btn-lg" href="https://apps.microsoft.com/detail/9P96JCMB522V" target="_blank" rel="noopener"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Get it from Microsoft Store</a></div>
+        <p>Free and Microsoft-verified, so Windows shows no warning. You can also <a class="exe" data-dl href="https://github.com/pikansj0s/CaseTrace/releases/latest">download the .exe installer</a> (about <span class="dl-size">70 MB</span>).</p>
+      </div>
   </div>
 </section>
 
-<!-- ── KONTAKT ── -->
-<section class="contact" id="kontakt">
-  <div class="wrap reveal">
-    <h2 class="serif">Questions?</h2>
-    <p>Write to us at <a class="mail" href="mailto:info@casetrace.dk">info@casetrace.dk</a> — we reply within 24 hours.</p>
-    <a class="btn btn-dark" href="mailto:info@casetrace.dk">Contact support</a>
-  </div>
+<section class="wrap sec" id="kontakt">
+  <div class="duo"><h2>Questions?</h2><div><p>Write to <a href="mailto:info@casetrace.dk">info@casetrace.dk</a>. We reply within 24 hours.</p></div></div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <a href="#top" class="logo"><span class="mark">C</span>CaseTrace</a>
-    <div class="cp">© 2026 · Free software, made in Denmark</div>
-    <div class="foot-links">
-      <a href="#kontakt">Support</a>
-      <a href="#sikkerhed">Privacy</a>
-      <a href="#pris">Price</a>
-      <a href="#beregner">Calculate your loss</a>
-    </div>
+    <div><a href="/en/" class="logo"><span class="mark" aria-hidden="true">C</span>CaseTrace</a><p class="cp">Free time tracking for Windows, made in Denmark.</p><p class="cp"><a href="mailto:info@casetrace.dk">info@casetrace.dk</a></p></div>
+    <div class="foot-col"><h3>CaseTrace</h3>
+      <a href="/en/#hvordan">How it works</a><a href="/en/#funktioner">Features</a><a href="/en/#pris">Price</a><a href="/en/#beregner">Calculate your loss</a><a href="/en/#kontakt">Support</a></div>
+    <div class="foot-col"><h3>Trust</h3>
+      <a href="/en/#sikkerhed">Security</a><a href="/it-dokumentation.html" hreflang="da">IT documentation (Danish)</a><a href="/privatliv.html" hreflang="da">Privacy (Danish)</a></div>
   </div>
-  <div class="wrap" style="margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid rgba(128,128,128,.2);font-size:.8rem;line-height:1.6;opacity:.6;max-width:60rem">CaseTrace is a time-tracking aid. Always verify the accuracy of records before invoicing or statutory use.</div>
+  <div class="wrap"><p class="legal">CaseTrace is a time-tracking aid. Always verify the accuracy of records before invoicing or statutory use.</p></div>
 </footer>
-
-<script>
-// ── Download: auto-find the .exe asset in the latest GitHub release ──
-const DL_OWNER = 'pikansj0s';
-const DL_REPO  = 'CaseTrace';
-const DL_RELEASES_PAGE = 'https://github.com/' + DL_OWNER + '/' + DL_REPO + '/releases/latest';
-let _dlBusy = false;
-async function startDownload(){
-  if(_dlBusy) return; _dlBusy = true;
-  try { if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({path:'download-exe', title:'Download (exe)', event:true}); } catch(e){}
-  const status = document.getElementById('dl-status');
-  if(status){ status.classList.remove('error'); status.textContent = 'Preparing download …'; }
-  try{
-    const r = await fetch('https://api.github.com/repos/' + DL_OWNER + '/' + DL_REPO + '/releases/latest', {headers:{'Accept':'application/vnd.github+json'}});
-    const data = await r.json();
-    const exes = (data.assets || []).filter(a => /\.exe$/i.test(a.name));
-    // Grab the REGULAR installer, not the '_update' file (reserved for the
-    // app's auto-updater, so GitHub's two download counters stay separate).
-    const asset = exes.find(a => !/_update/i.test(a.name)) || exes[0];
-    if(asset && asset.browser_download_url){
-      const a = document.createElement('a');
-      a.href = asset.browser_download_url; a.download = asset.name;
-      document.body.appendChild(a); a.click(); a.remove();
-      if(status) status.innerHTML = 'Download started — check your downloads folder.<br><span style="color:var(--muted);font-size:.85em">Windows shows a blue warning («Windows protected your PC»)? Click <b>More info → Run anyway</b> — the app isn\'t code-signed yet, but it\'s safe.</span>';
-      _dlBusy = false; return;
-    }
-  }catch(e){}
-  // Fallback: open the releases page
-  if(status){
-    status.innerHTML = 'Open the release page to download manually: <a href="' + DL_RELEASES_PAGE + '" target="_blank" rel="noopener noreferrer">github.com/' + DL_OWNER + '/' + DL_REPO + ' →</a>';
-    status.classList.add('error');
-  }
-  window.open(DL_RELEASES_PAGE, '_blank', 'noopener');
-  _dlBusy = false;
-}
-['hero-dl','cta-dl','calc-dl'].forEach(function(id){
-  const el = document.getElementById(id);
-  if(el) el.addEventListener('click', function(e){ e.preventDefault(); startDownload(); });
-});
-
-// ── Loss calculator: yearly loss = rate × forgotten hours × 46 working weeks ──
-(function(){
-  const rate = document.getElementById('calcRate');
-  if(!rate) return;
-  const hours    = document.getElementById('calcHours');
-  const rateVal  = document.getElementById('calcRateVal');
-  const hoursVal = document.getElementById('calcHoursVal');
-  const out      = document.getElementById('calcOut');
-  const WEEKS = 46; // 52 weeks minus vacation and public holidays
-  function fill(el){
-    const min = +el.min, max = +el.max;
-    el.style.setProperty('--fill', ((+el.value - min) / (max - min) * 100) + '%');
-  }
-  function upd(){
-    const r = +rate.value, h = +hours.value;
-    rateVal.textContent  = r.toLocaleString('en-GB');
-    hoursVal.textContent = h.toLocaleString('en-GB');
-    out.textContent = Math.round(r * h * WEEKS).toLocaleString('en-GB') + ' kr';
-    fill(rate); fill(hours);
-  }
-  rate.addEventListener('input', upd);
-  hours.addEventListener('input', upd);
-  upd();
-})();
-
-// ── Live clock in the mockup (counts up from 03:47:23) ──
-(function(){
-  const el = document.getElementById('mockClock');
-  if(!el) return;
-  let s = 3*3600 + 47*60 + 23;
-  setInterval(function(){
-    s++;
-    const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), x = s%60;
-    el.textContent = [h,m,x].map(n => String(n).padStart(2,'0')).join(':');
-  }, 1000);
-})();
-
-// ── Scroll reveal ──
-const obs = new IntersectionObserver(function(entries){
-  entries.forEach(function(e,i){ if(e.isIntersecting){ setTimeout(function(){ e.target.classList.add('in'); }, i*60); obs.unobserve(e.target); } });
-}, {threshold:0.12});
-document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
-</script>
-<script data-goatcounter="https://casetrace.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script src="/site.js"></script>
+<script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
