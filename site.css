@@ -173,8 +173,8 @@ section.sec.tinted:has(+section.sec.tinted){border-bottom:0}
 .team td{font-family:var(--mono);text-align:center;padding:.85rem .2rem;border-radius:6px;background:rgba(75,191,115,calc(.16 + var(--v)*.62));color:#fff}
 .team td.nul{background:var(--app-2);color:#8b9891}.team td.sum-c{background:none;color:var(--gold-hi)}
 .team p{display:flex;justify-content:flex-end;gap:1.6rem;font-family:var(--mono);font-size:1.25rem;color:var(--gold-hi);border-top:1px solid var(--app-line);margin-top:.7rem;padding-top:.9rem}
-.film{max-width:920px;margin:3.4rem auto 0}
-.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:1rem;border-radius:10px;background:#000}
+.film{margin:0 0 5.2rem}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:1.8rem;border-radius:14px;background:#0c0e0d}
 .film .small{margin-top:.8rem}
 .shot figcaption{font-size:.94rem;color:var(--ink-3);margin-top:.7rem;line-height:1.45}
 .shot-sec{padding-bottom:4rem}

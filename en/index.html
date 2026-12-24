@@ -38,7 +38,7 @@
 
 <!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
 <link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 
 <!-- ── Structured data (JSON-LD): Organization + WebSite + SoftwareApplication ── -->
 <script type="application/ld+json">
@@ -191,6 +191,14 @@
 
 <section class="sec tinted" id="hvordan">
   <div class="wrap">
+    <div class="film" id="video">
+      <h2>See CaseTrace in one minute</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="/videos/casetrace-en.jpg" aria-label="Video, just under a minute: the day placed on the cases, time per case and file, ready to invoice, the team’s time and data on your own computer">
+        <source src="/videos/casetrace-en.mp4" type="video/mp4">
+        Your browser can’t play the video. <a href="/videos/casetrace-en.mp4">Download it here</a>.
+      </video>
+      <p class="small">Made-up cases. Music, no speech.</p>
+    </div>
     <div class="sec-head"><h2>Install it once. Then it takes care of itself.</h2></div>
     <div class="step">
       <div><h3><i>1.</i>Work as you normally do</h3><p>Time is recorded from the first minute. When you take a break, it stops by itself.</p></div>
@@ -340,7 +348,7 @@
   </div>
   <div class="wrap"><p class="legal">CaseTrace is a time-tracking aid. Always verify the accuracy of records before invoicing or statutory use.</p></div>
 </footer>
-<script src="/site.js?v=2"></script>
+<script src="/site.js?v=3"></script>
 <script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

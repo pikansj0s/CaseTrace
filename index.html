@@ -38,7 +38,7 @@
 
 <!-- ── Skrift og udseende: alt ligger på siden selv, intet hentes hos andre ── -->
 <link rel="preload" href="/fonts/inter.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css?v=2">
+<link rel="stylesheet" href="/site.css?v=3">
 
 <!-- ── Structured data (JSON-LD): Organization + WebSite + SoftwareApplication ── -->
 <script type="application/ld+json">
@@ -193,6 +193,14 @@
 
 <section class="sec tinted" id="hvordan">
   <div class="wrap">
+    <div class="film" id="video">
+      <h2>Se CaseTrace på ét minut</h2>
+      <video controls preload="none" playsinline width="1280" height="720" poster="/videos/casetrace-da.jpg" aria-label="Video på knap et minut: dagen lægges på sagerne, tiden pr. sag og fil, klar til fakturering, teamets tid og data på egen computer">
+        <source src="/videos/casetrace-da.mp4" type="video/mp4">
+        Din browser kan ikke afspille videoen. <a href="/videos/casetrace-da.mp4">Hent den her</a>.
+      </video>
+      <p class="small">Opdigtede sager. Musik, ingen tale.</p>
+    </div>
     <div class="sec-head"><h2>Installér én gang. Så passer den sig selv.</h2></div>
     <div class="step">
       <div><h3><i>1.</i>Arbejd, som du plejer</h3><p>Tiden registreres fra første minut. Holder du pause, stopper den af sig selv.</p></div>
@@ -346,7 +354,7 @@
   </div>
   <div class="wrap"><p class="legal">CaseTrace er et hjælpemiddel til tidsregistrering. Kontrollér altid registreringernes rigtighed før fakturering eller lovpligtig brug.</p></div>
 </footer>
-<script src="/site.js?v=2"></script>
+<script src="/site.js?v=3"></script>
 <script data-goatcounter="https://casetrace.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
