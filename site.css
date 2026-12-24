@@ -115,8 +115,8 @@ section.sec.tinted:has(+section.sec.tinted){border-bottom:0}
 .blk{position:absolute;left:var(--x);width:calc(var(--w) - 2px);min-width:3px;border-radius:3px;background:var(--c);top:calc(46px + 1.5rem + var(--n)*62px + 26px);height:18px;transition:top .75s cubic-bezier(.6,.02,.2,1) var(--d),height .75s cubic-bezier(.6,.02,.2,1) var(--d),opacity .2s}
 .ghost{position:absolute;left:var(--x);width:calc(var(--w) - 2px);min-width:3px;top:0;height:46px;border-radius:3px;background:var(--c);opacity:.62}
 .day.raw .blk{top:0;height:46px}
-.day.raw .lane .cap span{opacity:0;transition:none}
-.lane .cap span{transition:opacity .4s .7s}
+.day.raw .lane .cap span{visibility:hidden;transition:none}
+.lane .cap span{transition:visibility 0s .8s}
 .board.pick .blk:not(.on){opacity:.35}
 .read{min-height:1.6rem;margin-top:.4rem;font-size:.98rem;color:#aebbb3}
 .read b{font:500 .93rem var(--mono);color:#e9efeb;margin-right:.7rem}
